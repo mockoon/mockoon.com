@@ -3,7 +3,7 @@ title: Migrations
 meta:
   title: Mockoon Pro migrations
   description: Review automatic data migrations and required actions when upgrading Mockoon Pro.
-order: 204
+order: 205
 ---
 
 # Migrations

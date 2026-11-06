@@ -58,14 +58,14 @@ Existing Mockoon Pro beta installations are migrated automatically on startup: a
 
 During the beta, instances had to choose between local database accounts or OpenID Connect (OIDC) Single Sign-On. Mockoon Pro now supports a **mixed authentication mode**, enabling local username/password accounts and OIDC SSO at the same time.
 
-This allows organizations to progressively roll out enterprise SSO while keeping local password access for specific users, contractors, or administrators. When an existing local user signs in through OIDC with a matching verified email, their account is automatically linked and OIDC supersedes password authentication for that account. Learn more in the [authentication documentation](/pro/docs/misc/authentication/).
+This allows organizations to progressively roll out enterprise SSO while keeping local password access for specific users, contractors, or administrators. When an existing local user signs in through OIDC with a matching verified email, their account is automatically linked and OIDC supersedes password authentication for that account. Learn more in the [authentication documentation](/pro/docs/administration/authentication/).
 
 ### User role management and expanded audit trail
 
 Administration controls have been expanded to make day-to-day team management easier:
 
 - **Role management**: Owners can now promote Users to Owners or demote Owners back to Users directly from the administration portal, with built-in safeguards preventing self-demotion or removing the last Owner.
-- **Settings audit logging**: Changes made to instance settings—alongside workspace creation, renames, membership updates, and role changes—are now tracked in the [audit trail](/pro/docs/misc/audit-trail/).
+- **Settings audit logging**: Changes made to instance settings—alongside workspace creation, renames, membership updates, and role changes—are now tracked in the [audit trail](/pro/docs/administration/audit-trail/).
 
 ### Automatic major-version migrations
 

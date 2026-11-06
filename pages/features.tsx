@@ -75,7 +75,7 @@ const features: CardData[] = [
       'Manage invitations and users with local accounts or OpenID Connect (OIDC) Single Sign-On.',
     links: [
       {
-        src: '/pro/docs/misc/authentication/',
+        src: '/pro/docs/administration/authentication/',
         text: 'Documentation →'
       }
     ]
@@ -110,6 +110,19 @@ const features: CardData[] = [
     ]
   },
   {
+    title: 'Workspaces and access control',
+    topTag: 'Pro',
+    topTagClasses: 'text-bg-warning',
+    description:
+      'Organize synchronized mock APIs into workspaces and control which team members can access, edit, and deploy them.',
+    links: [
+      {
+        src: '/pro/docs/features/workspaces/',
+        text: 'Documentation →'
+      }
+    ]
+  },
+  {
     title: 'CORS',
     description:
       'Automatically send CORS headers (<code>Access-Control-Allow-Origin</code>, etc.) for OPTIONS requests',
@@ -138,7 +151,7 @@ const features: CardData[] = [
       'Track administrative, security, and workspace events across your Mockoon Pro instance.',
     links: [
       {
-        src: '/pro/docs/misc/audit-trail/',
+        src: '/pro/docs/administration/audit-trail/',
         text: 'Documentation →'
       }
     ]

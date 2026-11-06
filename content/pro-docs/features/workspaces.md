@@ -21,13 +21,13 @@ Workspace access applies consistently to synchronized environments, real-time up
 - A User with no workspace assignment cannot access, create, synchronize, or deploy remote mock environments. In the desktop application, local environments remain available; in the web application, the **Remote** list is empty.
 - A synchronized environment belongs to one workspace for its entire lifetime. To place it in another workspace, convert or delete it and create it again in the destination workspace.
 
-Workspace membership complements the [team roles and permissions](pro-docs:misc/roles-and-permissions). A User role grants permission to work with synchronized mocks, while workspace membership determines which synchronized mocks that user can access.
+Workspace membership complements the [team roles and permissions](pro-docs:administration/roles-and-permissions). A User role grants permission to work with synchronized mocks, while workspace membership determines which synchronized mocks that user can access.
 
 ## Create and manage workspaces
 
 Only Owners can administer workspaces:
 
-1. Open **Workspaces** (`/workspaces`) in the administration portal.
+1. Open **Workspaces** in the administration portal.
 2. Enter a name and create the workspace.
 3. Open the workspace to assign one or more enabled team members.
 4. Return to the workspace at any time to rename it or update its members.

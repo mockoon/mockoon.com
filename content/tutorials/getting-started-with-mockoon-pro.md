@@ -127,7 +127,7 @@ The **dashboard** gives you an overview of your instance: the number of synchron
 
 From the navigation bar, you can also open the **Users**, **Audit** and **Settings** pages, and launch the embedded web application.
 
-In the **Settings** page, you can review your license and decide how its licenses are allocated between **users (seats)** and **mock instances**. For example, with a 10-license key, you can assign 6 seats to your team and 4 deployed mock APIs, and adjust this ratio later as your needs evolve. Learn more in the [administration documentation](pro-docs:self-hosting/administration).
+In the **Settings** page, you can review your license and decide how its licenses are allocated between **users (seats)** and **mock instances**. For example, with a 10-license key, you can assign 6 seats to your team and 4 deployed mock APIs, and adjust this ratio later as your needs evolve. Learn more in the [administration documentation](pro-docs:administration/dashboard-settings).
 
 ## 4. Invite your team members
 
@@ -139,7 +139,7 @@ To invite a member, head to the **Users** page, enter their email address, selec
 
 Copy the generated link and share it with your colleague. The link is valid for **7 days**. When they open it, they choose a password and are directly added to your team. From this page you can also review pending invitations, disable or remove users, and keep an eye on the seats you have left.
 
-If your company uses an identity provider (Microsoft Entra ID, Okta, Keycloak, etc.), you can instead switch to **OpenID Connect single sign-on** in the Settings page. Read the [authentication documentation](pro-docs:misc/authentication) to learn how to set it up and how to restrict access to your company email domains.
+If your company uses an identity provider (Microsoft Entra ID, Okta, Keycloak, etc.), you can instead switch to **OpenID Connect single sign-on** in the Settings page. Read the [authentication documentation](pro-docs:administration/authentication) to learn how to set it up and how to restrict access to your company email domains.
 
 ## 5. Connect to your instance
 
@@ -201,6 +201,6 @@ To learn more about deployments, the supported features and limitations, please 
 
 ## Going further
 
-- Review administrative, security and workspace activity with the [audit trail](pro-docs:misc/audit-trail).
-- Back up the `/data` volume regularly, and follow the [update procedure](pro-docs:self-hosting/installation#updating-mockoon-pro) when a new version is released.
+- Review administrative, security and workspace activity with the [audit trail](pro-docs:administration/audit-trail).
+- Back up the `/data` volume regularly, and follow the [backups and updates guide](pro-docs:self-hosting/backups-and-updates) when a new version is released.
 - Need help with your deployment, or interested in a managed cloud? [Contact us](/contact-form/).

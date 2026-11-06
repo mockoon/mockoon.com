@@ -229,7 +229,7 @@ export default function Docs(props: {
                   const itemsHtml = itemsToBuild.map((item, itemIndex) => (
                     <li
                       key={`link${itemIndex}`}
-                      className={`list-item py-1 ${
+                      className={`list-item ${
                         menuItem.type === 'category' ? 'ps-2' : ''
                       } ${router.asPath.includes(item.slug) ? 'active' : ''}`}
                     >

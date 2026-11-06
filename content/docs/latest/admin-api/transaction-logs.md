@@ -12,7 +12,7 @@ order: 803
 
 ---
 
-This endpoint allows you to fetch and purge the application's [transaction logs](docs:logging-and-recording/requests-logging) when using the desktop application, the CLI or the serverless library.
+This endpoint allows you to fetch and purge the application's [transaction logs](docs:logging-and-recording/requests-logging) (both incoming route requests and outgoing [callback](docs:callbacks/overview) calls) when using the desktop application, the CLI or the serverless library.
 
 ## Retrieve the transaction logs
 
@@ -32,11 +32,12 @@ GET /mockoon-admin/logs?page=2
 GET /mockoon-admin/logs?page=2&limit=20
 ```
 
-**Example response ([data model](https://github.com/mockoon/mockoon/blob/main/packages/commons/src/models/server.model.ts#L27-L47)):**
+**Example response ([data model](https://github.com/mockoon/mockoon/blob/main/packages/commons/src/models/server.model.ts)):**
 
 ```json
 [
   {
+    "type": "route",
     "request": {
       "method": "get",
       "urlPath": "/users/5",
@@ -68,6 +69,8 @@ GET /mockoon-admin/logs?page=2&limit=20
   }
 ]
 ```
+
+> 💡 Callback logs share the same payload structure with `"type": "callback"` (`type` is `'route' | 'callback'`, and may be omitted for route transactions). For callback entries, `request.urlPath` holds the full callback URL, `request.route` is `null` (with empty `routeUUID` / `routeResponseUUID`), and failed callbacks have `response.statusCode` set to `0`.
 
 > 💡 Transaction logs returned by this endpoint and the [SSE event stream](docs:admin-api/events) have known-sensitive headers redacted (`authorization`, `proxy-authorization`, `cookie`, `set-cookie`, `x-api-key`, `api-key`, `x-auth-token`). For `authorization` / `proxy-authorization`, the auth scheme is preserved (e.g. `Bearer [REDACTED]`). Request and response bodies are not modified.
 

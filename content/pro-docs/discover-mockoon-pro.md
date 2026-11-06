@@ -19,11 +19,11 @@ It packages everything required to run a full-featured, team-wide mock API platf
 ## Core capabilities
 
 - **[Collaboration](pro-docs:features/data-synchronization-team-collaboration)**: Work together with your team in real time, with presence indicators and conflict resolution.
-- **[Mock deployments](pro-docs:features/api-mock-deployments)**: Deploy running mock servers directly on your internal network with automatic subdomain routing.
+- **[Mock deployments](pro-docs:features/api-mock-deployments)**: Deploy running mock servers directly on your internal network with subdomain or path-based routing.
 - **[Web app](pro-docs:clients/embedded-web-application)**: Access and edit your mock APIs directly in your browser without installing the desktop application.
 - **[Workspaces and access control](pro-docs:features/workspaces)**: Organize synchronized mock APIs and control which team members can access and deploy them.
-- **[Authentication and users management](pro-docs:misc/authentication)**: Support for local accounts, member invitations, and OpenID Connect (OIDC) Single Sign-On.
-- **[Audit trail](pro-docs:misc/audit-trail)**: Track administrative, security, and workspace events.
+- **[Authentication and users management](pro-docs:administration/authentication)**: Support for local accounts, member invitations, and OpenID Connect (OIDC) Single Sign-On.
+- **[Audit trail](pro-docs:administration/audit-trail)**: Track administrative, security, and workspace events.
 
 ## Self-hosting or managed cloud
 
@@ -75,7 +75,7 @@ flowchart LR
   linkStyle default stroke:#697386,stroke-width:1.5px
 ```
 
-The desktop or embedded web client connects to the base domain (for example, `mockoon.company.com`) for API operations and real-time synchronization. The orchestrator starts and manages a pool of mock API instances exposed on wildcard subdomains such as `users.mockoon.company.com` and `payments.mockoon.company.com`. Application state, users, settings, and mock data persist in the mounted `/data` volume.
+The desktop or embedded web client connects to the base domain (for example, `mockoon.company.com`) for API operations and real-time synchronization. The orchestrator starts and manages a pool of mock API instances exposed on subdomains (such as `users.mockoon.company.com`) or subpaths (`mockoon.company.com/mocks/users`). Application state, users, settings, and mock data persist in the mounted `/data` volume.
 
 Mockoon Pro is built for **private and isolated networks**. License validation is 100% offline with zero phoning home, no outbound internet access is required, and no telemetry or analytics are collected. All mock definitions, user accounts, and credentials remain entirely on your own infrastructure.
 

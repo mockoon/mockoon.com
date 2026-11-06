@@ -73,6 +73,26 @@
         "type": 301
       },
       {
+        "source": "/pro/docs/self-hosting/administration{,/}",
+        "destination": "/pro/docs/administration/dashboard-settings/",
+        "type": 301
+      },
+      {
+        "source": "/pro/docs/misc/authentication{,/}",
+        "destination": "/pro/docs/administration/authentication/",
+        "type": 301
+      },
+      {
+        "source": "/pro/docs/misc/roles-and-permissions{,/}",
+        "destination": "/pro/docs/administration/roles-and-permissions/",
+        "type": 301
+      },
+      {
+        "source": "/pro/docs/misc/audit-trail{,/}",
+        "destination": "/pro/docs/administration/audit-trail/",
+        "type": 301
+      },
+      {
         "source": "/course{,/}",
         "destination": "/training/",
         "type": 301
@@ -84,7 +104,7 @@
       },
       {
         "source": "/releases{,/}",
-        "destination": "/releases/9.10.0/",
+        "destination": "/releases/9.11.0/",
         "type": 302
       },
       {

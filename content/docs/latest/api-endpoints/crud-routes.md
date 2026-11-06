@@ -148,11 +148,11 @@ Moreover, nesting is supported:
 GET /path?user.email_end=@example.com
 ```
 
-The `like`, `start` and `end` operators support regex patterns:
+Different filter parameters are combined with `AND`, while repeating the same parameter is combined with `OR` (except `ne`, which excludes all provided values):
 
 ```
-GET /path?user.name_like=^john
-GET /path?user.id_like=^(123|456|789)$
+GET /path?age_gt=18&age_lt=30
+GET /path?user.id_eq=123&user.id_eq=456&user.id_eq=789
 ```
 
 #### Searching

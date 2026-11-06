@@ -44,6 +44,28 @@ const tasks: {
 } = {
   released: [
     {
+      link: '/pro/docs/features/api-mock-deployments/#instance-url-and-visibility',
+      title: 'Path-based routing support',
+      pro: true,
+      target: null
+    },
+    {
+      title: 'User password management',
+      pro: true,
+      target: null
+    },
+    {
+      title: 'User email invitations',
+      pro: true,
+      target: null
+    },
+    {
+      link: '/docs/latest/logging-and-recording/requests-logging/',
+      title: 'Surface callbacks in logs',
+      pro: false,
+      target: '_blank'
+    },
+    {
       link: '/releases/9.10.0/#restore-deleted-entities-from-notifications',
       title: 'Undo delete popup',
       pro: false,
@@ -56,7 +78,7 @@ const tasks: {
     },
     {
       title: 'Update user roles',
-      link: '/pro/docs/self-hosting/administration/#upgrades',
+      link: '/pro/docs/administration/roles-and-permissions/',
       pro: true
     },
     {
@@ -106,27 +128,6 @@ const tasks: {
     }
   ],
   inProgress: [
-    {
-      title: 'Path-based routing support',
-      pro: true,
-      target: null
-    },
-    {
-      title: 'User password management',
-      pro: true,
-      target: null
-    },
-    {
-      title: 'User email invitations',
-      pro: true,
-      target: null
-    },
-    {
-      link: 'https://github.com/mockoon/mockoon/issues/1717',
-      title: 'Surface callbacks in logs',
-      pro: false,
-      target: '_blank'
-    },
     {
       link: 'https://github.com/mockoon/mockoon/issues/1045',
       title: 'Export logs as HAR',

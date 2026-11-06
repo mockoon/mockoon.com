@@ -628,7 +628,7 @@ const PlansView: FunctionComponent<{
                           </tr>
                           <tr>
                             <td>
-                              <Link href='/pro/docs/self-hosting/administration/'>
+                              <Link href='/pro/docs/administration/dashboard-settings/'>
                                 Administration dashboard
                               </Link>
                             </td>
@@ -656,7 +656,7 @@ const PlansView: FunctionComponent<{
                           </tr>
                           <tr>
                             <td>
-                              <Link href='/pro/docs/misc/authentication/'>
+                              <Link href='/pro/docs/administration/authentication/'>
                                 Local accounts and member invitations
                               </Link>
                             </td>
@@ -665,7 +665,7 @@ const PlansView: FunctionComponent<{
                           </tr>
                           <tr>
                             <td>
-                              <Link href='/pro/docs/misc/authentication/#openid-connect-oidc-single-sign-on'>
+                              <Link href='/pro/docs/administration/authentication/#openid-connect-oidc-single-sign-on'>
                                 OpenID Connect (OIDC) Single Sign-On
                               </Link>
                             </td>
@@ -674,7 +674,7 @@ const PlansView: FunctionComponent<{
                           </tr>
                           <tr>
                             <td>
-                              <Link href='/pro/docs/misc/roles-and-permissions/'>
+                              <Link href='/pro/docs/administration/roles-and-permissions/'>
                                 Roles and permissions
                               </Link>
                             </td>
@@ -683,7 +683,7 @@ const PlansView: FunctionComponent<{
                           </tr>
                           <tr>
                             <td>
-                              <Link href='/pro/docs/misc/audit-trail/'>
+                              <Link href='/pro/docs/administration/audit-trail/'>
                                 Audit trail
                               </Link>
                             </td>

@@ -10,20 +10,23 @@ order: 201
 
 ---
 
-Mockoon Pro is distributed as an official [Docker image on Docker Hub (`mockoon/pro`)](https://hub.docker.com/r/mockoon/pro). It requires a single persistent storage directory and a base domain name with wildcard DNS support for deployed mock instances.
+Mockoon Pro is distributed as an official [Docker image on Docker Hub (`mockoon/pro`)](https://hub.docker.com/r/mockoon/pro). It requires a persistent storage directory and a base domain name.
 
 ## Prerequisites
 
 - **Docker or OCI container engine** (Docker Engine, Podman, containerd).
-- **Persistent storage volume**: A local volume or network persistent volume (minimum 1GB recommended) mounted to `/data`.
+- **Persistent storage volume**: A local or network persistent volume (minimum 1GB recommended) mounted to `/data`.
 - **Domain & DNS records**:
   - A base domain pointing to your server (e.g. `mockoon.company.com`, replace with your own domain).
-  - A wildcard DNS record pointing to the same server (e.g. `*.mockoon.company.com`) to support deployed mock subdomains.
-- **TLS Certificate** (for production): A wildcard TLS certificate covering both the base domain (`mockoon.company.com`) and its subdomains (`*.mockoon.company.com`).
+  - A wildcard DNS record (`*.mockoon.company.com`) if using **subdomain routing** (default). Not required for **path-based routing** (`https://mockoon.company.com/mocks/{subdomain}`).
+- **TLS Certificate** (for production): A wildcard certificate covering `mockoon.company.com` and `*.mockoon.company.com` for subdomain routing, or a standard single-domain certificate for path-based routing.
 
 > 💡 In the configuration examples below, `mockoon.company.com` is used as a placeholder. Replace it with your own chosen domain. For local evaluation and development, you can omit the domain configuration or use `localhost`. Modern browsers automatically resolve `*.localhost` (such as `mock-1.localhost`) to `127.0.0.1` and treat it as a secure context.
 
 ## Deployment methods
+
+The official image runs in production mode and listens on container port **5020**.
+These defaults are already configured inside the image.
 
 ### Docker
 
@@ -36,8 +39,6 @@ docker run -d \
   -p 5020:5020 \
   -e MOCKOON_DOMAIN=mockoon.company.com \
   -e MOCKOON_SERVER_ID=mockoon-node-1 \
-  -e NODE_ENV=production \
-  -e PORT=5020 \
   -v mockoon-data:/data \
   mockoon/pro:latest
 ```
@@ -74,8 +75,6 @@ services:
     restart: unless-stopped
     stop_grace_period: 30s
     environment:
-      - NODE_ENV=production
-      - PORT=5020
       - MOCKOON_DOMAIN=mockoon.company.com
       - MOCKOON_SERVER_ID=mockoon-pro-prod
       - MOCKOON_STORAGE_DIR=/data/
@@ -137,8 +136,6 @@ services:
     ports:
       - '5020:5020'
     environment:
-      - NODE_ENV=production
-      - PORT=5020
       - MOCKOON_DOMAIN=mockoon.company.com
       - MOCKOON_SERVER_ID=mockoon-pro-prod
       - MOCKOON_STORAGE_DIR=/data/
@@ -155,7 +152,7 @@ Mockoon Pro is compatible with Kubernetes and OpenShift environments:
 
 - **Volume permissions**: The container is pre-configured with root group (`GID 0`) permissions (`chgrp 0 /data && chmod g+rwX /data`) to seamlessly support OpenShift's arbitrary non-root UID security context constraints (SCC).
 - **Persistent Volume Claim**: Mount a `ReadWriteOnce` (RWO) PVC to `/data`.
-- **Ingress / Route**: Configure your Ingress Controller or OpenShift Route to route both the main domain (`mockoon.company.com`) and wildcard subdomains (`*.mockoon.company.com`) to container port `5020`.
+- **Ingress / Route**: Route the main domain (`mockoon.company.com`)—and wildcard subdomains (`*.mockoon.company.com`) if using subdomain routing—to container port `5020`.
 
 ```yaml
 apiVersion: apps/v1
@@ -181,10 +178,6 @@ spec:
           ports:
             - containerPort: 5020
           env:
-            - name: NODE_ENV
-              value: 'production'
-            - name: PORT
-              value: '5020'
             - name: MOCKOON_DOMAIN
               value: 'mockoon.company.com'
             - name: MOCKOON_SERVER_ID
@@ -217,39 +210,67 @@ The application is configured through environment variables passed to the contai
 | Variable                | Required | Default            | Description                                                                                                                                                                                                                                |
 | ----------------------- | -------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `MOCKOON_DOMAIN`        | Optional | `localhost`        | Base domain for routing (e.g. `mockoon.company.com`). If omitted, defaults to `localhost`.                                                                                                                                                 |
-| `PORT`                  | Optional | `5020`             | Port on which the HTTP server listens inside the container.                                                                                                                                                                                |
-| `NODE_ENV`              | Optional | `production`       | Node.js environment mode: `production` or `development`.                                                                                                                                                                                   |
 | `MOCKOON_STORAGE_DIR`   | Optional | `/data/`           | Path to the directory where SQLite database files and mock environment JSON files are stored. Must be an absolute path inside the container.                                                                                               |
-| `MOCKOON_SERVER_ID`     | Required | `mockoon-pro-test` | Unique identifier for the server node (lowercase letters, digits and hyphens only), used for deployment instances tracking and logging. Set your own value.                                                                                |
+| `MOCKOON_SERVER_ID`     | Required | `mockoon-pro-test` | Server label used in logs and deployment audit metadata (lowercase letters, digits and hyphens only). This variable should not be changed after initial setup.                                                                             |
 | `USE_HTTPS`             | Optional | _Auto-inferred_    | Force `true` (HTTPS/WSS) or `false` (HTTP/WS). Automatically inferred as `false` for `localhost` and `true` for custom production domains. Informs the application that traffic is served over HTTPS (behind reverse proxy or Direct TLS). |
 | `MOCKOON_TLS_CERT_PATH` | Optional | _None_             | Path to the server certificate/bundle when using Direct TLS. Direct TLS is only activated if this and `MOCKOON_TLS_KEY_PATH` are set.                                                                                                      |
 | `MOCKOON_TLS_KEY_PATH`  | Optional | _None_             | Path to the server private key when using Direct TLS.                                                                                                                                                                                      |
 | `MOCKOON_TLS_CA_PATH`   | Optional | _None_             | Path to the CA certificate when using Direct TLS.                                                                                                                                                                                          |
+| `MOCKOON_TRUST_PROXY`   | Optional | _None_             | Comma-separated trusted reverse proxy IPs or CIDRs for resolving client IPs. No proxies are trusted by default. See [Trusted reverse proxies](#trusted-reverse-proxies).                                                                   |
 
-## DNS & wildcard routing
+## Trusted reverse proxies
+
+Mockoon Pro rate-limits selected authentication and email endpoints by client IP. By default, it ignores forwarded headers and uses the IP of the direct connection. If all requests arrive through a reverse proxy or ingress, they share that proxy's rate-limit bucket unless proxy trust is configured.
+
+Set `MOCKOON_TRUST_PROXY` to the IP addresses or CIDRs of proxies you control. For example, when a reverse proxy connects to Pro over loopback:
+
+```dotenv
+MOCKOON_TRUST_PROXY=127.0.0.1,::1
+```
+
+For a dedicated Docker proxy network, an example configuration is:
+
+```yaml
+environment:
+  MOCKOON_TRUST_PROXY: '172.30.0.2/32'
+```
+
+Replace this address with your proxy container's actual source address. Loopback is not appropriate when the proxy runs in a separate container. A dedicated proxy-only subnet may be used if container addresses change; do not include untrusted workloads in that subnet.
+
+For Kubernetes or OpenShift, identify the ingress source addresses seen by the Pro container and trust only those addresses or a dedicated ingress subnet. Do not assume that trusting every pod or every private address is safe. Use network policies or firewall rules to restrict direct access to Pro to your ingress.
+
+The internet-facing proxy must remove client-supplied forwarding headers and set authoritative `X-Forwarded-For`, `X-Forwarded-Host`, and `X-Forwarded-Proto` values. Additional trusted proxies must preserve the correct forwarding chain. Otherwise, clients may impersonate other IP addresses and bypass rate limits. Express also uses trusted forwarding headers to resolve the request hostname and protocol, so correct host forwarding is important for dashboard and mock routing.
+
+Do not use `true`, a numeric hop count, or an all-address CIDR. Leave the variable unset when clients connect directly to Pro. Restart or recreate the container after changing it.
+
+Proxy trust does not enable rate limiting on deployed mock requests or embedded web application assets. If multiple users behind an ingress unexpectedly receive HTTP 429 responses on authentication endpoints, check that the ingress source addresses are correctly configured.
+
+## DNS & mock routing
 
 Mockoon Pro serves multiple interfaces from your base domain:
 
 - **Dashboard & API**: `https://mockoon.company.com`
 - **Embedded Web App**: `https://mockoon.company.com/app`
 - **Synchronization Gateway (WebSocket)**: `wss://mockoon.company.com`
-- **Deployed Mock Instances**: `https://{subdomain}.mockoon.company.com`
+- **Deployed Mock Instances**:
+  - **Subdomain routing (Default)**: `https://{subdomain}.mockoon.company.com`
+  - **Path-based routing**: `https://mockoon.company.com/mocks/{subdomain}`
 
-Configure two DNS records:
+You can choose between **Subdomain routing** and **Path-based routing** during the [initial setup](pro-docs:self-hosting/initial-setup) or at any time in **Settings** (`/settings`):
 
-1. **A / CNAME Record**: `mockoon.company.com` pointing to your reverse proxy / ingress IP.
-2. **Wildcard Record**: `*.mockoon.company.com` pointing to the same reverse proxy / ingress IP.
+- **With Subdomain routing (Default)**: Configure two DNS records—an **A / CNAME Record** for `mockoon.company.com` and a **Wildcard Record** for `*.mockoon.company.com` pointing to your reverse proxy / ingress IP.
+- **With Path-based routing**: Only the base **A / CNAME Record** (`mockoon.company.com`) and a single standard TLS certificate / route are required. This mode is ideal when wildcard DNS or wildcard routes are restricted (for example on enterprise OpenShift or Kubernetes clusters with `WildcardsNotAllowed`).
 
 ## TLS options
 
-Traffic must be served over HTTPS to support both the dashboard (`mockoon.company.com`) and mock instances (`*.mockoon.company.com`). Choose one of the following setups:
+Traffic must be served over HTTPS in production. If you use **subdomain routing**, your TLS setup must cover both `mockoon.company.com` and `*.mockoon.company.com`. If you use **path-based routing**, only `mockoon.company.com` needs to be covered.
 
-### Option 1: Reverse proxy with a wildcard certificate (Recommended)
+### Option 1: Reverse proxy with a TLS certificate (Recommended)
 
-Using a wildcard certificate (covering `mockoon.company.com` and `*.mockoon.company.com`) is the recommended production setup:
+Using a reverse proxy with your own certificate (a wildcard certificate for subdomain routing, or a single-domain certificate for path-based routing) is the recommended production setup:
 
-- **Privacy**: A single wildcard certificate covers all dynamic mock subdomains without exposing individual mock subdomain names in public Certificate Transparency (CT) logs.
-- Obtain the certificate via your DNS provider, internal corporate CA, or Certbot with a DNS-01 challenge (`_acme-challenge`), then mount it into your reverse proxy:
+- **Privacy**: With subdomain routing, a wildcard certificate covers all dynamic mock subdomains without exposing individual subdomain names in public Certificate Transparency (CT) logs.
+- Obtain the certificate via your DNS provider, internal corporate CA, or Certbot, then mount it into your reverse proxy (omit `*.mockoon.company.com` if using path-based routing):
 
 #### Caddy
 
@@ -293,20 +314,38 @@ server {
 }
 ```
 
-### Option 2: Reverse proxy with On-Demand TLS
+### Option 2: Reverse proxy with On-Demand TLS (Subdomain routing)
 
-Using **Caddy** with **On-Demand TLS** is an alternative setup for standalone VM deployments (AWS EC2, Azure VM, GCP Compute Engine, Linux VPS) when DNS-01 validation is unavailable:
+When using **subdomain routing** on a standalone VM (AWS EC2, Azure VM, GCP Compute Engine, Linux VPS) without DNS-01 validation, **Caddy** with **On-Demand TLS** can issue certificates per subdomain automatically:
 
 - Caddy automatically requests and renews Let's Encrypt / ZeroSSL TLS certificates on port 80/443 when a new mock subdomain is accessed.
 - Requires no DNS API tokens or manual certificate renewals.
 
-> ⚠️ **Certificate Transparency Notice**: With On-Demand TLS, public certificate authorities (Let's Encrypt / ZeroSSL) log each newly issued mock subdomain certificate to public Certificate Transparency (CT) logs. Internet scanners monitor these logs and may probe newly detected subdomains. For private mock subdomains, prefer using a **Wildcard Certificate** (Option 1).
+> ⚠️ **Certificate Transparency Notice**: With On-Demand TLS, public certificate authorities (Let's Encrypt / ZeroSSL) log each newly issued mock subdomain certificate to public Certificate Transparency (CT) logs. Internet scanners monitor these logs and may probe newly detected subdomains. For private mock subdomains, prefer using a **Wildcard Certificate** (Option 1) or **Path-based routing**.
 
 ### Option 3: Cluster Ingress (Kubernetes & OpenShift)
 
-#### OpenShift Wildcard Routes
+#### OpenShift Routes
 
-OpenShift's native HAProxy router supports wildcard subdomain routes out of the box:
+If your OpenShift cluster restricts wildcard routes (`WildcardsNotAllowed`), select **Path-based routing** (`https://mockoon.company.com/mocks/{subdomain}`) during setup and create a single standard `Route`:
+
+```yaml
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: mockoon-pro
+spec:
+  host: mockoon.company.com
+  to:
+    kind: Service
+    name: mockoon-pro-service
+  port:
+    targetPort: 5020
+  tls:
+    termination: edge
+```
+
+If wildcard routes are enabled (`WildcardsAllowed`) and you use **Subdomain routing**, add a second wildcard `Route` alongside the main route:
 
 ```yaml
 apiVersion: route.openshift.io/v1
@@ -314,18 +353,20 @@ kind: Route
 metadata:
   name: mockoon-wildcard
 spec:
-  host: mockoon.company.com
+  host: wildcard.mockoon.company.com
   wildcardPolicy: Subdomain
   to:
     kind: Service
     name: mockoon-pro-service
+  port:
+    targetPort: 5020
   tls:
     termination: edge
 ```
 
 #### Kubernetes Ingress + cert-manager
 
-On Kubernetes, `cert-manager` can automatically issue and renew a wildcard certificate using DNS-01 challenges and attach it to your Ingress controller:
+On Kubernetes, attach a single-domain certificate (for **path-based routing**) or a wildcard certificate (for **subdomain routing**, as shown below) to your Ingress:
 
 ```yaml
 apiVersion: networking.k8s.io/v1
@@ -338,10 +379,21 @@ spec:
   tls:
     - hosts:
         - 'mockoon.company.com'
-        - '*.mockoon.company.com'
+        - '*.mockoon.company.com' # Only needed for subdomain routing
       secretName: mockoon-tls-secret
   rules:
     - host: 'mockoon.company.com'
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: mockoon-pro-service
+                port:
+                  number: 5020
+    # Only needed for subdomain routing:
+    - host: '*.mockoon.company.com'
       http:
         paths:
           - path: /
@@ -355,15 +407,13 @@ spec:
 
 ### Option 4: Direct TLS termination
 
-To have the Mockoon container serve TLS directly without a reverse proxy, set `USE_HTTPS=true`, `NODE_ENV=production`, and mount your certificate files:
+To have the Mockoon container serve TLS directly without a reverse proxy, set `USE_HTTPS=true` and mount your certificate files. Map host port `443` to container port `5020`:
 
 ```bash
 docker run -d \
   --name mockoon-pro \
   --stop-timeout 30 \
-  -p 443:443 \
-  -e NODE_ENV=production \
-  -e PORT=443 \
+  -p 443:5020 \
   -e USE_HTTPS=true \
   -e MOCKOON_DOMAIN=mockoon.company.com \
   -e MOCKOON_SERVER_ID=mockoon-prod \
@@ -374,89 +424,4 @@ docker run -d \
   mockoon/pro:latest
 ```
 
-> ⚠️ The certificate must be a wildcard certificate valid for both `mockoon.company.com` and `*.mockoon.company.com`.
-
-## Updating Mockoon Pro
-
-Updating Mockoon Pro is seamless because all persistent data (the SQLite database, settings, user accounts, license information, and synchronized mock environments) resides on the mounted `/data` storage volume.
-
-When a new version or patch is released, follow the instructions below matching your deployment setup.
-
-### 1. (Recommended) Create a backup
-
-Before applying updates, stop the container (the SQLite database runs in WAL mode, so a live copy may be inconsistent) and archive the `/data` volume:
-
-```bash
-docker stop mockoon-pro
-docker run --rm \
-  -v mockoon-data:/data:ro \
-  -v "$(pwd)":/backup \
-  alpine tar -czf /backup/mockoon-data-backup.tar.gz -C /data .
-```
-
-### 2. Update the container
-
-#### With Docker Compose
-
-1. **(Optional) Update the image tag**: If you pinned a specific version tag in your `docker-compose.yml` (e.g. `mockoon/pro:9.10.0`), update it to the target version. If you are tracking `latest`, you can leave it as is.
-2. **Pull the latest image**:
-   ```bash
-   docker compose pull
-   ```
-3. **Recreate and restart the service**:
-   ```bash
-   docker compose up -d
-   ```
-   Docker Compose will detect the updated image, stop the old container, and start the new one with zero data loss.
-4. **Verify startup logs**:
-   ```bash
-   docker compose logs -f mockoon-pro
-   ```
-5. **Clean up old dangling images** (optional):
-   ```bash
-   docker image prune -f
-   ```
-
-#### With Standalone Docker
-
-1. **Pull the new image**:
-   ```bash
-   docker pull mockoon/pro:latest
-   ```
-2. **Stop and remove the old container**:
-   ```bash
-   docker stop mockoon-pro
-   docker rm mockoon-pro
-   ```
-3. **Start the new container** using your original volume mount and environment parameters:
-   ```bash
-   docker run -d \
-     --name mockoon-pro \
-     -p 5020:5020 \
-     -e NODE_ENV=production \
-     -e PORT=5020 \
-     -e MOCKOON_DOMAIN=mockoon.company.com \
-     -e MOCKOON_SERVER_ID=mockoon-node-1 \
-     -v mockoon-data:/data \
-     mockoon/pro:latest
-   ```
-
-#### With Kubernetes / OpenShift
-
-Because `latest` is a moving tag, set `imagePullPolicy: Always` on the container and restart the rollout to pull the new image:
-
-```bash
-kubectl rollout restart deployment/mockoon-pro
-```
-
-Or pin an exact version tag in your Helm values / Kubernetes manifest and apply:
-
-```bash
-kubectl apply -f deployment.yaml
-```
-
-### Automated migrations
-
-When the updated container starts up, any required SQLite database migrations and internal state upgrades are automatically executed. No manual migration scripts or database intervention are needed.
-
-Check the list of [migrations for each version](pro-docs:self-hosting/migrations) to understand the changes applied during the upgrade.
+> ⚠️ If using **subdomain routing**, the certificate must be a wildcard certificate valid for both `mockoon.company.com` and `*.mockoon.company.com`. For **path-based routing**, a standard certificate for `mockoon.company.com` is sufficient.

@@ -231,7 +231,7 @@ Returns an object containing all query parameters from the request URL. This hel
 
 ## urlParam
 
-Get a named parameter from the route `/:paramName1/:paramName2`.
+Get a named parameter from the route `/:paramName1/:paramName2`. Wildcard parameters (such as `/*splat` or unnamed wildcards `/*` converted to `/*wildcard0`) are returned as slash-separated strings (e.g. `segment1/segment2`).
 
 | Arguments (ordered) | Type   | Description          |
 | ------------------- | ------ | -------------------- |
@@ -241,11 +241,13 @@ Get a named parameter from the route `/:paramName1/:paramName2`.
 
 ```handlebars
 {{urlParam 'paramName1'}}
+{{urlParam 'splat'}}
+{{urlParam 'wildcard0'}}
 ```
 
 ## urlParams
 
-Returns an object containing all URL parameters from the route. This helper is useful for iterating over all URL parameters.
+Returns an object containing all URL parameters from the route (with wildcard parameters formatted as slash-separated strings). Because it returns an object and is a helper, pass it as a subexpression `(urlParams)` to other helpers such as `{{#each (urlParams)}}` or `{{{stringify (urlParams)}}}`.
 
 **Examples**
 

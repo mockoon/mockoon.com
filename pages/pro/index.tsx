@@ -47,7 +47,7 @@ const proFeatures = [
     imgAlt:
       'Mockoon Pro audit trail showing user, security, and workspace activity',
     cta: 'Explore Pro administration',
-    ctaLink: '/pro/docs/misc/authentication/'
+    ctaLink: '/pro/docs/administration/authentication/'
   },
   {
     title: 'Get <span class="text-primary">help</span> when you need it',

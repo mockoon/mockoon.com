@@ -49,7 +49,7 @@ Among the supported syntaxes for route patterns or parameters, the following one
   - **Regular route parameters**: `/:param1/:param2`.
   - **Optional route parameters**: `/users/:id?` (Express 4) or `/users{/:id}` (Express 5). Another example: `/file/:name.:ext?` (Express 4) or `/file/:name{.:ext}` (Express 5)
 
-> 💡 You can retrieve the route parameters by using the `{{urlParam 'paramName'}}` [templating helper](docs:templating/mockoon-request-helpers#urlparam).
+> 💡 You can retrieve the route parameters by using the `{{urlParam 'paramName'}}` or `{{#each (urlParams)}}` [templating helpers](docs:templating/mockoon-request-helpers#urlparam). Wildcard parameters are returned as slash-separated strings (e.g. `segment1/segment2`).
 
 - **Optional groups**: you can make a part of the route optional by wrapping it in parentheses, with or without an `?` after it (Express 4), or by wrapping it in curly braces (Express 5). For example, where `cd` is an optional part of the route: `/ab(cd)?e`, `/ab(cd)e`, or `/ab{cd}e`.
 - **Optional characters**: you can make a character optional by adding a `?` after it (Express 4) or by wrapping it in curly braces (Express 5). For example, where `b` is an optional character: `/ab?c`, or `/a{b}c`.

@@ -12,7 +12,7 @@ order: 700
 
 ## Accessing the logs
 
-For easier debugging, Mockoon **records all entering requests** and all the corresponding **outgoing responses** for each of your mock API. To access an environment's log, click on the "Logs" tab at the top of the window:
+For easier debugging, Mockoon **records all entering requests**, all the corresponding **outgoing responses**, and triggered **callbacks** for each of your mock APIs. To access an environment's log, click on the "Logs" tab at the top of the window:
 
 ![click the logs tab{963x160}](docs-img:open-logs.png)
 
@@ -20,19 +20,19 @@ For easier debugging, Mockoon **records all entering requests** and all the corr
 
 ## Logs content
 
-The list shows all intercepted requests and how Mockoon answered to them.
-Please note that all requests are intercepted, even the `/favicon` request made by the browser.
-Each record contains the entering request and the outgoing response information. This includes the complete list of headers, route params, query params, and body in raw format.
+The list shows all intercepted requests and how Mockoon answered to them, as well as outgoing [callback](docs:callbacks/overview) calls triggered by your route responses.
+Please note that all incoming requests are intercepted, even the `/favicon` request made by the browser.
+Each record contains the request and response information (or error details with status `0` if a callback request failed). This includes the complete list of headers, route params, query params, and body in raw format.
 
-![view the request{1384x633}](docs-img:logs-request.png)
+You can also filter the logs list by type (**All**, **Routes**, or **Callbacks**).
 
-![view the response{1384x633}](docs-img:logs-response.png)
+![view of the logs filtering options](docs-img:logs-filtering.png)
 
 ## Logs metadata
 
-You can also easily see if a request has been caught by Mockoon (record shows a green tick) or has been passed to another URL if the [proxy mode](docs:server-configuration/proxy-mode) is activated (record shows a shield icon):
+You can also easily see if a request has been caught by Mockoon (record shows a green tick), has been passed to another URL if the [proxy mode](docs:server-configuration/proxy-mode) is activated (record shows a shield icon), or corresponds to an outgoing [callback](docs:callbacks/overview) call (record shows an outgoing arrow icon):
 
-![view logs metadata{1384x633}](docs-img:logs-metadata.png)
+![view of the logs metadata](docs-img:logs-metadata-view.png)
 
 ## File logging
 

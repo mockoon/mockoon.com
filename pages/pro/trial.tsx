@@ -103,7 +103,7 @@ export default function ProTrialVerification() {
                     infrastructure.
                   </p>
                   <Link
-                    href='/pro/docs/self-hosting/installation/'
+                    href='/pro/docs/latest/self-hosting/installation/'
                     className='btn btn-primary'
                   >
                     View installation guide

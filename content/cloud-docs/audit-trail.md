@@ -32,9 +32,6 @@ Currently the following events are logged in the audit trail:
     - Instance started
     - Instance restarted
     - Instance stopped
-  - **Access tokens**:
-    - Access token created
-    - Access token revoked
 
 ## Retention period and permissions
 

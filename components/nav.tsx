@@ -377,7 +377,7 @@ const Nav: FunctionComponent<{
                             Docs
                           </Link>
                           <Link
-                            href='/pro/docs/discover-mockoon-pro/'
+                            href='/pro/docs/latest/discover-mockoon-pro/'
                             className={`dropdown-item ${
                               router.pathname === '/pro/docs/[...slug]'
                                 ? 'active'
@@ -471,7 +471,7 @@ const Nav: FunctionComponent<{
                             Blog
                           </Link>
                           <a
-                            href='/releases/9.11.0/'
+                            href='/releases/9.12.0/'
                             className={`dropdown-item ${
                               router.pathname === '/releases' ||
                               router.pathname === '/releases/[version]'

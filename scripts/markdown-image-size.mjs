@@ -18,24 +18,26 @@ glob('./content/**/*.md').then((files) => {
     console.log('\n', filePath);
     let fileContent = readFileSync(filePath).toString();
     const regex =
-      /\!(\[.*\])\(((?:\/images|docs\-img\:|cloud\-docs\-img\:)[0-9A-Za-z\_\-\.\/]{0,})\)/g;
+      /\!(\[.*\])\(((?:\/images|docs\-img\:|cloud\-docs\-img\:|pro\-docs\-img\:)[0-9A-Za-z\_\-\.\/]{0,})\)/g;
     let matches = fileContent.matchAll(regex);
 
     for (const match of matches) {
       let size;
       if (
         match[2].startsWith('docs-img:') ||
-        match[2].startsWith('cloud-docs-img:')
+        match[2].startsWith('cloud-docs-img:') ||
+        match[2].startsWith('pro-docs-img:')
       ) {
         const buffer = readFileSync(
           `./public/images/${filePath
             .replace('./content/', '')
             .replace('content/', '')
             .replace('cloud-docs', 'docs/cloud')
-            .replace(
-              '.md',
-              ''
-            )}/${match[2].replace('cloud-docs-img:', '').replace('docs-img:', '')}`
+            .replace('pro-docs', 'docs/pro')
+            .replace('.md', '')}/${match[2]
+            .replace('cloud-docs-img:', '')
+            .replace('pro-docs-img:', '')
+            .replace('docs-img:', '')}`
         );
 
         size = imageSize(buffer);

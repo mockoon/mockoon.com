@@ -24,12 +24,12 @@ const proFaq: AccordionData = [
       {
         title: 'What is an "API mock"?',
         content:
-          'An API mock is a collection of endpoints created in the <a href="/download/">desktop application</a> or Mockoon Pro <a href="/pro/docs/clients/embedded-web-application/">embedded web application</a> to simulate a real API. Each mock can include an unlimited number of endpoints, rules, stateful routes, and more. For more information, please refer to the <a href="/docs/latest/about/">documentation</a>.'
+          'An API mock is a collection of endpoints created in the <a href="/download/">desktop application</a> or Mockoon Pro <a href="/pro/docs/latest/clients/embedded-web-application/">embedded web application</a> to simulate a real API. Each mock can include an unlimited number of endpoints, rules, stateful routes, and more. For more information, please refer to the <a href="/docs/latest/about/">documentation</a>.'
       },
       {
         title: 'Can I self-host Mockoon Pro?',
         content:
-          'Yes. Mockoon Pro is self-hosted by default, giving you control over your infrastructure and data. Follow our <a href="/pro/docs/self-hosting/installation/">installation guide</a> to get started.'
+          'Yes. Mockoon Pro is self-hosted by default, giving you control over your infrastructure and data. Follow our <a href="/pro/docs/latest/self-hosting/installation/">installation guide</a> to get started.'
       },
       {
         title: 'Do you offer a managed cloud service?',
@@ -402,7 +402,7 @@ const PlansView: FunctionComponent<{
                       </div>
 
                       <p>
-                        <Link href='/pro/docs/self-hosting/installation/'>
+                        <Link href='/pro/docs/latest/self-hosting/installation/'>
                           Self-hosted deployment
                         </Link>{' '}
                         with full control of your data
@@ -415,7 +415,7 @@ const PlansView: FunctionComponent<{
                       </div>
 
                       <p>
-                        <Link href='/pro/docs/features/data-synchronization-team-collaboration/'>
+                        <Link href='/pro/docs/latest/features/data-synchronization-team-collaboration/'>
                           Real-time team collaboration
                         </Link>
                       </p>
@@ -427,7 +427,7 @@ const PlansView: FunctionComponent<{
                       </div>
 
                       <p>
-                        <Link href='/pro/docs/features/api-mock-deployments/'>
+                        <Link href='/pro/docs/latest/features/api-mock-deployments/'>
                           Deploy and manage API mock instances
                         </Link>
                       </p>
@@ -456,7 +456,7 @@ const PlansView: FunctionComponent<{
 
                       <p>
                         Embedded{' '}
-                        <Link href='/pro/docs/clients/embedded-web-application/'>
+                        <Link href='/pro/docs/latest/clients/embedded-web-application/'>
                           web application
                         </Link>
                       </p>
@@ -618,7 +618,7 @@ const PlansView: FunctionComponent<{
                           </tr>
                           <tr>
                             <td>
-                              <Link href='/pro/docs/clients/embedded-web-application/'>
+                              <Link href='/pro/docs/latest/clients/embedded-web-application/'>
                                 Embedded web application
                               </Link>{' '}
                               <CustomTooltip text='The embedded web application allows you to run Mockoon directly within your web browser. Mockoon Pro is also compatible with the desktop application.'></CustomTooltip>
@@ -628,7 +628,7 @@ const PlansView: FunctionComponent<{
                           </tr>
                           <tr>
                             <td>
-                              <Link href='/pro/docs/administration/dashboard-settings/'>
+                              <Link href='/pro/docs/latest/administration/dashboard-settings/'>
                                 Administration dashboard
                               </Link>
                             </td>
@@ -637,7 +637,7 @@ const PlansView: FunctionComponent<{
                           </tr>
                           <tr>
                             <td>
-                              <Link href='/pro/docs/features/data-synchronization-team-collaboration/'>
+                              <Link href='/pro/docs/latest/features/data-synchronization-team-collaboration/'>
                                 Real-time collaboration
                               </Link>
                             </td>
@@ -647,7 +647,7 @@ const PlansView: FunctionComponent<{
 
                           <tr>
                             <td>
-                              <Link href='/pro/docs/features/api-mock-deployments/'>
+                              <Link href='/pro/docs/latest/features/api-mock-deployments/'>
                                 Deploy and manage mock instances
                               </Link>
                             </td>
@@ -656,7 +656,7 @@ const PlansView: FunctionComponent<{
                           </tr>
                           <tr>
                             <td>
-                              <Link href='/pro/docs/administration/authentication/'>
+                              <Link href='/pro/docs/latest/administration/authentication/'>
                                 Local accounts and member invitations
                               </Link>
                             </td>
@@ -665,7 +665,7 @@ const PlansView: FunctionComponent<{
                           </tr>
                           <tr>
                             <td>
-                              <Link href='/pro/docs/administration/authentication/#openid-connect-oidc-single-sign-on'>
+                              <Link href='/pro/docs/latest/administration/authentication/#openid-connect-oidc-single-sign-on'>
                                 OpenID Connect (OIDC) Single Sign-On
                               </Link>
                             </td>
@@ -674,7 +674,7 @@ const PlansView: FunctionComponent<{
                           </tr>
                           <tr>
                             <td>
-                              <Link href='/pro/docs/administration/roles-and-permissions/'>
+                              <Link href='/pro/docs/latest/administration/roles-and-permissions/'>
                                 Roles and permissions
                               </Link>
                             </td>
@@ -683,7 +683,7 @@ const PlansView: FunctionComponent<{
                           </tr>
                           <tr>
                             <td>
-                              <Link href='/pro/docs/administration/audit-trail/'>
+                              <Link href='/pro/docs/latest/administration/audit-trail/'>
                                 Audit trail
                               </Link>
                             </td>

@@ -79,6 +79,7 @@ const heading = (props) => {
 const Markdown: FunctionComponent<{
   body: string;
   version?: string;
+  proVersion?: string;
   slug?: string;
 }> = function (props) {
   return (
@@ -128,7 +129,7 @@ const Markdown: FunctionComponent<{
             if (isCloudDocs) {
               prefix = props.slug.replace(/^docs\//, 'docs/cloud/');
             } else if (isProDocs) {
-              prefix = props.slug.replace(/^docs\//, 'docs/pro/');
+              prefix = props.slug.replace(/^(pro\/)?docs\//, 'docs/pro/');
             }
             src = `/images/${prefix}/${(src as string)
               .replace('cloud-docs-img:', '')
@@ -186,7 +187,7 @@ const Markdown: FunctionComponent<{
         h5: heading,
         h6: heading
       }}
-      urlTransform={urlTransform(props.version)}
+      urlTransform={urlTransform(props.version, props.proVersion)}
     />
   );
 };

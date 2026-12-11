@@ -16,7 +16,7 @@ const proFeatures = [
     imgSrc: '/images/pro/mockoon-pro-real-time-collaboration-presence.png',
     imgAlt: 'mockoon application screenshot showing users collaborating',
     cta: 'Read the documentation',
-    ctaLink: '/pro/docs/features/data-synchronization-team-collaboration/'
+    ctaLink: '/pro/docs/latest/features/data-synchronization-team-collaboration/'
   },
   {
     title: 'Instantly <span class="text-primary">deploy</span> your mock APIs',
@@ -25,7 +25,7 @@ const proFeatures = [
     imgSrc: '/images/pro/mockoon-pro-api-mock-deployment.png',
     imgAlt: 'mockoon application screenshot showing list of deployed APIs',
     cta: 'Read the documentation',
-    ctaLink: '/pro/docs/features/api-mock-deployments/'
+    ctaLink: '/pro/docs/latest/features/api-mock-deployments/'
   },
   {
     title:
@@ -36,7 +36,7 @@ const proFeatures = [
     imgAlt:
       'Mockoon Pro embedded web application showing a mock API workspace in a browser',
     cta: 'Explore the embedded web app',
-    ctaLink: '/pro/docs/clients/embedded-web-application/'
+    ctaLink: '/pro/docs/latest/clients/embedded-web-application/'
   },
   {
     title:
@@ -47,7 +47,7 @@ const proFeatures = [
     imgAlt:
       'Mockoon Pro audit trail showing user, security, and workspace activity',
     cta: 'Explore Pro administration',
-    ctaLink: '/pro/docs/administration/authentication/'
+    ctaLink: '/pro/docs/latest/administration/authentication/'
   },
   {
     title: 'Get <span class="text-primary">help</span> when you need it',

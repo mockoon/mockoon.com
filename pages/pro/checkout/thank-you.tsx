@@ -19,7 +19,7 @@ export default function ProCheckoutThankYou() {
                 sent to the email address provided during checkout.
               </p>
               <Link
-                href='/pro/docs/discover-mockoon-pro/'
+                href='/pro/docs/latest/discover-mockoon-pro/'
                 className='btn btn-primary'
               >
                 Read the Mockoon Pro documentation

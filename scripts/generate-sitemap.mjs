@@ -22,7 +22,8 @@ function addPage(frequency, priority) {
   return function (path) {
     let route = path
       .replace(/\\/g, '/')
-      .replace('/cloud-docs/', '/cloud/docs/');
+      .replace('/cloud-docs/', '/cloud/docs/')
+      .replace('/pro-docs/', '/pro/docs/');
     route =
       (route.includes('/index') ? route.replace('/index', '') : route) + '/';
 
@@ -242,6 +243,11 @@ Promise.all([
     ['/old-releases/cli', '/old-releases/desktop', '/old-releases/serverless']
   ),
   generateSitemap('content/docs/latest/**/*.md', 'docs', '^(content|pages)'),
+  generateSitemap(
+    'content/pro-docs/latest/**/*.md',
+    'pro-docs',
+    '^(content|pages)'
+  ),
   generateSitemap(
     'content/cloud-docs/**/*.md',
     'cloud-docs',

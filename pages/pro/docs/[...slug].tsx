@@ -1,6 +1,8 @@
 import matter from 'gray-matter';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { ChangeEvent, useEffect, useState } from 'react';
+import { rsort as semverSort } from 'semver';
 import Markdown from '../../../components/markdown';
 import Meta from '../../../components/meta';
 import Layout from '../../../layout/layout';
@@ -10,12 +12,12 @@ import {
   DocsNavItem,
   DocsTopicData
 } from '../../../models/docs.model';
-import { sortByOrder } from '../../../utils/utils';
+import { getDesktopLatestVersion, sortByOrder } from '../../../utils/utils';
 
 /**
- * Browse the ./content/cluod-docs/... folder and list all the topics.
+ * Browse the ./content/pro-docs/... folder and list all the topics.
  * Content files name must follow this pattern:
- * {category}/{topic}.md
+ * {version}/{category}/{topic}.md
  *
  * Category depth cannot be higher than 1.
  *
@@ -29,7 +31,7 @@ export async function getStaticPaths() {
       return {
         params: {
           slug: [
-            // create slug from the path parts (path / file name (-ext))
+            // create slug from the path parts (version / path / file name (-ext))
             ...pathParts.slice(1).map((part, partIndex, parts) => {
               if (partIndex === parts.length - 1) {
                 return part.split('.')[0];
@@ -49,10 +51,13 @@ export async function getStaticPaths() {
 }
 
 export async function getStaticProps({ params }) {
+  const slugVersion = params.slug[0];
+
   // get all documentation file list
   const docsData = ((files) => {
     const filePaths = files.keys();
     const fileContents: any[] = filePaths.map(files);
+    const versions = new Set<string>();
     const topicList: {
       slug: string;
       data: DocsTopicData;
@@ -61,28 +66,32 @@ export async function getStaticProps({ params }) {
 
     filePaths.forEach((filePath, index) => {
       const pathParts = filePath.split('/');
-      console.log(pathParts);
+      const version = pathParts[1];
 
-      // we remove both /docs and version from the current slug
-      const topicPath = pathParts.slice(1).map((part, partIndex, parts) => {
-        if (partIndex === parts.length - 1) {
-          return part.split('.')[0];
-        }
-        return part;
-      });
+      versions.add(version);
 
-      const fileContent = fileContents[index];
-      const parsedContent = matter(fileContent.default);
-      topicList.push({
-        slug: `${topicPath.join('/')}`,
-        data: parsedContent.data as DocsTopicData,
-        categoryName: topicPath.length === 2 ? topicPath[0] : null
-      });
+      // only push topic from the current slug version in the list
+      if (version === slugVersion) {
+        // we remove both /pro-docs and version from the current slug
+        const topicPath = pathParts.slice(2).map((part, partIndex, parts) => {
+          if (partIndex === parts.length - 1) {
+            return part.split('.')[0];
+          }
+          return part;
+        });
+
+        const fileContent = fileContents[index];
+        const parsedContent = matter(fileContent.default);
+        topicList.push({
+          slug: `${slugVersion}/${topicPath.join('/')}`,
+          data: parsedContent.data as DocsTopicData,
+          categoryName: topicPath.length === 2 ? topicPath[0] : null
+        });
+      }
     });
 
-    console.log(topicList);
-
     return {
+      versions: Array.from(versions),
       list: topicList
     };
   })(require.context('../../../content/pro-docs', true, /\.\/.+\.md$/));
@@ -134,21 +143,49 @@ export async function getStaticProps({ params }) {
 
   return {
     props: {
-      slug: `docs/${params.slug.join('/')}`,
+      latestVersion: await getDesktopLatestVersion(),
+      slug: `pro/docs/${params.slug.join('/')}`,
       navItems,
+      versions: docsData.versions,
       topicData: parsedContent.data,
       topicBody: parsedContent.content
     }
   };
 }
 
-export default function CloudDocs(props: {
+export default function ProDocs(props: {
+  latestVersion: string;
   slug: string;
   navItems: DocsNavData;
   topicData: DocsTopicData;
   topicBody: string;
+  versions: string[];
 }) {
   const router = useRouter();
+  const currentVersion = props.slug.split('/')[2];
+  const [selectedVersion, setSelectedVersion] = useState(currentVersion);
+
+  useEffect(() => {
+    setSelectedVersion(currentVersion);
+  }, [currentVersion]);
+
+  const sortedVersions = semverSort(
+    props.versions.filter((version) => version !== 'latest')
+  );
+  sortedVersions.unshift('latest');
+  const versionsMenu = sortedVersions.map((version: string) => {
+    let label = version;
+    if (version === 'latest') {
+      label = `v${props.latestVersion} (${version})`;
+    }
+
+    return { value: version, label };
+  });
+
+  const switchVersion = (event: ChangeEvent<HTMLSelectElement>) => {
+    setSelectedVersion(event.target.value);
+    router.push(`/pro/docs/${event.target.value}/discover-mockoon-pro/`);
+  };
 
   return (
     <Layout footerBanner='contact'>
@@ -164,6 +201,24 @@ export default function CloudDocs(props: {
             <aside className='flex-grow-1 py-8 py-lg-10'>
               <div className='content mb-5'>
                 <h3>Mockoon Pro's documentation</h3>
+                <div className='select'>
+                  <select
+                    className='form-select form-select-xs'
+                    aria-label='Versions menu'
+                    value={selectedVersion}
+                    onChange={switchVersion}
+                  >
+                    {versionsMenu.map((version, versionIndex) => (
+                      <option
+                        aria-label={`Version ${version.label}`}
+                        key={`version${versionIndex}`}
+                        value={version.value}
+                      >
+                        {version.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
               <hr />
               <ul className='card-list list'>
@@ -218,7 +273,12 @@ export default function CloudDocs(props: {
                   )}
                 </div>
               )}
-              <Markdown body={props.topicBody} slug={props.slug} />
+              <Markdown
+                body={props.topicBody}
+                version={currentVersion}
+                proVersion={currentVersion}
+                slug={props.slug}
+              />
             </section>
           </div>
         </div>

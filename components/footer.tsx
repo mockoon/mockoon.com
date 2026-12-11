@@ -146,7 +146,7 @@ const Footer: FunctionComponent<{
               </li>
               <li className='mb-2'>
                 <Link
-                  href='/pro/docs/discover-mockoon-pro/'
+                  href='/pro/docs/latest/discover-mockoon-pro/'
                   className='text-reset'
                 >
                   Pro Docs
@@ -164,7 +164,7 @@ const Footer: FunctionComponent<{
               </li>
               <li className='mb-2'>
                 {/* Do not use <Link>, as routes with a dot inside get rewritten without trailing slash */}
-                <a href='/releases/9.11.0/' className='text-reset'>
+                <a href='/releases/9.12.0/' className='text-reset'>
                   Releases
                 </a>
               </li>
@@ -410,15 +410,6 @@ const Footer: FunctionComponent<{
           <p className='text-gray-500 h6'>
             &copy; Mockoon 2017 - {new Date().getFullYear()}
           </p>
-
-          {(router.route.includes('use-cases') ||
-            router.route.includes('custom-services')) && (
-            <p>
-              <a href='https://storyset.com' className='text-gray-500 h6'>
-                Illustrations by Storyset
-              </a>
-            </p>
-          )}
         </div>
       </div>
     </footer>

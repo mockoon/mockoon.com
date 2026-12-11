@@ -44,7 +44,7 @@ const tasks: {
 } = {
   released: [
     {
-      link: '/pro/docs/features/api-mock-deployments/#instance-url-and-visibility',
+      link: '/pro/docs/latest/features/api-mock-deployments/#instance-url-and-visibility',
       title: 'Path-based routing support',
       pro: true,
       target: null
@@ -73,12 +73,12 @@ const tasks: {
     },
     {
       title: 'Workspaces support',
-      link: '/pro/docs/features/workspaces/',
+      link: '/pro/docs/latest/features/workspaces/',
       pro: true
     },
     {
       title: 'Update user roles',
-      link: '/pro/docs/administration/roles-and-permissions/',
+      link: '/pro/docs/latest/administration/roles-and-permissions/',
       pro: true
     },
     {

@@ -35,7 +35,7 @@ The first beta includes:
 - **roles, permissions, and an audit trail** for managing access and reviewing activity,
 - **offline license validation**, with no telemetry or phoning home.
 
-You can explore all the capabilities in the [Mockoon Pro documentation](/pro/docs/discover-mockoon-pro/) or follow the [installation guide](/pro/docs/self-hosting/installation/) to deploy the beta.
+You can explore all the capabilities in the [Mockoon Pro documentation](/pro/docs/latest/discover-mockoon-pro/) or follow the [installation guide](/pro/docs/latest/self-hosting/installation/) to deploy the beta.
 
 ![#sub#Mockoon Pro architecture diagram](/images/blog/mockoon-pro-self-hosted-beta/mockoon-pro-architecture-diagram.png)
 

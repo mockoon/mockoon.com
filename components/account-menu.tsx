@@ -85,23 +85,6 @@ const AccountMenu: FunctionComponent = function () {
                         Instances
                       </Link>
                     </li>
-
-                    {isTeamPlan && (
-                      <li
-                        className={`list-item ${
-                          router.pathname.includes('account/access-tokens')
-                            ? 'active'
-                            : ''
-                        }`}
-                      >
-                        <Link
-                          href='/account/access-tokens/'
-                          className='list-link text-reset ps-4'
-                        >
-                          Access tokens
-                        </Link>
-                      </li>
-                    )}
                   </>
                 )}
                 {isTeamPlan &&

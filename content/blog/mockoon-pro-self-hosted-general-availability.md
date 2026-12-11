@@ -31,7 +31,7 @@ Mockoon Pro packages a complete, team-wide mock API platform into a single light
 - **Embedded web application** to design, inspect, and deploy mock APIs directly from a browser.
 - **Completely offline operation** with zero telemetry, phoning home, or external API calls.
 
-You can explore all capabilities in the [Mockoon Pro documentation](/pro/docs/discover-mockoon-pro/) or follow the [installation guide](/pro/docs/self-hosting/installation/) to deploy it.
+You can explore all capabilities in the [Mockoon Pro documentation](/pro/docs/latest/discover-mockoon-pro/) or follow the [installation guide](/pro/docs/latest/self-hosting/installation/) to deploy it.
 
 ## What's new in the general availability release
 
@@ -52,24 +52,24 @@ Instance Owners can create workspaces and assign users to one or more of them:
 
 ![Workspace selector in the application](/images/blog/mockoon-pro-self-hosted-general-availability/workspace-environment-selector.png)
 
-Existing Mockoon Pro beta installations are migrated automatically on startup: a **Default** workspace is created once, and all existing remote environments and non-Owner users are assigned to it. Learn more in the [workspaces and team access documentation](/pro/docs/features/workspaces/).
+Existing Mockoon Pro beta installations are migrated automatically on startup: a **Default** workspace is created once, and all existing remote environments and non-Owner users are assigned to it. Learn more in the [workspaces and team access documentation](/pro/docs/latest/features/workspaces/).
 
 ### Mixed authentication mode (Local + OIDC SSO)
 
 During the beta, instances had to choose between local database accounts or OpenID Connect (OIDC) Single Sign-On. Mockoon Pro now supports a **mixed authentication mode**, enabling local username/password accounts and OIDC SSO at the same time.
 
-This allows organizations to progressively roll out enterprise SSO while keeping local password access for specific users, contractors, or administrators. When an existing local user signs in through OIDC with a matching verified email, their account is automatically linked and OIDC supersedes password authentication for that account. Learn more in the [authentication documentation](/pro/docs/administration/authentication/).
+This allows organizations to progressively roll out enterprise SSO while keeping local password access for specific users, contractors, or administrators. When an existing local user signs in through OIDC with a matching verified email, their account is automatically linked and OIDC supersedes password authentication for that account. Learn more in the [authentication documentation](/pro/docs/latest/administration/authentication/).
 
 ### User role management and expanded audit trail
 
 Administration controls have been expanded to make day-to-day team management easier:
 
 - **Role management**: Owners can now promote Users to Owners or demote Owners back to Users directly from the administration portal, with built-in safeguards preventing self-demotion or removing the last Owner.
-- **Settings audit logging**: Changes made to instance settings—alongside workspace creation, renames, membership updates, and role changes—are now tracked in the [audit trail](/pro/docs/administration/audit-trail/).
+- **Settings audit logging**: Changes made to instance settings—alongside workspace creation, renames, membership updates, and role changes—are now tracked in the [audit trail](/pro/docs/latest/administration/audit-trail/).
 
 ### Automatic major-version migrations
 
-To make upgrades predictable and low-maintenance, Mockoon Pro now performs **automatic synchronized-environment migrations during major-version upgrades**. When a newer major server version starts, all persisted remote environments are migrated centrally before clients connect, without requiring a user to open the desktop or web client first. Learn more in the [migrations documentation](/pro/docs/self-hosting/migrations/).
+To make upgrades predictable and low-maintenance, Mockoon Pro now performs **automatic synchronized-environment migrations during major-version upgrades**. When a newer major server version starts, all persisted remote environments are migrated centrally before clients connect, without requiring a user to open the desktop or web client first. Learn more in the [migrations documentation](/pro/docs/latest/self-hosting/migrations/).
 
 ### Streamlined desktop and web client experience
 

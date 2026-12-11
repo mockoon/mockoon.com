@@ -62,23 +62,6 @@ The visibility of the environment can be set to **public** or **private**. Here 
 
 It is not possible to switch the region of an already deployed instance. If you want to deploy the same environment in a different region, you will need to stop the current instance and deploy it again in the desired region. The new instance will have a different URL and API key.
 
-## Self-host with the CLI
-
-Starting with Mockoon v9.5.0, you can use [Mockoon CLI](/cli/) to **deploy your cloud mocks to your own infrastructure** instead of using Mockoon's cloud servers.
-
-> 💡 Running a cloud mock with the CLI is currently a feature requiring a Team or higher plan.
-
-The application will provide you with the necessary **commands and instructions** to set up and run the mock on your own servers:
-
-![cloud deployment with CLI{1200x479}](cloud-docs-img:cli-pull-instructions.png)
-
-The necessary steps are:
-
-- **Create an access token** with the `environment:read` permission (see [Access tokens](cloud-docs:access-tokens#managing-your-access-tokens)).
-- Use the provided `mockoon-cli start --data cloud://... --token <your-token>` **command** to run the cloud environment on your server.
-
-You can also refer to the CLI documentation on [how to pull and run a cloud mock](https://github.com/mockoon/mockoon/blob/main/packages/cli/README.md#run-a-cloud-hosted-mockoon-environment).
-
 ## Unsupported features
 
 The cloud deployment feature does not support the following features:

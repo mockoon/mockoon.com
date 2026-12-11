@@ -12,7 +12,7 @@ date: '2026-07-22'
 mockApiFile: https://raw.githubusercontent.com/mockoon/mock-samples/refs/heads/main/tutorials/weighted-responses-custom-templating.json
 ---
 
-Custom templating rules are powerful. If you've used them for [**rate limiting**](/tutorials/implement-rate-limiting-custom-templates), you already know they can go beyond simple field checks. The same engine can serve **weighted (probabilistic) responses**, which is perfect for simulating flaky endpoints or intermittent failures.
+Custom templating rules are powerful. If you've used them for [**rate limiting**](/tutorials/implement-rate-limiting-custom-templates/), you already know they can go beyond simple field checks. The same engine can serve **weighted (probabilistic) responses**, which is perfect for simulating flaky endpoints or intermittent failures.
 
 > ⚠️ This tutorial requires v9.0.0 or later of Mockoon. You can download the latest version of Mockoon [here](https://mockoon.com/download/).
 

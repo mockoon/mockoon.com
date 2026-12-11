@@ -257,7 +257,7 @@ export default function AwsMarketplaceLanding() {
                     operations.
                   </p>
                   <Link
-                    href='/pro/docs/self-hosting/installation/'
+                    href='/pro/docs/latest/self-hosting/installation/'
                     className='fw-bold'
                   >
                     Read the installation guide{' '}

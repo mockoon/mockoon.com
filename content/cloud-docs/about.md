@@ -38,7 +38,6 @@ Below is a table listing the versions in which each Mockoon Cloud feature was in
 | Cloud deployments                                   | [≥ v8.3.0](/releases/8.3.0/)                     |
 | - Custom subdomains                                 | [≥ v9.1.0](/releases/9.1.0/)                     |
 | - Region choice                                     | [≥ v9.3.0](/releases/9.3.0/)                     |
-| - [Self-host with CLI](cloud-docs:api-mock-cloud-deployments#self-host-with-the-cli)                                | [≥ v9.5.0](/releases/9.5.0/)                     |
 | Data synchronization / Real-time team collaboration | [≥ v8.0.0](/releases/8.0.0/)                     |
 | AI assistants                                       |                                                  |
 | - Templates                                         | [≥ v3.1.0](/releases/3.1.0/) (free since v8.0.0) |

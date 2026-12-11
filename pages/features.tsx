@@ -19,7 +19,7 @@ const features: CardData[] = [
       'Create and edit mock APIs directly in your browser without installing the desktop application.',
     links: [
       {
-        src: '/pro/docs/clients/embedded-web-application/',
+        src: '/pro/docs/latest/clients/embedded-web-application/',
         text: 'Documentation →'
       }
     ]
@@ -32,7 +32,7 @@ const features: CardData[] = [
       'Self-host Mockoon Pro on-premises, in your private cloud, or on an isolated or air-gapped network with full control over your data.',
     links: [
       {
-        src: '/pro/docs/self-hosting/installation/',
+        src: '/pro/docs/latest/self-hosting/installation/',
         text: 'Installation guide →'
       }
     ]
@@ -62,7 +62,7 @@ const features: CardData[] = [
       'Deploy and manage running mock APIs on your private infrastructure with automatic subdomain routing.',
     links: [
       {
-        src: '/pro/docs/features/api-mock-deployments/',
+        src: '/pro/docs/latest/features/api-mock-deployments/',
         text: 'Documentation →'
       }
     ]
@@ -75,7 +75,7 @@ const features: CardData[] = [
       'Manage invitations and users with local accounts or OpenID Connect (OIDC) Single Sign-On.',
     links: [
       {
-        src: '/pro/docs/administration/authentication/',
+        src: '/pro/docs/latest/administration/authentication/',
         text: 'Documentation →'
       }
     ]
@@ -104,7 +104,7 @@ const features: CardData[] = [
       'Synchronize mock APIs across devices and collaborate with your team in real time.',
     links: [
       {
-        src: '/pro/docs/features/data-synchronization-team-collaboration/',
+        src: '/pro/docs/latest/features/data-synchronization-team-collaboration/',
         text: 'Documentation →'
       }
     ]
@@ -117,7 +117,7 @@ const features: CardData[] = [
       'Organize synchronized mock APIs into workspaces and control which team members can access, edit, and deploy them.',
     links: [
       {
-        src: '/pro/docs/features/workspaces/',
+        src: '/pro/docs/latest/features/workspaces/',
         text: 'Documentation →'
       }
     ]
@@ -151,7 +151,7 @@ const features: CardData[] = [
       'Track administrative, security, and workspace events across your Mockoon Pro instance.',
     links: [
       {
-        src: '/pro/docs/administration/audit-trail/',
+        src: '/pro/docs/latest/administration/audit-trail/',
         text: 'Documentation →'
       }
     ]
@@ -188,17 +188,6 @@ const features: CardData[] = [
       {
         src: '/docs/latest/callbacks/overview/',
         text: 'Documentation →'
-      }
-    ]
-  },
-  {
-    title: 'Serverless compatibility',
-    description:
-      'Run your mock APIs in serverless environments: AWS Lambda, GCP/Firebase Functions, etc',
-    links: [
-      {
-        src: '/serverless/',
-        text: 'Serverless library →'
       }
     ]
   },

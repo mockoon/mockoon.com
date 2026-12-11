@@ -91,7 +91,7 @@
     "concurrently": "10.0.7",
     "cross-env": "10.1.0",
     "cross-var": "1.1.0",
-    "firebase-tools": "15.34.2",
+    "firebase-tools": "15.38.1",
     "image-size": "2.1.0",
     "prettier": "3.10.2",
     "typescript": "5.9.3"

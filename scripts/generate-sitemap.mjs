@@ -143,12 +143,20 @@ async function generateSitemap(
 ) {
   let files = await glob(path);
 
-  files = files.map((file) => {
-    return file
-      .replace(new RegExp(toRemove), '')
-      .replace('.tsx', '')
-      .replace('.md', '');
-  });
+  files = files
+    .filter(
+      (file) =>
+        !file
+          .replace(/\\/g, '/')
+          .split('/')
+          .some((segment) => segment.startsWith('_') || segment.startsWith('['))
+    )
+    .map((file) => {
+      return file
+        .replace(new RegExp(toRemove), '')
+        .replace('.tsx', '')
+        .replace('.md', '');
+    });
 
   if (exclude && exclude.length) {
     files = files.filter(
@@ -172,7 +180,7 @@ if (!existsSync('public/sitemaps/')) {
 
 Promise.all([
   generateSitemap(
-    'pages/!(_)*.tsx',
+    'pages/*.tsx',
     'root-pages',
     '^pages',
     ['/templates', '/pro', '/pro/aws-marketplace', '/pro/resellers'],
@@ -197,32 +205,32 @@ Promise.all([
   ),
   generateSitemap('pages/integrations/*.tsx', 'integrations', '^pages'),
   generateSitemap(
-    '{pages,content}/tutorials/!([[])*.{tsx,md}',
+    '{pages,content}/tutorials/*.{tsx,md}',
     'tutorials',
     '^(content|pages)'
   ),
   generateSitemap(
-    '{pages,content}/articles/!([[])*.{tsx,md}',
+    '{pages,content}/articles/*.{tsx,md}',
     'articles',
     '^(content|pages)'
   ),
   generateSitemap(
-    '{pages,content}/blog/!([[])*.{tsx,md}',
+    '{pages,content}/blog/*.{tsx,md}',
     'blog',
     '^(content|pages)'
   ),
   generateSitemap(
-    '{pages,content}/case-studies/!([[])*.{tsx,md}',
+    '{pages,content}/case-studies/*.{tsx,md}',
     'case-studies',
     '^(content|pages)'
   ),
   generateSitemap(
-    '{pages,content}/use-cases/!([[])*.{tsx,md}',
+    '{pages,content}/use-cases/*.{tsx,md}',
     'use-cases',
     '^(content|pages)'
   ),
   generateSitemap(
-    '{pages,content}/compare/!([[])*.{tsx,md}',
+    '{pages,content}/compare/*.{tsx,md}',
     'comparisons',
     '^(content|pages)'
   ),

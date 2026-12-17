@@ -52,7 +52,7 @@
     "date-fns": "4.4.0",
     "eslint-config-next": "16.4.6",
     "fast-xml-parser": "5.12.1",
-    "firebase": "12.19.0",
+    "firebase": "13.5.1",
     "github-slugger": "2.0.0",
     "glob": "14.0.6",
     "gray-matter": "4.0.3",

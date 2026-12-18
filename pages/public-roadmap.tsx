@@ -44,6 +44,26 @@ const tasks: {
 } = {
   released: [
     {
+      title: 'Two-factor authentication',
+      pro: true,
+      target: null
+    },
+    {
+      title: 'CLI pulls from Pro instance',
+      pro: true,
+      target: null
+    },
+    {
+      title: 'Pro API: read mocks',
+      pro: true,
+      target: null
+    },
+    {
+      title: 'Pro API: MCP support',
+      pro: true,
+      target: null
+    },
+    {
       link: '/pro/docs/features/api-mock-deployments/#instance-url-and-visibility',
       title: 'Path-based routing support',
       pro: true,
@@ -136,11 +156,6 @@ const tasks: {
     }
   ],
   planned: [
-    {
-      title: 'Two-factor authentication',
-      pro: true,
-      target: null
-    },
     {
       title: 'Workspace manager role',
       pro: true,

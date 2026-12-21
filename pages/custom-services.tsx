@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { FunctionComponent } from 'react';
 import AlternatedFeatures from '../components/alternated-features';
 import Hero from '../components/hero';
@@ -49,20 +50,38 @@ const Services: FunctionComponent = function () {
         subtitle='We can help you get started with Mockoon through training, support, and custom development. Contact us for more information about our custom services.'
       />
 
-      <section className='py-6 py-md-8 border-top bg-gradient-light-white'>
+      <section className='py-7 py-md-9 border-top border-bottom border-gray-300 bg-gradient-light-white'>
         <div className='container text-lg-start text-center'>
           <AlternatedFeatures features={services} imgClassName='w-lg-50' />
         </div>
       </section>
 
-      <section className='pb-6 pb-md-8'>
+      <section className='py-8 py-md-10'>
         <div className='container'>
           <div className='row justify-content-center'>
-            <div className='col-md-6 text-center'>
-              <a href='/contact-form/' className='btn btn-primary mb-6 lift'>
-                Contact us
-                <i className='icon-arrow_forward ms-2'></i>
-              </a>
+            <div className='col-12 col-lg-8 text-center'>
+              <h2 className='fw-bold mb-2'>
+                Let's tailor Mockoon to your engineering team
+              </h2>
+              <p className='text-gray-700 mb-5'>
+                Tell us about your architecture, timeline, or training goals and
+                we'll put together a custom engagement.
+              </p>
+              <div className='d-flex flex-wrap justify-content-center gap-3'>
+                <Link
+                  href='/contact-form/'
+                  className='btn btn-primary px-5 lift shadow-sm'
+                >
+                  Contact us{' '}
+                  <i className='icon-arrow_forward ms-2' aria-hidden='true'></i>
+                </Link>
+                <Link
+                  href='/training/'
+                  className='btn btn-outline-white bg-white px-5 lift shadow-sm'
+                >
+                  Explore live training
+                </Link>
+              </div>
             </div>
           </div>
         </div>

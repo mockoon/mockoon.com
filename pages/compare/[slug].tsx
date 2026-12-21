@@ -3,13 +3,15 @@ import Head from 'next/head';
 import Link from 'next/link';
 import Article from '../../components/article';
 import Breadcrumb from '../../components/breadcrumb';
+import LandingCta from '../../components/landing-cta';
 import Meta from '../../components/meta';
 import Layout from '../../layout/layout';
-import { ArticleData } from '../../models/common.model';
+import { ArticleData, ArticleList } from '../../models/common.model';
 import {
   buildIndexStaticProps,
   buildSlugStaticPaths
 } from '../../utils/static-builders';
+import { orderArticles } from '../../utils/utils';
 
 export async function getStaticProps({ params }) {
   const fileContent = await require(`../../content/compare/${params.slug}.md`);
@@ -23,9 +25,10 @@ export async function getStaticProps({ params }) {
   return {
     props: {
       slug: `compare/${params.slug}`,
+      currentSlug: params.slug,
       articleData: parsedContent.data,
       articleBody: parsedContent.content,
-      articles
+      articles: orderArticles(articles)
     }
   };
 }
@@ -34,10 +37,15 @@ export const getStaticPaths = buildSlugStaticPaths('compare');
 
 export default function ComparisonGuide(props: {
   slug: string;
+  currentSlug: string;
   articleData: ArticleData;
   articleBody: string;
-  articles: any;
+  articles: ArticleList;
 }) {
+  const otherComparisons = props.articles.filter(
+    (article) => !article.data.hidden && article.slug !== props.currentSlug
+  );
+
   return (
     <Layout footerBanner='download'>
       {props.articleData.canonical && (
@@ -54,7 +62,7 @@ export default function ComparisonGuide(props: {
       />
 
       <Breadcrumb
-        currentTitle={props.articleData.title}
+        currentTitle={props.articleData.shortTitle || props.articleData.title}
         parentLink='/compare/'
         parentTitle='Comparisons'
       />
@@ -65,30 +73,31 @@ export default function ComparisonGuide(props: {
         articleBody={props.articleBody}
         articleData={props.articleData}
       />
-      {props.articles.length > 0 && (
-        <div className='container'>
-          <section className='row pt-3 pb-8'>
-            <div className='col text-center fs-4'>
-              <p>
-                For more comparisons between Mockoon and other tools, check out
-                our other articles:
-              </p>
-              {props.articles.map((article, articleIndex) => {
-                if (!props.slug.includes(article.slug)) {
-                  return (
-                    <span key={article.slug}>
-                      <Link href={`/compare/${article.slug}`}>
-                        {article.data.shortTitle}
-                      </Link>
-                      {articleIndex !== props.articles.length - 1 && ', '}
-                    </span>
-                  );
-                }
-              })}
+
+      {otherComparisons.length > 0 && (
+        <section className='py-8 border-top border-bottom border-gray-300 bg-gradient-light-white'>
+          <div className='container text-center' style={{ maxWidth: '920px' }}>
+            <h2 className='h4 fw-bold mb-2'>Compare Mockoon with others</h2>
+            <p className='fs-sm text-gray-700 mb-4'>
+              Explore side-by-side comparisons between Mockoon and other API
+              mocking tools.
+            </p>
+            <div className='d-flex flex-wrap justify-content-center gap-2'>
+              {otherComparisons.map((article) => (
+                <Link
+                  key={article.slug}
+                  href={`/compare/${article.slug}/`}
+                  className='btn btn-outline-white bg-white btn-xs px-3 shadow-sm'
+                >
+                  {article.data.shortTitle || article.data.title}
+                </Link>
+              ))}
             </div>
-          </section>
-        </div>
+          </div>
+        </section>
       )}
+
+      <LandingCta />
     </Layout>
   );
 }

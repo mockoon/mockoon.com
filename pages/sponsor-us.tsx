@@ -20,99 +20,107 @@ const SponsorUs: FunctionComponent = function () {
         subtitle='Mockoon is an independent open-source project. You can support our work by sponsoring the project or by subscribing to our Pro plans.'
       />
 
-      <div className='container pb-8'>
-        <div className='row d-flex flex-column align-items-center '>
-          <div className='col-12 col-lg-10 pt-5'>
-            <p>
-              Mockoon is an <strong>open-source project</strong> launched in
-              2017 by{' '}
+      <section className='py-7 py-md-9 border-top border-bottom border-gray-300 bg-gradient-light-white'>
+        <div className='container' style={{ maxWidth: '980px' }}>
+          <div
+            className='mx-auto mb-7 text-center'
+            style={{ maxWidth: '760px' }}
+          >
+            <p className='text-gray-800 mb-3'>
+              Mockoon is an <strong>independent open-source project</strong>{' '}
+              launched in 2017 by{' '}
               <a href='https://github.com/255kb' target='_blank' rel='noopener'>
                 Guillaume
-              </a>
-              , a developer passionate about APIs, with the help of{' '}
+              </a>{' '}
+              with the help of{' '}
               <Link href='/about/'>
-                <strong>dozens of amazing contributors</strong>
+                <strong>dozens of contributors</strong>
               </Link>
-              .
-            </p>
-            <p>
-              Completely <strong>free</strong> to use, Mockoon saves time for
-              thousands of developers around the world every day, and has been{' '}
+              . Completely <strong>free</strong> to use, it saves time for
+              thousands of developers every day and has been{' '}
               <strong>downloaded over 1 million times</strong>.
             </p>
-            <p>
-              {' '}
-              Maintaining and improving a tool at this scale takes a lot of time
-              and effort. If you find Mockoon useful and want to see it continue
-              to grow, you can <strong>
-                support us by becoming a sponsor
-              </strong>{' '}
-              and joining the many{' '}
-              <a
-                href='https://github.com/mockoon/mockoon/blob/main/backers.md'
-                target='_blank'
-                rel='noopener'
-              >
-                backers
-              </a>{' '}
-              who help make this possible.{' '}
+            <p className='text-gray-700 mb-0'>
+              Maintaining and improving tooling at this scale takes sustained
+              effort. Your support directly funds full-time development,
+              security updates, and long-term maintenance—while keeping our core
+              applications free and open-source.
             </p>
-            <p>
-              By sponsoring us, you're not only showing appreciation, you're
-              enabling us to <strong>dedicate more time to development</strong>,{' '}
-              <strong>new features</strong>, and{' '}
-              <strong>long-term maintenance</strong>. For higher sponsorship
-              tiers, it's also a great way to get your brand in front of a
-              developer audience that cares about APIs, testing, and
-              productivity.
-            </p>
-            <p className='text-center m-8'>
-              <a
-                href='https://github.com/sponsors/mockoon'
-                target='_blank'
-                rel='noopener'
-              >
-                <img
-                  src='/images/sponsors-btn-250.png'
-                  alt='sponsor button'
-                  width={250}
-                  height={71}
-                />
-              </a>
-            </p>
-            <p>
-              You can also{' '}
-              <strong>
-                support Mockoon by subscribing to our Pro offering
-              </strong>
-              , a powerful, hosted version of the tool that includes:{' '}
-              <strong>real-time team collaboration</strong>,{' '}
-              <strong>remote deployments</strong>,{' '}
-              <strong>enterprise-grade support</strong> ... and more to come!
-            </p>
-            <p className='text-center m-8'>
-              <a href='/pro/'>
-                <img
-                  src='/images/pro-btn-250.png'
-                  alt='discover mockoon cloud button'
-                  width={250}
-                  height={71}
-                />
-              </a>
-            </p>
-            <p>
-              Not in a position to sponsor or subscribe? You can still help!{' '}
-              <strong>Star us on GitHub</strong>,{' '}
-              <strong>share Mockoon with your peers</strong>, or{' '}
-              <strong>talk about us</strong> in your company, every bit helps!
-            </p>
-            <div className='text-center m-8'>
-              <GitHub />
+          </div>
+
+          <div className='row g-4'>
+            <div className='col-12 col-lg-4'>
+              <div className='card h-100 border border-gray-300 bg-white shadow-light-lg p-5 d-flex flex-column'>
+                <div className='badge badge-lg badge-rounded-circle text-bg-primary-subtle mb-4 align-self-start'>
+                  <i className='icon-savings' aria-hidden='true'></i>
+                </div>
+                <h2 className='h5 fw-bold mb-2'>Become a sponsor</h2>
+                <p className='fs-sm text-gray-700 mb-4 flex-grow-1'>
+                  Join our{' '}
+                  <a
+                    href='https://github.com/mockoon/mockoon/blob/main/backers.md'
+                    target='_blank'
+                    rel='noopener'
+                  >
+                    backers
+                  </a>{' '}
+                  with a one-time or monthly contribution on GitHub Sponsors.
+                  Higher tiers put your company logo in front of thousands of
+                  API developers.
+                </p>
+                <a
+                  href='https://github.com/sponsors/mockoon'
+                  target='_blank'
+                  rel='noopener'
+                  className='btn btn-primary btn-sm w-100 lift shadow-sm mt-auto'
+                >
+                  Sponsor on GitHub{' '}
+                  <i className='icon-open ms-1' aria-hidden='true'></i>
+                </a>
+              </div>
+            </div>
+
+            <div className='col-12 col-lg-4'>
+              <div className='card h-100 border border-primary bg-white shadow-light-lg p-5 d-flex flex-column'>
+                <div className='badge badge-lg badge-rounded-circle text-bg-warning mb-4 align-self-start'>
+                  <i className='icon-groups' aria-hidden='true'></i>
+                </div>
+                <h2 className='h5 fw-bold mb-2'>Subscribe to Mockoon Pro</h2>
+                <p className='fs-sm text-gray-700 mb-4 flex-grow-1'>
+                  Self-host real-time team collaboration, workspaces, an
+                  embedded web app, remote mock deployments, and priority
+                  support for your organization.
+                </p>
+                <Link
+                  href='/pro/'
+                  className='btn btn-outline-white bg-white btn-sm w-100 shadow-sm mt-auto'
+                >
+                  Discover Mockoon Pro →
+                </Link>
+              </div>
+            </div>
+
+            <div className='col-12 col-lg-4'>
+              <div className='card h-100 border border-gray-300 bg-white shadow-light-lg p-5 d-flex flex-column'>
+                <div className='badge badge-lg badge-rounded-circle text-bg-primary-subtle mb-4 align-self-start'>
+                  <i className='icon-star' aria-hidden='true'></i>
+                </div>
+                <h2 className='h5 fw-bold mb-2'>Star &amp; spread the word</h2>
+                <p className='fs-sm text-gray-700 mb-4 flex-grow-1'>
+                  Not in a position to sponsor or subscribe? Starring our GitHub
+                  repository and sharing Mockoon with your teammates helps the
+                  project grow!
+                </p>
+                <div className='mt-auto'>
+                  <GitHub />
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-      <section className='py-5 py-lg-10 border-top bg-gradient-light-white'>
+      </section>
+
+      <section className='py-8 py-lg-10'>
         <Sponsors showLink={false} />
       </section>
     </Layout>

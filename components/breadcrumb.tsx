@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { FunctionComponent } from 'react';
 
 const Breadcrumb: FunctionComponent<{
@@ -6,22 +7,24 @@ const Breadcrumb: FunctionComponent<{
   currentTitle: string;
 }> = function ({ parentTitle, parentLink, currentTitle }) {
   return (
-    <nav className='bg-gradient-light-white'>
+    <nav
+      aria-label='breadcrumb'
+      className='bg-gradient-light-white border-top border-bottom border-gray-300 py-2'
+    >
       <div className='container'>
-        <div className='row'>
-          <div className='col-12'>
-            <ol className='breadcrumb breadcrumb-scroll'>
-              <li className='breadcrumb-item'>
-                <a href={parentLink} className='text-gray-700'>
-                  {parentTitle}
-                </a>
-              </li>
-              <li className='breadcrumb-item active' aria-current='page'>
-                {currentTitle}
-              </li>
-            </ol>
-          </div>
-        </div>
+        <ol className='breadcrumb breadcrumb-scroll fs-xs mb-0'>
+          <li className='breadcrumb-item'>
+            <Link href={parentLink} className='text-gray-700'>
+              {parentTitle}
+            </Link>
+          </li>
+          <li
+            className='breadcrumb-item active text-gray-600'
+            aria-current='page'
+          >
+            {currentTitle}
+          </li>
+        </ol>
       </div>
     </nav>
   );

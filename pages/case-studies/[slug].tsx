@@ -1,15 +1,18 @@
 import matter from 'gray-matter';
 import Head from 'next/head';
+import Link from 'next/link';
 import Article from '../../components/article';
 import Breadcrumb from '../../components/breadcrumb';
+import LandingCta from '../../components/landing-cta';
 import Meta from '../../components/meta';
 import Layout from '../../layout/layout';
 import { ArticleData } from '../../models/common.model';
 import { buildSlugStaticPaths } from '../../utils/static-builders';
 
 export async function getStaticProps({ params }) {
-  const fileContent =
-    await require(`../../content/case-studies/${params.slug}.md`);
+  const fileContent = await require(
+    `../../content/case-studies/${params.slug}.md`
+  );
   const parsedContent = matter(fileContent.default);
 
   return {
@@ -55,13 +58,21 @@ export default function CaseStudy(props: {
         articleBody={props.articleBody}
         articleData={props.articleData}
       />
-      <section>
-        <div className='container text-center pt-3 pb-8'>
-          <a className='btn btn-sm btn-secondary-subtle' href='/case-studies/'>
-            ⬅ Back to the list of case studies
-          </a>
+
+      <div className='container pb-7'>
+        <div className='row justify-content-center'>
+          <div className='col-12 col-lg-9 text-center pt-4 border-top border-gray-300'>
+            <Link
+              className='btn btn-outline-white bg-white btn-sm px-4 shadow-sm'
+              href='/case-studies/'
+            >
+              ← Back to case studies
+            </Link>
+          </div>
         </div>
-      </section>
+      </div>
+
+      <LandingCta />
     </Layout>
   );
 }

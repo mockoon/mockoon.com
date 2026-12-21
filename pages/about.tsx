@@ -56,139 +56,153 @@ const About: FunctionComponent<{
         subtitle='&#8220;We want to craft the best API tools on the market!&#8221;'
       />
 
-      <div className='container'>
-        <div className='row d-flex justify-content-center align-items-center flex-column pb-8'>
-          <div className='col-lg-10 col-12'>
-            <h2>Who are we?</h2>
-            <p>
-              Mockoon is a <strong>free and open-source</strong> API sandboxing
-              tool created in 2017 by{' '}
-              <Link href={'https://github.com/255kb'}>Guillaume</Link>, a
-              developer passionate about APIs and building great tools for other
-              developers. Since day one, the goal has been clear: make API
-              sandboxing and virtualization <strong>simple</strong>,{' '}
-              <strong>fast</strong>, and <strong>accessible</strong> to
-              everyone. Mockoon is a{' '}
-              <strong>free and open-source API tool</strong> created by in 2017.
-            </p>
-          </div>
-        </div>
-
-        <div className='row d-flex justify-content-center pb-8'>
-          <div className='col-12 col-lg-4 text-center'>
-            <div className='avatar avatar-xl m-1'>
-              <Link href={`https://github.com/255kb`} rel='noopener'>
-                <img
-                  className='avatar-img img-thumbnail rounded-circle'
-                  src='/images/about/guillaume.jpg'
-                  alt='Guillaume, Mockoon founder and main maintainer'
-                  width={64}
-                  height={64}
-                />
-              </Link>
-            </div>
-            <h6 className='text-uppercase text-gray-700'>
-              <strong>Guillaume</strong>
-              <br />
-              Founder and main maintainer
-            </h6>
-          </div>
-        </div>
-
-        <div className='row d-flex justify-content-center align-items-center flex-column pb-8'>
-          <div className='col-lg-10 col-12'>
-            <p>
-              Helped by <strong>dozens of amazing contributors</strong>,
-              Guillaume continues to maintain and grow the project with a strong
-              focus on simplicity, efficiency, and developer experience. Mockoon
-              is designed to save you time — not waste it — by being{' '}
-              <strong>easy to set up yet powerful</strong> enough for complex
-              use cases. Today, Mockoon is used by{' '}
-              <strong>thousands of developers and teams worldwide</strong>, from
-              solo devs to large companies, and has been downloaded over{' '}
-              <strong>1 million times</strong>.
-            </p>
-          </div>
-        </div>
-        <div className='row d-flex justify-content-center align-items-center flex-column pb-8'>
-          <div className='col-lg-10 col-12 text-center'>
-            {contributors.length > 0 &&
-              contributors.map((contributor) => (
-                <div
-                  className='avatar avatar-xl m-1'
-                  key={contributor.username}
-                >
-                  <Link
-                    href={`https://github.com/${contributor.username}`}
-                    rel='noopener'
-                  >
-                    <img
-                      className='avatar-img img-thumbnail rounded-circle mr-4'
-                      src={contributor.avatarUrl}
-                      alt={`Contributor ${contributor.username}`}
-                      title={`Contributor ${contributor.username}`}
-                      width={64}
-                      height={64}
-                    />
-                  </Link>
-                </div>
-              ))}
-          </div>
-        </div>
-        <div className='row d-flex justify-content-center align-items-center flex-column pb-8'>
-          <div className='col-lg-10 col-12'>
-            <h2>How do we finance Mockoon?</h2>
-            <p>
-              We are proud to be an{' '}
-              <strong>independent open-source project</strong>, maintained
-              without external funding or venture capital. Mockoon is sustained
-              through a mix of <strong>community support</strong> and our{' '}
-              <strong>commercial offering</strong>,{' '}
-              <a href='/pro/'>Mockoon Pro</a>.
-            </p>
-            <p>
-              If you believe in what we're building, you can{' '}
-              <strong>sponsor us</strong> and join the growing community of{' '}
+      <section className='py-7 py-md-9 border-top border-bottom border-gray-300 bg-gradient-light-white'>
+        <div className='container' style={{ maxWidth: '920px' }}>
+          <div className='row align-items-center g-5 mb-8'>
+            <div className='col-12 col-md-4 text-center'>
               <a
-                href='https://github.com/mockoon/mockoon/blob/main/backers.md'
+                href='https://github.com/255kb'
                 target='_blank'
                 rel='noopener'
+                className='d-inline-block mb-3'
               >
-                backers
-              </a>{' '}
-              helping keep the project alive and evolving.{' '}
-              <strong>Subscribing to Mockoon Pro</strong> is another great way
-              to support us — and it comes with powerful features like{' '}
-              <strong>real-time team collaboration</strong>,{' '}
-              <strong>cloud deployments</strong>, and more. Your support helps
-              us remain sustainable while keeping the core project free and open
-              for everyone.
+                <img
+                  className='rounded-circle border border-gray-300 shadow-sm'
+                  src='/images/about/guillaume.jpg'
+                  alt='Guillaume, Mockoon founder and main maintainer'
+                  width={96}
+                  height={96}
+                />
+              </a>
+              <h3 className='h5 fw-bold text-gray-900 mb-1'>Guillaume</h3>
+              <p className='fs-xs text-gray-600 mb-0'>
+                Founder &amp; main maintainer
+              </p>
+            </div>
+            <div className='col-12 col-md-8'>
+              <h2 className='h3 fw-bold mb-3'>Who are we?</h2>
+              <p className='text-gray-700 mb-3'>
+                Mockoon is a <strong>free and open-source</strong> API mocking
+                tool created in 2017 by{' '}
+                <a
+                  href='https://github.com/255kb'
+                  target='_blank'
+                  rel='noopener'
+                >
+                  Guillaume
+                </a>
+                , a developer passionate about APIs and crafting dependable
+                tools for fellow engineers. Since day one, the goal has been
+                clear: make API mocking, sandboxing, and virtualization{' '}
+                <strong>simple</strong>, <strong>fast</strong>, and{' '}
+                <strong>accessible</strong> to everyone.
+              </p>
+              <p className='text-gray-700 mb-0'>
+                Helped by <strong>dozens of amazing contributors</strong>,
+                Guillaume maintains and grows the project with a strong focus on
+                simplicity, speed, and developer experience. Today, Mockoon is
+                trusted by{' '}
+                <strong>thousands of developers and teams worldwide</strong>
+                —from solo builders to global enterprises—and has been
+                downloaded over <strong>1 million times</strong>.
+              </p>
+            </div>
+          </div>
+
+          {contributors.length > 0 && (
+            <div className='pt-7 border-top border-gray-300'>
+              <div className='text-center mb-5'>
+                <h2 className='h4 fw-bold mb-1'>Community contributors</h2>
+                <p className='fs-sm text-gray-700 mb-0'>
+                  Thank you to everyone who has contributed code, fixes, and
+                  security reports to Mockoon.
+                </p>
+              </div>
+              <div className='d-flex flex-wrap justify-content-center gap-2'>
+                {contributors.map((contributor) => (
+                  <a
+                    key={contributor.username}
+                    href={`https://github.com/${contributor.username}`}
+                    target='_blank'
+                    rel='noopener'
+                    title={`@${contributor.username}`}
+                  >
+                    <img
+                      className='rounded-circle border border-gray-300 bg-white'
+                      src={contributor.avatarUrl}
+                      alt={`Contributor ${contributor.username}`}
+                      loading='lazy'
+                      width={48}
+                      height={48}
+                    />
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className='py-8 py-md-10'>
+        <div className='container' style={{ maxWidth: '920px' }}>
+          <div className='text-center mb-6'>
+            <h2 className='fw-bold mb-2'>How do we finance Mockoon?</h2>
+            <p
+              className='text-gray-700 mx-auto mb-0'
+              style={{ maxWidth: '720px' }}
+            >
+              Mockoon is an <strong>independent open-source project</strong>,
+              maintained without external funding or venture capital, sustained
+              through community sponsorships and Mockoon Pro subscriptions.
             </p>
           </div>
-          <div className='text-center my-8'>
-            <a
-              href='https://github.com/sponsors/mockoon'
-              target='_blank'
-              rel='noopener'
-            >
-              <img
-                src='/images/sponsors-btn-250.png'
-                alt='sponsor button'
-                width={250}
-                height={71}
-              />
-            </a>
-            <a href='/pro/' className='ms-4'>
-              <img
-                src='/images/pro-btn-250.png'
-                alt='discover mockoon cloud button'
-                width={250}
-                height={71}
-              />
-            </a>
+
+          <div className='row g-4'>
+            <div className='col-12 col-md-6'>
+              <div className='card h-100 border border-gray-300 bg-white shadow-light-lg p-5 d-flex flex-column'>
+                <h3 className='h5 fw-bold mb-2'>Sponsor open-source work</h3>
+                <p className='fs-sm text-gray-700 mb-4 flex-grow-1'>
+                  Join our{' '}
+                  <a
+                    href='https://github.com/mockoon/mockoon/blob/main/backers.md'
+                    target='_blank'
+                    rel='noopener'
+                  >
+                    community of backers
+                  </a>{' '}
+                  on GitHub Sponsors to directly fund maintenance, security
+                  hardening, and new open-source features.
+                </p>
+                <a
+                  href='https://github.com/sponsors/mockoon'
+                  target='_blank'
+                  rel='noopener'
+                  className='btn btn-outline-white bg-white btn-sm px-4 shadow-sm align-self-start'
+                >
+                  Sponsor on GitHub{' '}
+                  <i className='icon-open ms-1' aria-hidden='true'></i>
+                </a>
+              </div>
+            </div>
+            <div className='col-12 col-md-6'>
+              <div className='card h-100 border border-primary bg-white shadow-light-lg p-5 d-flex flex-column'>
+                <h3 className='h5 fw-bold mb-2'>Subscribe to Mockoon Pro</h3>
+                <p className='fs-sm text-gray-700 mb-4 flex-grow-1'>
+                  Self-host real-time team collaboration, workspaces, an
+                  embedded web app, and remote mock deployments while funding
+                  the core open-source tools.
+                </p>
+                <Link
+                  href='/pro/'
+                  className='btn btn-primary btn-sm px-4 lift shadow-sm align-self-start'
+                >
+                  Discover Mockoon Pro →
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
     </Layout>
   );
 };

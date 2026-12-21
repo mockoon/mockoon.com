@@ -56,7 +56,7 @@ const CryptoHasher: FunctionComponent = function () {
   };
 
   const handleTextChange = (value: string) => {
-    //setInputText(value);
+    setInputText(value);
     generateHash(value, hashMethod);
   };
 

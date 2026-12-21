@@ -6,8 +6,19 @@ import Meta from '../../components/meta';
 import ToolsCta from '../../components/tools-cta';
 import Layout from '../../layout/layout';
 
+const decodeBase64Url = (input: string) => {
+  const base64 = input.replace(/-/g, '+').replace(/_/g, '/');
+  const padded = base64.padEnd(
+    base64.length + ((4 - (base64.length % 4)) % 4),
+    '='
+  );
+  const binary = atob(padded);
+  const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+};
+
 const decodeJwt = (token: string) => {
-  const parts = token.split('.');
+  const parts = token.trim().split('.');
   const header = parts[0];
   const payload = parts[1];
 
@@ -16,8 +27,8 @@ const decodeJwt = (token: string) => {
   }
 
   return {
-    header: JSON.parse(atob(header)),
-    payload: JSON.parse(atob(payload))
+    header: JSON.parse(decodeBase64Url(header)),
+    payload: JSON.parse(decodeBase64Url(payload))
   };
 };
 
@@ -86,9 +97,6 @@ const JwtEncodeDecode: FunctionComponent = function () {
                 <div className='flex-fill' style={{ minHeight: 0 }}>
                   <JsonEditor
                     value={headerContent}
-                    onValueChange={(value) => {
-                      console.log(value);
-                    }}
                     showValidMsg={false}
                     showErrors={false}
                   />

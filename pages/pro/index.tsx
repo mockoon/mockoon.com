@@ -198,39 +198,38 @@ export default function () {
       </section>
 
       <section className='py-8 py-md-10 border-bottom border-gray-300 bg-gradient-light-white'>
-        <div className='container' style={{ maxWidth: '880px' }}>
-          <div className='card border border-gray-300 bg-white shadow-sm p-6 p-md-8 text-center'>
-            <div className='mb-4'>
-              <img
-                src='/images/eu-flag.svg'
-                alt='European Union flag'
-                width={54}
-                height={36}
-              />
-            </div>
-            <h2 className='fw-bold mb-2'>Built in Europe, for everyone</h2>
-            <p
-              className='text-gray-700 mx-auto mb-5'
-              style={{ maxWidth: '620px' }}
-            >
-              Mockoon Pro is built by an independent European company.
-              Privacy-first, openly developed, and committed to a public
-              roadmap—with zero telemetry on your self-hosted mock traffic.
-            </p>
-            <div className='d-flex flex-wrap justify-content-center gap-3'>
-              <Link
-                href='/pro/checkout/?mode=trial'
-                className='btn btn-primary px-5 lift shadow-sm'
-              >
-                Try Mockoon Pro for free{' '}
-                <i className='icon-arrow_forward ms-2' aria-hidden='true'></i>
-              </Link>
-              <Link
-                href='/pricing/'
-                className='btn btn-outline-white bg-white px-5 lift shadow-sm'
-              >
-                View pricing
-              </Link>
+        <div className='container'>
+          <div className='row justify-content-center'>
+            <div className='col-12 col-lg-7 text-center'>
+              <div className='mb-4'>
+                <img
+                  src='/images/eu-flag.svg'
+                  alt='European Union flag'
+                  width={54}
+                  height={36}
+                />
+              </div>
+              <h2 className='fw-bold mb-2'>Built in Europe, for everyone</h2>
+              <p className='text-gray-700 mb-5'>
+                Mockoon Pro is built by an independent European company.
+                Privacy-first, openly developed, and committed to a public
+                roadmap—with zero telemetry on your self-hosted mock traffic.
+              </p>
+              <div className='d-flex flex-wrap justify-content-center gap-3'>
+                <Link
+                  href='/pro/checkout/?mode=trial'
+                  className='btn btn-primary px-5 lift shadow-sm'
+                >
+                  Try Mockoon Pro for free{' '}
+                  <i className='icon-arrow_forward ms-2' aria-hidden='true'></i>
+                </Link>
+                <Link
+                  href='/pricing/'
+                  className='btn btn-outline-white bg-white px-5 lift shadow-sm'
+                >
+                  View pricing
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -243,29 +242,31 @@ export default function () {
       </section>
 
       <section className='py-8 py-md-10'>
-        <div className='container' style={{ maxWidth: '920px' }}>
-          <div className='card border border-gray-300 shadow-sm p-6 p-md-8 text-center bg-gradient-light-white'>
-            <h2 className='fw-bold mb-2'>
-              Ready to self-host Mockoon Pro for your team?
-            </h2>
-            <p className='text-gray-700 mb-5'>
-              Request a free 14-day self-hosted trial with 5 license slots—no
-              credit card or Mockoon account required.
-            </p>
-            <div className='d-flex flex-wrap justify-content-center gap-3'>
-              <Link
-                href='/pro/checkout/?mode=trial'
-                className='btn btn-primary px-5 lift shadow-sm'
-              >
-                Try Mockoon Pro for free{' '}
-                <i className='icon-arrow_forward ms-2' aria-hidden='true'></i>
-              </Link>
-              <Link
-                href='/pro/docs/latest/self-hosting/installation/'
-                className='btn btn-outline-white bg-white px-5 lift shadow-sm'
-              >
-                Self-hosting documentation
-              </Link>
+        <div className='container'>
+          <div className='row justify-content-center'>
+            <div className='col-12 col-lg-8 text-center'>
+              <h2 className='fw-bold mb-2'>
+                Ready to self-host Mockoon Pro for your team?
+              </h2>
+              <p className='text-gray-700 mb-5'>
+                Request a free 14-day self-hosted trial with 5 license slots—no
+                credit card or Mockoon account required.
+              </p>
+              <div className='d-flex flex-wrap justify-content-center gap-3'>
+                <Link
+                  href='/pro/checkout/?mode=trial'
+                  className='btn btn-primary px-5 lift shadow-sm'
+                >
+                  Try Mockoon Pro for free{' '}
+                  <i className='icon-arrow_forward ms-2' aria-hidden='true'></i>
+                </Link>
+                <Link
+                  href='/pro/docs/latest/self-hosting/installation/'
+                  className='btn btn-outline-white bg-white px-5 lift shadow-sm'
+                >
+                  Self-hosting documentation
+                </Link>
+              </div>
             </div>
           </div>
         </div>

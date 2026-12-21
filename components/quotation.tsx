@@ -11,26 +11,29 @@ const Quotation: FunctionComponent<{ quotation: QuotationData }> = function ({
   quotation
 }) {
   return (
-    <div className='mx-md-8 my-8'>
-      <p className='quotation p-5 mb-0 text-gray-700 lead text-center'>
-        {quotation.citation}
+    <div className='card border border-gray-300 bg-white shadow-sm p-5 p-md-6 my-6'>
+      <p className='text-gray-800 fs-lg mb-4'>
+        &ldquo;{quotation.citation}&rdquo;
       </p>
-      <div className='d-flex align-items-center'>
+      <div className='d-flex align-items-center gap-3 pt-3 border-top border-gray-200'>
         {quotation.pictureUrl && (
           <img
-            className='avatar avatar-xl img-thumbnail rounded-circle'
+            className='rounded-circle flex-shrink-0'
             src={`/images/${quotation.pictureUrl}`}
             alt={quotation.authorRole}
-            width={128}
-            height={128}
+            width={48}
+            height={48}
+            style={{ objectFit: 'cover' }}
           />
         )}
-        <div className='ms-5'>
+        <div>
           {quotation.author && (
-            <div className='fw-bold fs-sm'>{quotation.author}</div>
+            <div className='fw-bold text-gray-900 fs-sm'>
+              {quotation.author}
+            </div>
           )}
           {quotation.authorRole && (
-            <div className='text-gray-700 fs-sm'>{quotation.authorRole}</div>
+            <div className='text-gray-600 fs-xs'>{quotation.authorRole}</div>
           )}
         </div>
       </div>

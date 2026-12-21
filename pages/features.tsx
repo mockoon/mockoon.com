@@ -1,6 +1,7 @@
+import Link from 'next/link';
 import { FunctionComponent } from 'react';
-import Card from '../components/card';
 import Hero from '../components/hero';
+import LandingCta from '../components/landing-cta';
 import Meta from '../components/meta';
 import Layout from '../layout/layout';
 import { CardData } from '../models/common.model';
@@ -9,7 +10,7 @@ const features: CardData[] = [
   {
     title: 'Unlimited mocking',
     description:
-      'Create an unlimited number of mock API with unlimited number of routes and run them in parallel'
+      'Create an unlimited number of mock APIs with an unlimited number of routes and run them in parallel.'
   },
   {
     title: 'Embedded web application',
@@ -38,15 +39,15 @@ const features: CardData[] = [
     ]
   },
   {
-    title: 'Self-host',
+    title: 'Headless CLI execution',
     description:
-      'Use the CLI to run your mock APIs in any headless or automated environment: CI, GitHub Actions, Docker containers, etc',
+      'Use the CLI to run your mock APIs in any headless or automated environment: CI, GitHub Actions, Docker containers, etc.',
     links: [{ src: '/cli/', text: 'Discover the CLI →' }]
   },
-
   {
-    title: 'OpenAPI Import / export',
-    description: 'Mock API import / export with Swagger/OpenAPI format support',
+    title: 'OpenAPI import / export',
+    description:
+      'Mock API import and export with Swagger / OpenAPI v2 and v3 format support.',
     links: [
       {
         src: '/docs/latest/openapi/import-export-openapi-format/',
@@ -59,7 +60,7 @@ const features: CardData[] = [
     topTag: 'Pro',
     topTagClasses: 'text-bg-warning',
     description:
-      'Deploy and manage running mock APIs on your private infrastructure with automatic subdomain routing.',
+      'Deploy and manage running mock APIs on your private infrastructure with subdomain or path-based routing.',
     links: [
       {
         src: '/pro/docs/latest/features/api-mock-deployments/',
@@ -72,7 +73,7 @@ const features: CardData[] = [
     topTag: 'Pro',
     topTagClasses: 'text-bg-warning',
     description:
-      'Manage invitations and users with local accounts or OpenID Connect (OIDC) Single Sign-On.',
+      'Manage invitations and users with local accounts (including TOTP 2FA) or OpenID Connect (OIDC) Single Sign-On.',
     links: [
       {
         src: '/pro/docs/latest/administration/authentication/',
@@ -81,14 +82,33 @@ const features: CardData[] = [
     ]
   },
   {
-    title: 'Route regex',
+    title: 'Automation API',
+    topTag: 'Pro',
+    topTagClasses: 'text-bg-warning',
     description:
-      'Route regex supported (/.*, /[a-z]{3}, ...), based on ExpressJS syntax'
+      'List environments, inspect deployment URLs, and pull saved definitions directly into CI/CD jobs with workspace-scoped tokens.',
+    links: [
+      {
+        src: '/pro/docs/latest/features/automation-api/',
+        text: 'Documentation →'
+      }
+    ]
+  },
+  {
+    title: 'Route regex & parameters',
+    description:
+      'Route parameters, wildcards, and regex patterns supported, based on Express syntax.',
+    links: [
+      {
+        src: '/docs/latest/api-endpoints/routing/',
+        text: 'Documentation →'
+      }
+    ]
   },
   {
     title: 'Multiple responses per route',
     description:
-      'Serve multiple rules-triggered or random responses with any headers body, or HTTP status codes',
+      'Serve multiple rule-triggered, sequential, random, or weighted responses with any headers, body, or HTTP status codes.',
     links: [
       {
         src: '/docs/latest/route-responses/multiple-responses/',
@@ -125,7 +145,7 @@ const features: CardData[] = [
   {
     title: 'CORS',
     description:
-      'Automatically send CORS headers (<code>Access-Control-Allow-Origin</code>, etc.) for OPTIONS requests',
+      'Automatically send CORS headers (<code>Access-Control-Allow-Origin</code>, etc.) for OPTIONS preflight requests.',
     links: [
       {
         src: '/docs/latest/server-configuration/cors/',
@@ -135,7 +155,8 @@ const features: CardData[] = [
   },
   {
     title: 'HTTPS',
-    description: 'Serve your mock API over TLS with a custom certificate',
+    description:
+      'Serve your mock API over TLS with custom or self-signed certificates.',
     links: [
       {
         src: '/docs/latest/server-configuration/serving-over-tls/',
@@ -148,7 +169,7 @@ const features: CardData[] = [
     topTag: 'Pro',
     topTagClasses: 'text-bg-warning',
     description:
-      'Track administrative, security, and workspace events across your Mockoon Pro instance.',
+      'Track administrative, security, token, and workspace events across your Mockoon Pro instance.',
     links: [
       {
         src: '/pro/docs/latest/administration/audit-trail/',
@@ -159,7 +180,7 @@ const features: CardData[] = [
   {
     title: 'Response headers',
     description:
-      'Add any response headers to your routes and mock API. With auto-completion',
+      'Add any response headers to your routes and mock APIs with auto-completion.',
     links: [
       {
         src: '/docs/latest/response-configuration/response-headers/',
@@ -169,11 +190,13 @@ const features: CardData[] = [
   },
   {
     title: 'Simulated latency',
-    description: 'Add latency at environment or route level or even both'
+    description:
+      'Add global latency at the environment level, per route response, or both.'
   },
   {
     title: 'Stateful CRUD operations',
-    description: 'Perform RESTful CRUD operations on fake JSON databases',
+    description:
+      'Perform RESTful CRUD operations and filtering on JSON data buckets.',
     links: [
       {
         src: '/docs/latest/api-endpoints/crud-routes/',
@@ -182,8 +205,9 @@ const features: CardData[] = [
     ]
   },
   {
-    title: 'Callbacks/webhooks support',
-    description: 'Simulate complex API behaviors with callbacks/webhooks',
+    title: 'Callbacks / webhooks support',
+    description:
+      'Trigger outgoing HTTP callbacks and webhooks after mock responses.',
     links: [
       {
         src: '/docs/latest/callbacks/overview/',
@@ -194,7 +218,7 @@ const features: CardData[] = [
   {
     title: 'Requests and responses logs',
     description:
-      'All incoming requests and outgoing responses are logged for easier debugging',
+      'Inspect incoming requests, outgoing callback calls, and export captured transactions as HAR files.',
     links: [
       {
         src: '/docs/latest/logging-and-recording/requests-logging/',
@@ -203,9 +227,9 @@ const features: CardData[] = [
     ]
   },
   {
-    title: 'Auto-mocking',
+    title: 'Auto-mocking & recording',
     description:
-      'Auto-mock your API by recording requests and responses from a real API',
+      'Auto-mock your API by recording live requests and responses from an upstream service.',
     links: [
       {
         src: '/docs/latest/logging-and-recording/auto-mocking-and-recording/',
@@ -216,7 +240,7 @@ const features: CardData[] = [
   {
     title: 'Proxy mode',
     description:
-      "Redirect all non-defined routes to the specified host with Mockoon's proxy mode.",
+      "Forward unmatched routes to an upstream host for partial mocking with Mockoon's proxy mode.",
     links: [
       {
         src: '/docs/latest/server-configuration/proxy-mode/',
@@ -226,7 +250,8 @@ const features: CardData[] = [
   },
   {
     title: 'WebSockets support',
-    description: 'Simulate real-time communication using WebSockets',
+    description:
+      'Simulate real-time bidirectional and streaming communication over WebSockets.',
     links: [
       {
         src: '/docs/latest/api-endpoints/websockets/',
@@ -237,7 +262,7 @@ const features: CardData[] = [
   {
     title: 'File serving',
     description:
-      'File serving with automatic mime type detection and templating support',
+      'Serve static or templated files with automatic MIME type detection.',
     links: [
       {
         src: '/docs/latest/response-configuration/file-serving/',
@@ -246,21 +271,22 @@ const features: CardData[] = [
     ]
   },
   {
-    title: 'Rich text editor',
+    title: 'Rich code editor',
     description:
-      'Rich text editor for body content supporting multiple languages (JSON, HTML, etc)'
+      'Built-in editor for response bodies with syntax highlighting and validation (JSON, XML, HTML, YAML, etc.).'
   },
   {
-    title: 'Templating',
+    title: 'Dynamic templating & Faker.js',
     description:
-      'Templating supported in body, file content and header, with many helpers: url params, query params, JSON body lookup, etc',
+      'Use templating helpers across bodies, files, and headers: URL/query params, JSONPath/JMESPath lookups, Faker.js data, and more.',
     links: [
       { src: '/docs/latest/templating/overview/', text: 'Documentation →' }
     ]
   },
   {
-    title: 'Programmable responses',
-    description: 'Local, global and environment variables support in responses',
+    title: 'Programmable variables',
+    description:
+      'Store and mutate local, global, and environment variables across requests.',
     links: [
       {
         src: '/docs/latest/variables/global-variables/',
@@ -269,34 +295,85 @@ const features: CardData[] = [
     ]
   },
   {
-    title: 'Auto-save',
+    title: 'Auto-save & file watching',
     description:
-      'Real-time auto save as you type. Never worry again about saving!'
+      'Real-time auto-save as you type and automatic reload when environment JSON files change in Git.'
   },
   {
     title: 'Docker support for the CLI',
     description:
-      'Run the CLI directly as an NPM package or use the provided Docker image',
+      'Run the CLI via NPM or pull official container images from Docker Hub and AWS Public ECR.',
     links: [
       {
-        src: 'https://github.com/mockoon/mockoon/tree/main/packages/cli#docker',
-        text: 'Documentation →'
+        src: 'https://github.com/mockoon/mockoon/tree/main/packages/cli#docker-image',
+        text: 'Documentation →',
+        blank: true
       }
     ]
   },
   {
     title: 'Privacy friendly',
     description:
-      'Offline and privacy friendly making Mockoon the best choice for highly regulated or high-security environments'
+      'Zero telemetry or usage tracking, making Mockoon ideal for regulated and high-security environments.'
   },
   {
     title: 'Offline first',
-    description: 'No account, no sign-up, no cloud deployment required'
+    description: 'No account, no sign-up, and no cloud connection required.'
   }
 ];
 
 const nonProFeatures = features.filter((feature) => feature.topTag !== 'Pro');
 const proFeatures = features.filter((feature) => feature.topTag === 'Pro');
+
+const FeatureItemCard: FunctionComponent<{ feature: CardData }> = function ({
+  feature
+}) {
+  const link = feature.links?.[0];
+
+  return (
+    <div className='card h-100 border border-gray-300 bg-white shadow-light-lg p-5 d-flex flex-column'>
+      <div className='d-flex align-items-start justify-content-between gap-2 mb-2'>
+        <h3 className='h5 fw-bold text-gray-900 mb-0'>{feature.title}</h3>
+        {feature.topTag && (
+          <span
+            className={`badge rounded-pill flex-shrink-0 ${
+              feature.topTagClasses ?? 'text-bg-primary-subtle'
+            }`}
+          >
+            {feature.topTag}
+          </span>
+        )}
+      </div>
+      {feature.description && (
+        <p
+          className={`fs-sm text-gray-700 ${
+            link ? 'mb-4' : 'mb-0'
+          } flex-grow-1`}
+          dangerouslySetInnerHTML={{ __html: feature.description }}
+        ></p>
+      )}
+      {link &&
+        (link.blank ? (
+          <a
+            href={link.src}
+            target='_blank'
+            rel='noopener'
+            className='fs-xs fw-semibold text-primary text-decoration-none mt-auto'
+          >
+            {link.text.replace(' →', '')}{' '}
+            <i className='icon-open ms-1' aria-hidden='true'></i>
+          </a>
+        ) : (
+          <Link
+            href={link.src}
+            className='fs-xs fw-semibold text-primary text-decoration-none mt-auto'
+          >
+            {link.text}
+          </Link>
+        ))}
+    </div>
+  );
+};
 
 const Features: FunctionComponent = function () {
   return (
@@ -307,45 +384,54 @@ const Features: FunctionComponent = function () {
         ogType='article'
       />
       <Hero
-        title='Why Mockoon?'
-        subtitle='Mockoon offers tons of features that make API sandboxing and virtualization a breeze.'
+        title='Why <span class="text-primary">Mockoon</span>?'
+        subtitle='Explore everything included in our open-source core and self-hosted Mockoon Pro platform.'
       />
 
-      <section className='py-5 py-lg-10'>
+      <section className='py-8 py-md-10 border-top border-bottom border-gray-300 bg-gradient-light-white'>
         <div className='container'>
-          <div className='row'>
-            <div className='col-12'>
-              <h2>Mockoon Pro features</h2>
+          <div className='row justify-content-center mb-7'>
+            <div className='col-12 col-lg-8 text-center'>
+              <h2 className='fw-bold mb-2'>Open-source features</h2>
+              <p className='text-gray-700 mb-0'>
+                Included for free in Mockoon Desktop and the CLI (MIT license).
+              </p>
             </div>
-            {proFeatures.map((feature) => {
-              return (
-                <div
-                  key={feature.title}
-                  className='mx-auto my-4 col-12 col-lg-4 d-flex'
-                >
-                  <Card data={feature} cover={false} border />
-                </div>
-              );
-            })}
           </div>
 
-          <div className='row mt-5 mt-lg-8'>
-            <div className='col-12'>
-              <h2>Open source features</h2>
-            </div>
-            {nonProFeatures.map((feature) => {
-              return (
-                <div
-                  key={feature.title}
-                  className='mx-auto my-4 col-12 col-lg-4 d-flex'
-                >
-                  <Card data={feature} cover={false} border />
-                </div>
-              );
-            })}
+          <div className='row g-4'>
+            {nonProFeatures.map((feature) => (
+              <div key={feature.title} className='col-12 col-md-6 col-lg-4'>
+                <FeatureItemCard feature={feature} />
+              </div>
+            ))}
           </div>
         </div>
       </section>
+
+      <section className='py-8 py-md-10 border-bottom border-gray-300'>
+        <div className='container'>
+          <div className='row justify-content-center mb-7'>
+            <div className='col-12 col-lg-8 text-center'>
+              <h2 className='fw-bold mb-2'>Mockoon Pro features</h2>
+              <p className='text-gray-700 mb-0'>
+                Self-hosted collaboration, mock deployments, browser access, and
+                enterprise administration on your infrastructure.
+              </p>
+            </div>
+          </div>
+
+          <div className='row g-4'>
+            {proFeatures.map((feature) => (
+              <div key={feature.title} className='col-12 col-md-6 col-lg-4'>
+                <FeatureItemCard feature={feature} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <LandingCta />
     </Layout>
   );
 };

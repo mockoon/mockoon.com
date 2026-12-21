@@ -13,11 +13,14 @@ const Terms: FunctionComponent = function () {
         description='Mockoon is the fastest and easiest way to create mock API servers. Our tools are privacy and regulated-industry friendly'
       />
 
-      <Hero title='Terms of service' subtitle='Last update November 16, 2026' />
-      <section className='pb-8'>
+      <Hero
+        title='Terms of <span class="text-primary">service</span>'
+        subtitle='Last update November 16, 2026'
+      />
+      <section className='py-7 py-md-9 border-top border-gray-300'>
         <div className='container'>
-          <div className='row'>
-            <div className='col-12'>
+          <div className='row justify-content-center'>
+            <div className='col-12 col-lg-9'>
               <Quote colorScheme='secondary'>
                 💡 <strong>Summary of changes (November 16, 2026)</strong>:
                 <ul className='mb-0'>
@@ -984,7 +987,7 @@ const Terms: FunctionComponent = function () {
                 personal jurisdiction over you by such courts.
               </p>
               <h3 className='mt-6 fw-medium'>19. Binding agreement</h3>
-              <p>
+              <p className='mb-0'>
                 This Agreement constitutes a binding contract between you and
                 us. You may not assign or transfer any rights or obligations
                 under this Agreement without our prior written consent. We may

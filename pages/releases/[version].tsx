@@ -1,7 +1,6 @@
 import { sync } from 'glob';
 import matter from 'gray-matter';
 import Link from 'next/link';
-import { useRouter } from 'next/router';
 import Hero from '../../components/hero';
 import Markdown from '../../components/markdown';
 import Meta from '../../components/meta';
@@ -64,7 +63,6 @@ export default function Release(props: {
   release: string;
   releaseData: ArticleData;
 }) {
-  const router = useRouter();
   return (
     <Layout footerBanner='newsletter'>
       <Meta
@@ -76,39 +74,57 @@ export default function Release(props: {
 
       <Hero
         title={props.releaseData.meta.title}
-        subtitle={props.releaseData.date}
+        subtitle={`Released on ${props.releaseData.date}`}
       />
 
-      <section className='pb-8'>
+      <section className='py-7 py-lg-9 border-top border-gray-300'>
         <div className='container'>
-          <div className='row justify-content-center gx-0 mx-lg-0 mt-12'>
-            <div className='col-12 col-lg-4 mb-8 pe-lg-8'>
-              <aside className='flex-grow-1 sticky-top pt-4'>
-                <ul className='card-list list mb-6'>
-                  <h6 className='fw-bold text-uppercase mb-2'>Versions</h6>
-                  {props.releases.map((release, releaseIndex) => {
-                    return (
-                      <li
-                        key={`app${releaseIndex}`}
-                        className={`list-item py-1 ${
-                          router.asPath.includes(release) ? 'active' : ''
-                        }`}
-                      >
-                        <a href={`/releases/${release}/`} className='list-link'>
-                          v{release}
-                        </a>
-                      </li>
-                    );
-                  })}
-                </ul>
-                <p className='mb-6'>
-                  <span className='icon me-2'>
-                    <i className='icon-history'></i>
-                  </span>
-                  <Link href={'/old-releases/desktop/'}>
-                    Legacy releases (&lt; v3.0.0)
-                  </Link>
-                </p>
+          <div className='row justify-content-center gx-lg-9 gy-6'>
+            <div className='col-12 col-lg-3'>
+              <aside className='sticky-top pt-lg-2'>
+                <div className='card border border-gray-300 bg-white shadow-sm p-4'>
+                  <h6 className='fw-bold text-uppercase fs-xs text-gray-600 mb-3'>
+                    Versions
+                  </h6>
+                  <ul
+                    className='card-list list mb-0 pe-2'
+                    style={{ maxHeight: '60vh', overflowY: 'auto' }}
+                  >
+                    {props.releases.map((release, releaseIndex) => {
+                      const isActive = release === props.version;
+
+                      return (
+                        <li
+                          key={`app${releaseIndex}`}
+                          className={`list-item py-1 d-flex align-items-center justify-content-between ${
+                            isActive ? 'active fw-bold' : ''
+                          }`}
+                        >
+                          <Link
+                            href={`/releases/${release}/`}
+                            className='list-link'
+                          >
+                            v{release}
+                          </Link>
+                          {releaseIndex === 0 && (
+                            <span className='badge rounded-pill text-bg-primary-subtle'>
+                              Latest
+                            </span>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  <div className='pt-3 mt-3 border-top border-gray-200 fs-xs'>
+                    <Link
+                      href='/old-releases/desktop/'
+                      className='text-gray-600 text-decoration-none'
+                    >
+                      <i className='icon-history me-1' aria-hidden='true'></i>
+                      Legacy releases (&lt; v3.0.0)
+                    </Link>
+                  </div>
+                </div>
               </aside>
             </div>
             <div className='col-12 col-lg-8'>

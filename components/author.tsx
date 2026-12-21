@@ -5,19 +5,17 @@ const Author: FunctionComponent<{ author: keyof typeof authors }> = function ({
   author
 }) {
   return (
-    <div className='d-flex align-items-center justify-content-center'>
-      <div className='avatar avatar-lg'>
-        <img
-          className='avatar-img img-thumbnail rounded-circle mr-4'
-          src={`/images/about/${author}.jpg`}
-          alt={authors[author]}
-          width={64}
-          height={64}
-        />
-      </div>
-      <div className='fs-sm ps-2'>
-        Posted by <span className='fw-bold'>{authors[author]}</span>
-      </div>
+    <div className='d-inline-flex align-items-center gap-2'>
+      <img
+        className='rounded-circle flex-shrink-0'
+        src={`/images/about/${author}.jpg`}
+        alt={authors[author]}
+        width={32}
+        height={32}
+      />
+      <span className='fs-sm text-gray-700'>
+        By <span className='fw-semibold text-gray-900'>{authors[author]}</span>
+      </span>
     </div>
   );
 };

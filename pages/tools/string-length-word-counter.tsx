@@ -44,10 +44,11 @@ const StringLengthCounter: FunctionComponent = function () {
             <TextEditor
               value={'Example string'}
               onValueChange={(value) => {
+                const trimmed = value.trim();
                 setStats({
                   length: value.length,
-                  words: value.trim().split(/\s+/).length,
-                  lines: value.split(/\n|\r\n/).length
+                  words: trimmed ? trimmed.split(/\s+/).length : 0,
+                  lines: value.length ? value.split(/\n|\r\n/).length : 0
                 });
               }}
             />

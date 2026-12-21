@@ -13,83 +13,70 @@ const Privacy: FunctionComponent = function () {
         description='Mockoon is the fastest and easiest way to create mock API servers. Our tools are privacy and regulated-industry friendly'
       />
 
-      <Hero title='Privacy policy' subtitle='Last update September 30, 2026' />
+      <Hero
+        title='Privacy <span class="text-primary">policy</span>'
+        subtitle='Last update September 30, 2026'
+      />
 
-      <section className='py-6 py-md-8 border-top bg-gradient-light-white'>
+      <section className='py-7 py-md-8 border-top border-bottom border-gray-300 bg-gradient-light-white'>
         <div className='container'>
           <div className='row justify-content-center g-4'>
             <div className='col-12 col-md-6 col-lg-3'>
-              <div className='card card-border h-100 shadow-light-lg text-center p-4'>
-                <div className='card-body d-flex flex-column align-items-center'>
-                  <div className='badge badge-rounded-circle text-bg-success-subtle mb-3'>
-                    <i className='icon-check'></i>
-                  </div>
-                  <h3 className='h5 fw-semibold mb-2'>
-                    Minimal data collection
-                  </h3>
-                  <p className='text-gray-700 mb-0'>
-                    We only collect the data strictly necessary to provide our
-                    services. Nothing more.
-                  </p>
+              <div className='card h-100 border border-gray-300 bg-white shadow-light-lg p-5'>
+                <div className='badge badge-lg badge-rounded-circle text-bg-success-subtle mb-4 align-self-start'>
+                  <i className='icon-check' aria-hidden='true'></i>
                 </div>
+                <h3 className='h5 fw-bold mb-2'>Minimal data collection</h3>
+                <p className='fs-sm text-gray-700 mb-0'>
+                  We only collect the data strictly necessary to provide our
+                  services. Nothing more.
+                </p>
               </div>
             </div>
             <div className='col-12 col-md-6 col-lg-3'>
-              <div className='card card-border h-100 shadow-light-lg text-center p-4'>
-                <div className='card-body d-flex flex-column align-items-center'>
-                  <div className='badge badge-rounded-circle text-bg-success-subtle mb-3'>
-                    <i className='icon-check'></i>
-                  </div>
-                  <h3 className='h5 fw-semibold mb-2'>
-                    Anonymous analytics only
-                  </h3>
-                  <p className='text-gray-700 mb-0'>
-                    We use minimal, privacy-friendly analytics with no personal
-                    information, no cookies, and no tracking.
-                  </p>
+              <div className='card h-100 border border-gray-300 bg-white shadow-light-lg p-5'>
+                <div className='badge badge-lg badge-rounded-circle text-bg-success-subtle mb-4 align-self-start'>
+                  <i className='icon-check' aria-hidden='true'></i>
                 </div>
+                <h3 className='h5 fw-bold mb-2'>Anonymous analytics only</h3>
+                <p className='fs-sm text-gray-700 mb-0'>
+                  We use minimal, privacy-friendly analytics with no personal
+                  information, no cookies, and no tracking.
+                </p>
               </div>
             </div>
             <div className='col-12 col-md-6 col-lg-3'>
-              <div className='card card-border h-100 shadow-light-lg text-center p-4'>
-                <div className='card-body d-flex flex-column align-items-center'>
-                  <div className='badge badge-rounded-circle text-bg-success-subtle mb-3'>
-                    <i className='icon-check'></i>
-                  </div>
-                  <h3 className='h5 fw-semibold mb-2'>
-                    We never sell your data
-                  </h3>
-                  <p className='text-gray-700 mb-0'>
-                    Your data is never sold, rented, or shared with third
-                    parties for commercial purposes.
-                  </p>
+              <div className='card h-100 border border-gray-300 bg-white shadow-light-lg p-5'>
+                <div className='badge badge-lg badge-rounded-circle text-bg-success-subtle mb-4 align-self-start'>
+                  <i className='icon-check' aria-hidden='true'></i>
                 </div>
+                <h3 className='h5 fw-bold mb-2'>We never sell your data</h3>
+                <p className='fs-sm text-gray-700 mb-0'>
+                  Your data is never sold, rented, or shared with third parties
+                  for commercial purposes.
+                </p>
               </div>
             </div>
             <div className='col-12 col-md-6 col-lg-3'>
-              <div className='card card-border h-100 shadow-light-lg text-center p-4'>
-                <div className='card-body d-flex flex-column align-items-center'>
-                  <div className='badge badge-rounded-circle text-bg-success-subtle mb-3'>
-                    <i className='icon-check'></i>
-                  </div>
-                  <h3 className='h5 fw-semibold mb-2'>
-                    No AI training on your data
-                  </h3>
-                  <p className='text-gray-700 mb-0'>
-                    We do not use your data to train AI models, and we do not
-                    retain your AI prompts or outputs.
-                  </p>
+              <div className='card h-100 border border-gray-300 bg-white shadow-light-lg p-5'>
+                <div className='badge badge-lg badge-rounded-circle text-bg-success-subtle mb-4 align-self-start'>
+                  <i className='icon-check' aria-hidden='true'></i>
                 </div>
+                <h3 className='h5 fw-bold mb-2'>No AI training on your data</h3>
+                <p className='fs-sm text-gray-700 mb-0'>
+                  We do not use your data to train AI models, and we do not
+                  retain your AI prompts or outputs.
+                </p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className='pb-8'>
+      <section className='py-7 py-md-9'>
         <div className='container'>
-          <div className='row'>
-            <div className='col-12'>
+          <div className='row justify-content-center'>
+            <div className='col-12 col-lg-9'>
               <Quote colorScheme='secondary'>
                 💡 <strong>Summary of changes (September 30, 2026)</strong>:
                 <ul className='mb-0'>
@@ -435,7 +422,7 @@ const Privacy: FunctionComponent = function () {
                 uses of your personal information.
               </p>
               <h3 className='mt-6 fw-medium'>15. Contact Us</h3>
-              <p>
+              <p className='mb-0'>
                 For any questions or concerns regarding your privacy, you may
                 contact us using the following details:{' '}
                 <a href='mailto:support@mockoon.com'>support@mockoon.com</a>

@@ -107,28 +107,36 @@ const Training: FunctionComponent = function () {
         subtitle='Schedule a live training session for yourself or your team and learn how to make the most of Mockoon applications'
       />
 
-      <section className='py-6 py-md-8 border-top bg-gradient-light-white'>
+      <section className='py-7 py-md-9 border-top border-bottom border-gray-300 bg-gradient-light-white'>
         <div className='container'>
-          <div className='row justify-content-center g-10'>
+          <div className='row justify-content-center g-6'>
             <div className='col-12 col-lg-7'>
-              <p>
+              <p className='text-gray-800 mb-4'>
                 This <strong>live training</strong> is crafted to kickstart your
                 journey with Mockoon applications (desktop and CLI), helping you{' '}
                 <strong>harness the full potential of API mocking</strong>. It
-                will guide you through every step of your progression, from
-                novice to advanced user, teaching you to{' '}
-                <strong>create, optimize, and deploy</strong> your first mock
-                API effortlessly.
+                guides you step by step from fundamentals to advanced
+                workflows—so you can{' '}
+                <strong>create, optimize, and deploy</strong> realistic mock
+                APIs with confidence.
               </p>
-              {keyPoints.map((keyPoint, keyPointIndex) => (
-                <div key={`taskcomingsoon${keyPointIndex}`} className='d-flex'>
-                  <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-4'>
-                    <i className='icon icon-check'></i>
-                  </div>
-                  <p className='text-gray-800'>{keyPoint}</p>
-                </div>
-              ))}
-              <h3 className='my-6 fw-medium'>Training schedule</h3>
+              <ul className='list-unstyled mb-7'>
+                {keyPoints.map((keyPoint, keyPointIndex) => (
+                  <li
+                    key={`taskcomingsoon${keyPointIndex}`}
+                    className={`d-flex align-items-start ${
+                      keyPointIndex < keyPoints.length - 1 ? 'mb-3' : 'mb-0'
+                    }`}
+                  >
+                    <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3 flex-shrink-0'>
+                      <i className='icon icon-check' aria-hidden='true'></i>
+                    </div>
+                    <span className='text-gray-800'>{keyPoint}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <h2 className='h3 fw-bold mb-4'>Training schedule</h2>
 
               <Accordion
                 data={courseContent}
@@ -137,57 +145,63 @@ const Training: FunctionComponent = function () {
               />
             </div>
 
-            <div className='col-12 col-lg-5 sticky-top'>
-              <div className='card shadow-light-lg mb-6 mb-md-0'>
-                <div className='card-body'>
+            <div className='col-12 col-lg-5'>
+              <div className='sticky-top pt-lg-2'>
+                <div className='card border border-primary bg-white shadow-light-lg overflow-hidden'>
                   <img
                     src='/images/official-online-course/mockoon-official-online-course.png'
-                    className='img-fluid mx-auto d-block rounded'
+                    className='img-fluid border-bottom border-gray-200'
                     alt='screenshot of Mockoon desktop application'
                     width='1400'
                     height='797'
                   />
-                  <div className='py-4'>
-                    <div className='d-flex align-items-center justify-content-center'>
-                      <div className='avatar avatar-xl'>
+                  <div className='p-5'>
+                    <div className='d-flex align-items-center justify-content-between gap-3 pb-4 mb-4 border-bottom border-gray-200'>
+                      <div className='d-flex align-items-center gap-3'>
                         <img
-                          className='avatar-img img-thumbnail rounded-circle mr-4'
+                          className='rounded-circle flex-shrink-0'
                           src='/images/about/guillaume.jpg'
                           alt='Creator of Mockoon'
-                          width={128}
-                          height={128}
+                          width={44}
+                          height={44}
                         />
+                        <div>
+                          <div className='fs-sm fw-bold text-gray-900'>
+                            Guillaume
+                          </div>
+                          <div className='fs-xs text-gray-600'>
+                            Creator of Mockoon
+                          </div>
+                        </div>
                       </div>
-                      <div className='ps-5'>
-                        <p className='fs-sm fw-bold mb-0'>by Guillaume</p>
-                        <p className='fs-sm text-gray-700 mb-0'>
-                          Creator of Mockoon
-                        </p>
+                      <div className='text-end'>
+                        <div className='h3 fw-bold text-gray-900 mb-0'>
+                          $199
+                        </div>
+                        <div className='fs-xs text-gray-600'>
+                          excl. taxes / seat
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-
-                  <div className='text-center'>
                     <a
                       href='https://book.stripe.com/28E9AT7rqaKZeI59gX7g404'
-                      className='btn btn-primary'
+                      className='btn btn-primary btn-sm w-100 lift shadow-sm mb-4'
                     >
-                      Book
+                      Book live session →
                     </a>
+
+                    <p className='fs-xs text-gray-600 mb-2'>
+                      2-hour virtual class. Enter a valid email address at
+                      checkout—we will follow up directly to schedule a time
+                      that works for you.
+                    </p>
+                    <p className='fs-xs text-gray-600 mb-0'>
+                      Looking for a private team workshop?{' '}
+                      <Link href='/contact-form/'>Contact us</Link> for group
+                      bookings or custom curricula.
+                    </p>
                   </div>
-                  <p className='text-center text-gray-700 mt-4 mb-0 fs-sm'>
-                    Price: 199 USD (excluding taxes) per participant (virtual
-                    class)
-                    <br />
-                    Be sure to enter a valid email address as we will get in
-                    touch with you after your booking to schedule the training
-                    session.
-                    <br />
-                    <br />
-                    <Link href='/contact-form/'>Contact us</Link> for group
-                    bookings or custom training.
-                  </p>
                 </div>
               </div>
             </div>
@@ -195,17 +209,14 @@ const Training: FunctionComponent = function () {
         </div>
       </section>
 
-      <section className='py-6 py-md-8'>
+      <section className='py-6 py-md-7 border-bottom border-gray-300'>
         <CompanyLogos />
       </section>
 
-      <section
-        className='py-6 py-md-8 border-bottom bg-gradient-light-white'
-        id='faq'
-      >
+      <section className='py-8 py-md-10 bg-gradient-light-white' id='faq'>
         <div className='container'>
           <div className='row justify-content-center'>
-            <div className='col-12 col-lg-8 align-items-center'>
+            <div className='col-12 col-lg-8'>
               <h2 className='fw-bold mb-6 text-center'>Training FAQ</h2>
               <Accordion data={faq} />
             </div>

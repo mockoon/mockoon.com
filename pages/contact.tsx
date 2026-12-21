@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { FunctionComponent } from 'react';
 import Hero from '../components/hero';
 import Meta from '../components/meta';
@@ -15,163 +16,176 @@ const Contact: FunctionComponent = function () {
       />
 
       <Hero
-        title='Feedback? Questions?'
-        subtitle='We are always here to help.'
+        title='Feedback? <span class="text-primary">Questions?</span>'
+        subtitle='We are always here to help—choose the support channel that fits your needs.'
       />
-      <section className='pb-8'>
-        <div className='container'>
-          <div className='row justify-content-center'>
-            <div className='col-12 col-lg-4 d-flex'>
-              <div className='card card-border my-5 shadow-light-lg'>
-                <div className='card-body d-flex flex-column h-100'>
+
+      <section className='py-7 py-md-9 border-top border-bottom border-gray-300 bg-gradient-light-white'>
+        <div className='container' style={{ maxWidth: '1040px' }}>
+          <div className='row g-4 justify-content-center'>
+            <div className='col-12 col-lg-4'>
+              <div className='card h-100 border border-gray-300 bg-white shadow-light-lg p-5 d-flex flex-column'>
+                <div className='mb-4'>
                   <img
                     src='/images/illustrations/chat.svg'
                     alt='support forums'
-                    className='w-25 mb-6 align-self-center'
+                    style={{ height: '56px', width: 'auto' }}
                   />
-                  <h3 className='text-center fw-medium'>Community support</h3>
-                  <p className='px-2 text-center text-gray-700'>
-                    You can ask for help or discuss ideas and improvements on
-                    our GitHub Discussion forum.
-                  </p>
-                  <div className='mt-auto text-center'>
-                    <a
-                      href='https://github.com/mockoon/mockoon/discussions'
-                      target='_blank'
-                      rel='noopener'
-                    >
-                      Go to the forum
-                    </a>
-                  </div>
                 </div>
+                <h2 className='h5 fw-bold mb-2'>Community support</h2>
+                <p className='fs-sm text-gray-700 mb-4 flex-grow-1'>
+                  Ask questions, report issues, or discuss ideas and
+                  improvements with maintainers and other users on GitHub
+                  Discussions.
+                </p>
+                <a
+                  href='https://github.com/mockoon/mockoon/discussions'
+                  target='_blank'
+                  rel='noopener'
+                  className='btn btn-outline-white bg-white btn-sm w-100 shadow-sm mt-auto'
+                >
+                  Open GitHub Discussions{' '}
+                  <i className='icon-open ms-1' aria-hidden='true'></i>
+                </a>
               </div>
             </div>
 
             {!isLoading && (!userData || userData.plan === 'FREE') && (
-              <div className='col-12 col-lg-4 d-flex'>
-                <div className='card card-border my-5 shadow-light-lg'>
-                  <div className='card-body d-flex flex-column h-100'>
-                    <span className='badge text-bg-warning badge-float badge-float-outside'>
-                      Cloud
-                    </span>
+              <div className='col-12 col-lg-4'>
+                <div className='card h-100 border border-primary bg-white shadow-light-lg p-5 d-flex flex-column'>
+                  <div className='d-flex align-items-start justify-content-between gap-2 mb-4'>
                     <img
                       src='/images/illustrations/visio.svg'
                       alt='dedicated support'
-                      className='w-25 mb-6 align-self-center'
+                      style={{ height: '56px', width: 'auto' }}
                     />
-                    <h3 className='text-center fw-medium'>
-                      Enterprise support
-                    </h3>
-                    <p className='px-2 text-center text-gray-700'>
-                      Get enterprise-grade support with guaranteed response time
-                      from the Mockoon team. We will help you with any issue you
-                      may have with the product.
-                    </p>
-                    <div className='mt-auto text-center'>
-                      <a href='/pro/'>Get enterprise support</a>
-                    </div>
+                    <span className='badge rounded-pill text-bg-warning'>
+                      Mockoon Pro
+                    </span>
                   </div>
+                  <h2 className='h5 fw-bold mb-2'>
+                    Priority &amp; enterprise support
+                  </h2>
+                  <p className='fs-sm text-gray-700 mb-4 flex-grow-1'>
+                    Get direct email and enterprise support with guaranteed
+                    response times from the Mockoon team with Mockoon Pro.
+                  </p>
+                  <Link
+                    href='/pro/'
+                    className='btn btn-primary btn-sm w-100 lift shadow-sm mt-auto'
+                  >
+                    Discover Mockoon Pro →
+                  </Link>
                 </div>
               </div>
             )}
 
             {!isLoading && userData?.plan === 'SOLO' && (
-              <div className='col-12 col-lg-4 d-flex'>
-                <div className='card card-border my-5 shadow-light-lg'>
-                  <div className='card-body d-flex flex-column h-100'>
-                    <span className='badge text-bg-warning badge-float badge-float-outside'>
-                      Your plan
-                    </span>
+              <div className='col-12 col-lg-4'>
+                <div className='card h-100 border border-primary bg-white shadow-light-lg p-5 d-flex flex-column'>
+                  <div className='d-flex align-items-start justify-content-between gap-2 mb-4'>
                     <img
                       src='/images/illustrations/visio.svg'
                       alt='dedicated support'
-                      className='w-25 mb-6 align-self-center'
+                      style={{ height: '56px', width: 'auto' }}
                     />
-                    <h3 className='text-center fw-medium'>Email support</h3>
-                    <p className='px-2 text-center text-gray-700'>
-                      Get email support from the Mockoon team. We will help you
-                      with any issue you may have with the product.
-                    </p>
-                    <div className='mt-auto text-center'>
-                      <a href='/account/support/'>Get email support</a>
-                    </div>
+                    <span className='badge rounded-pill text-bg-warning'>
+                      Your plan
+                    </span>
                   </div>
+                  <h2 className='h5 fw-bold mb-2'>Email support</h2>
+                  <p className='fs-sm text-gray-700 mb-4 flex-grow-1'>
+                    Get email support from the Mockoon team. We will help you
+                    with any issue you may have with the product.
+                  </p>
+                  <Link
+                    href='/account/support/'
+                    className='btn btn-primary btn-sm w-100 lift shadow-sm mt-auto'
+                  >
+                    Get email support →
+                  </Link>
                 </div>
               </div>
             )}
 
             {!isLoading && userData?.plan === 'TEAM' && (
-              <div className='col-12 col-lg-4 d-flex'>
-                <div className='card card-border my-5 shadow-light-lg'>
-                  <div className='card-body d-flex flex-column h-100'>
-                    <span className='badge text-bg-warning badge-float badge-float-outside'>
-                      Your plan
-                    </span>
+              <div className='col-12 col-lg-4'>
+                <div className='card h-100 border border-primary bg-white shadow-light-lg p-5 d-flex flex-column'>
+                  <div className='d-flex align-items-start justify-content-between gap-2 mb-4'>
                     <img
                       src='/images/illustrations/visio.svg'
                       alt='dedicated support'
-                      className='w-25 mb-6 align-self-center'
+                      style={{ height: '56px', width: 'auto' }}
                     />
-                    <h3 className='text-center fw-medium'>
-                      Priority email support
-                    </h3>
-                    <p className='px-2 text-center text-gray-700'>
-                      Get priority email support from the Mockoon team. We will
-                      help you with any issue you may have with the product.
-                    </p>
-                    <div className='mt-auto text-center'>
-                      <a href='/account/support/'>Get priority email support</a>
-                    </div>
+                    <span className='badge rounded-pill text-bg-warning'>
+                      Your plan
+                    </span>
                   </div>
+                  <h2 className='h5 fw-bold mb-2'>Priority email support</h2>
+                  <p className='fs-sm text-gray-700 mb-4 flex-grow-1'>
+                    Get priority email support from the Mockoon team. We will
+                    help you with any issue you may have with the product.
+                  </p>
+                  <Link
+                    href='/account/support/'
+                    className='btn btn-primary btn-sm w-100 lift shadow-sm mt-auto'
+                  >
+                    Get priority email support →
+                  </Link>
                 </div>
               </div>
             )}
 
             {!isLoading && userData?.plan === 'ENTERPRISE' && (
-              <div className='col-12 col-lg-4 d-flex'>
-                <div className='card card-border my-5 shadow-light-lg'>
-                  <div className='card-body d-flex flex-column h-100'>
-                    <span className='badge text-bg-warning badge-float badge-float-outside'>
-                      Your plan
-                    </span>
+              <div className='col-12 col-lg-4'>
+                <div className='card h-100 border border-primary bg-white shadow-light-lg p-5 d-flex flex-column'>
+                  <div className='d-flex align-items-start justify-content-between gap-2 mb-4'>
                     <img
                       src='/images/illustrations/visio.svg'
                       alt='dedicated support'
-                      className='w-25 mb-6 align-self-center'
+                      style={{ height: '56px', width: 'auto' }}
                     />
-                    <h3 className='text-center fw-medium'>
-                      Enterprise support
-                    </h3>
-                    <p className='px-2 text-center text-gray-700'>
-                      Get enterprise-grade support with guaranteed response time
-                      from the Mockoon team. We will help you with any issue you
-                      may have with the product.
-                    </p>
-                    <div className='mt-auto text-center'>
-                      <a href='/account/support/'>Get enterprise support</a>
-                    </div>
+                    <span className='badge rounded-pill text-bg-warning'>
+                      Your plan
+                    </span>
                   </div>
+                  <h2 className='h5 fw-bold mb-2'>Enterprise support</h2>
+                  <p className='fs-sm text-gray-700 mb-4 flex-grow-1'>
+                    Get enterprise-grade support with guaranteed response time
+                    from the Mockoon team. We will help you with any issue you
+                    may have with the product.
+                  </p>
+                  <Link
+                    href='/account/support/'
+                    className='btn btn-primary btn-sm w-100 lift shadow-sm mt-auto'
+                  >
+                    Get enterprise support →
+                  </Link>
                 </div>
               </div>
             )}
 
-            <div className='col-12 col-lg-4 d-flex'>
-              <div className='card card-border my-5 shadow-light-lg'>
-                <div className='card-body d-flex flex-column h-100'>
+            <div className='col-12 col-lg-4'>
+              <div className='card h-100 border border-gray-300 bg-white shadow-light-lg p-5 d-flex flex-column'>
+                <div className='mb-4'>
                   <img
                     src='/images/illustrations/form.svg'
                     alt='other enquiries'
-                    className='w-25 mb-6 align-self-center'
+                    style={{ height: '56px', width: 'auto' }}
                   />
-                  <h3 className='text-center fw-medium'>Other inquiries</h3>
-                  <p className='px-2 text-center text-gray-700'>
-                    If you have any other non-support inquiries (sponsoring, pro
-                    plans, etc.), please contact us using our contact form.
-                  </p>
-                  <div className='mt-auto text-center'>
-                    <a href='/contact-form/'>Contact us</a>
-                  </div>
                 </div>
+                <h2 className='h5 fw-bold mb-2'>Other inquiries</h2>
+                <p className='fs-sm text-gray-700 mb-4 flex-grow-1'>
+                  For Mockoon Pro licensing, AWS Marketplace private offers,
+                  sponsorships, or general inquiries, reach out via our contact
+                  form.
+                </p>
+                <Link
+                  href='/contact-form/'
+                  className='btn btn-outline-white bg-white btn-sm w-100 shadow-sm mt-auto'
+                >
+                  Contact us →
+                </Link>
               </div>
             </div>
           </div>

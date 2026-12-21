@@ -35,13 +35,12 @@ const faq: AccordionData = [
       {
         title: 'Do you need an account to create mock APIs?',
         content:
-          "No, you don't need to sign up or create an account to use Mockoon. However, if you want to use our Pro services, you will need to create an account."
+          "No, you don't need to sign up or create an account to use Mockoon's open-source desktop application or CLI."
       },
       {
         title: 'Is Mockoon compatible with OpenAPI?',
         content: (
           <>
-            {' '}
             Yes, Mockoon supports most of the OpenAPI specifications (v2 and v3)
             both for import and export. You can learn more on{' '}
             <a href='/docs/latest/openapi/import-export-openapi-format/'>
@@ -55,7 +54,7 @@ const faq: AccordionData = [
         title: 'Is Mockoon free and/or open source?',
         content: (
           <>
-            Mockoon free AND open source (
+            Mockoon is free AND open source (
             <a
               href='https://github.com/mockoon/mockoon/blob/main/LICENSE.md'
               target='_blank'
@@ -63,33 +62,37 @@ const faq: AccordionData = [
             >
               MIT license
             </a>
-            ). We also have a <Link href={'/pro/'}>Pro version</Link> that
-            offers team collaboration, online deployment, and a web application.
+            ). We also offer <Link href={'/pro/'}>Mockoon Pro</Link> for team
+            collaboration, remote mock deployments, and an embedded web
+            application.
           </>
         )
       }
     ]
   },
   {
-    title: 'Mockoon Pro/Cloud',
+    title: 'Mockoon Pro',
     items: [
       {
-        title: 'Do you offer a cloud version?',
+        title: 'Do you offer a team or self-hosted collaboration platform?',
         content: (
           <>
-            We have a <a href='/pro/'>paid plans</a> that offer additional
-            features like data synchronization and real-time collaboration,
-            remote deployments, enterprise-grade support, and more! They come in
-            self-hosted and cloud versions.
+            Yes, <Link href='/pro/'>Mockoon Pro</Link> adds data
+            synchronization, real-time collaboration, workspaces, remote mock
+            deployments, OIDC SSO, and priority support. It is self-hosted via
+            Docker by default, with an optional managed cloud deployment for
+            Enterprise customers. See our <Link href='/pricing/'>pricing</Link>{' '}
+            page for details and Pro-specific FAQs.
           </>
         )
       },
       {
-        title: 'Do you offer a Web application?',
+        title: 'Do you offer a web application?',
         content: (
           <>
-            Yes, a web application is available with our{' '}
-            <Link href='/pro/'>Pro plans</Link>.
+            Yes, a full browser-based web application is built directly into{' '}
+            <Link href='/pro/'>Mockoon Pro</Link>—no desktop installation
+            required.
           </>
         )
       },
@@ -97,10 +100,11 @@ const faq: AccordionData = [
         title: 'Do you offer enterprise-grade support?',
         content: (
           <>
-            Yes, you can get enterprise-grade support with our{' '}
-            <a href='/pro/'>Pro plans</a>. We can also provide priority support
-            separately. <a href='/contact-form/'>Contact us</a> for more
-            information.
+            Yes, you can get priority and enterprise-grade support with our{' '}
+            <Link href='/pro/'>Mockoon Pro plans</Link>. We can also provide
+            priority support separately through our{' '}
+            <Link href='/custom-services/'>custom services</Link>.{' '}
+            <Link href='/contact-form/'>Contact us</Link> for more information.
           </>
         )
       }
@@ -122,24 +126,32 @@ const faq: AccordionData = [
     ]
   },
   {
-    title: 'Self hosting',
+    title: 'CLI & headless deployment',
     items: [
       {
-        title: 'Does Mockoon offer a CLI to self-host my mocks?',
+        title: 'Does Mockoon offer a CLI to run mocks headlessly?',
         content: (
           <>
             Yes, Mockoon has an <a href='/cli/'>official CLI</a> that allows you
             to run all your mock APIs in any headless or automated environment:
-            servers, CI, GitHub Actions, Docker containers, etc. A Docker image
-            is available on{' '}
+            servers, CI, GitHub Actions, Docker containers, etc. Official Docker
+            images are available on{' '}
             <a
               href='https://hub.docker.com/u/mockoon'
               target='_blank'
               rel='noopener'
             >
-              Mockoon's Docker Hub
+              Docker Hub
             </a>{' '}
-            as well as a{' '}
+            and{' '}
+            <a
+              href='https://gallery.ecr.aws/mockoon/cli'
+              target='_blank'
+              rel='noopener'
+            >
+              AWS Public ECR
+            </a>
+            , alongside a{' '}
             <a
               href='https://github.com/marketplace/actions/mockoon-cli'
               target='_blank'
@@ -151,7 +163,7 @@ const faq: AccordionData = [
             <br />
             You can read our{' '}
             <Link href={'/tutorials/self-host-mock-api-server-cli/'}>
-              self-hosting tutorial
+              CLI getting started tutorial
             </Link>{' '}
             for more information.
           </>
@@ -206,12 +218,13 @@ const faq: AccordionData = [
                 Learn more about Mockoon's data storage
               </Link>
             </p>
-            <p className='text-gray-700'>
-              When using our <Link href={'/pro/'}>Pro application</Link>, your
-              data is stored in your infrastructure when self-hosting or in our
-              secure cloud infrastructure when opting for the managed service.
-              In both cases, none of your data is shared with third parties nor
-              used for any purpose other than providing the service.
+            <p className='text-gray-700 mb-0'>
+              When using <Link href={'/pro/'}>Mockoon Pro</Link>, your data is
+              stored on your own infrastructure when self-hosting, or in an
+              isolated single-tenant environment when opting for Enterprise
+              managed cloud. In both cases, none of your data is shared with
+              third parties nor used for any purpose other than providing the
+              service.
             </p>
           </>
         )
@@ -239,7 +252,7 @@ const faq: AccordionData = [
               settings are still visible in the application settings up to
               v9.6.0 but they are now non-functional.
             </p>
-            <p>
+            <p className='mb-0'>
               Our Mockoon Pro self-hosted and managed cloud services do not
               collect any usage data or telemetry either.
             </p>
@@ -259,12 +272,47 @@ const Faq: FunctionComponent = function () {
         ogType='article'
       />
 
-      <Hero title='Frequently asked questions' />
+      <Hero
+        title='Frequently asked <span class="text-primary">questions</span>'
+        subtitle='Quick answers about Mockoon Desktop, the CLI, Mockoon Pro, and how your data is handled.'
+      />
 
-      <section className='container pb-8'>
-        <div className='row'>
-          <div className='col-12'>
-            <Accordion data={faq} />
+      <section className='py-7 py-md-9 border-top border-bottom border-gray-300 bg-gradient-light-white'>
+        <div className='container'>
+          <div className='row justify-content-center'>
+            <div className='col-12 col-lg-8'>
+              <Accordion data={faq} />
+
+              <div className='text-center pt-5 mt-6 border-top border-gray-300'>
+                <h3 className='h5 fw-bold text-gray-900 mb-2'>
+                  Still have questions?
+                </h3>
+                <p className='fs-sm text-gray-700 mb-4'>
+                  Browse our documentation, check Mockoon Pro licensing FAQs, or
+                  get in touch with the team.
+                </p>
+                <div className='d-flex flex-wrap justify-content-center gap-2'>
+                  <Link
+                    href='/docs/latest/about/'
+                    className='btn btn-outline-white bg-white btn-sm px-4 shadow-sm'
+                  >
+                    Documentation
+                  </Link>
+                  <Link
+                    href='/pricing/#faq'
+                    className='btn btn-outline-white bg-white btn-sm px-4 shadow-sm'
+                  >
+                    Mockoon Pro FAQ
+                  </Link>
+                  <Link
+                    href='/contact/'
+                    className='btn btn-primary btn-sm px-4 lift shadow-sm'
+                  >
+                    Contact us →
+                  </Link>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

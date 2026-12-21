@@ -7,6 +7,7 @@ import Layout from '../../layout/layout';
 const SlugGenerator: FunctionComponent = function () {
   const [text, setText] = useState('Mockoon is an awesome API mocking tool!');
   const [slug, setSlug] = useState('mockoon-is-an-awesome-api-mocking-tool');
+  const [copied, setCopied] = useState(false);
 
   const slugify = (text: string) => {
     try {
@@ -15,8 +16,11 @@ const SlugGenerator: FunctionComponent = function () {
         .replace(/\s+/g, '-')
         .replace(/[^\w\-]+/g, '')
         .replace(/\-\-+/g, '-')
+        .replace(/^-+|-+$/g, '')
         .trim();
-    } catch (error) {}
+    } catch (error) {
+      return '';
+    }
   };
 
   return (
@@ -57,7 +61,8 @@ const SlugGenerator: FunctionComponent = function () {
                   type='text'
                   id='slug'
                   className='form-control border-secondary'
-                  defaultValue={slug}
+                  value={slug}
+                  readOnly
                 />
               </div>
               <div className='align-self-end'>
@@ -65,10 +70,16 @@ const SlugGenerator: FunctionComponent = function () {
                   type='button'
                   className='btn btn-primary-subtle ms-3'
                   onClick={() => {
-                    navigator.clipboard.writeText(slug);
+                    navigator.clipboard
+                      .writeText(slug)
+                      .then(() => {
+                        setCopied(true);
+                        setTimeout(() => setCopied(false), 2000);
+                      })
+                      .catch(() => {});
                   }}
                 >
-                  Copy
+                  {copied ? 'Copied!' : 'Copy'}
                 </button>
               </div>
             </div>

@@ -106,7 +106,7 @@ export default function () {
       />
 
       <section className='py-7 py-md-9 border-top border-bottom border-gray-300 bg-gradient-light-white'>
-        <div className='container' style={{ maxWidth: '880px' }}>
+        <div className='container' style={{ maxWidth: '820px' }}>
           <div className='d-flex flex-wrap justify-content-center gap-2 mb-5'>
             <span className='badge rounded-pill text-bg-primary-subtle px-3 py-2'>
               Created in 2017
@@ -119,30 +119,27 @@ export default function () {
             </span>
           </div>
 
-          <div className='card border border-gray-300 bg-white shadow-sm p-5 p-md-6'>
-            <p className='text-gray-800 mb-4'>
-              Mockoon is an open-source API mocking platform{' '}
-              <strong>created in 2017</strong>. It lets developers design and
-              run mock APIs in seconds without relying on third-party services
-              that may be unfinished, rate-limited, flaky, or expensive to call
-              during development and testing.
-            </p>
-            <p className='text-gray-800 mb-4'>
-              At its core is a local-first <strong>desktop application</strong>{' '}
-              for Windows, macOS, and Linux,{' '}
-              <strong>accompanied by a CLI and official Docker image</strong> so
-              teams can run the exact same mock definitions on servers and in
-              automated CI/CD pipelines.
-            </p>
-            <p className='text-gray-800 mb-0'>
-              Trusted by{' '}
-              <strong>thousands of developers and engineering teams</strong>{' '}
-              worldwide and{' '}
-              <strong>downloaded more than 1 million times</strong>, Mockoon
-              combines fast solo workflows with self-hosted team collaboration
-              through Mockoon Pro.
-            </p>
-          </div>
+          <p className='text-gray-800 mb-4'>
+            Mockoon is an open-source API mocking platform{' '}
+            <strong>created in 2017</strong>. It lets developers design and run
+            mock APIs in seconds without relying on third-party services that
+            may be unfinished, rate-limited, flaky, or expensive to call during
+            development and testing.
+          </p>
+          <p className='text-gray-800 mb-4'>
+            At its core is a local-first <strong>desktop application</strong>{' '}
+            for Windows, macOS, and Linux,{' '}
+            <strong>accompanied by a CLI and official Docker image</strong> so
+            teams can run the exact same mock definitions on servers and in
+            automated CI/CD pipelines.
+          </p>
+          <p className='text-gray-800 mb-0'>
+            Trusted by{' '}
+            <strong>thousands of developers and engineering teams</strong>{' '}
+            worldwide and <strong>downloaded more than 1 million times</strong>,
+            Mockoon combines fast solo workflows with self-hosted team
+            collaboration through Mockoon Pro.
+          </p>
         </div>
       </section>
 
@@ -199,28 +196,26 @@ export default function () {
             </div>
           </div>
 
-          <div className='card border border-gray-300 bg-white shadow-sm p-5 p-md-6'>
-            <div className='row g-3'>
-              {mainFeatures.map((feature) => (
-                <div key={feature} className='col-12 col-md-6'>
-                  <div className='d-flex align-items-start'>
-                    <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3 flex-shrink-0'>
-                      <i className='icon icon-check' aria-hidden='true'></i>
-                    </div>
-                    <span className='fs-sm text-gray-800'>{feature}</span>
+          <div className='row g-3 justify-content-center'>
+            {mainFeatures.map((feature) => (
+              <div key={feature} className='col-12 col-md-6'>
+                <div className='d-flex align-items-start'>
+                  <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3 flex-shrink-0'>
+                    <i className='icon icon-check' aria-hidden='true'></i>
                   </div>
+                  <span className='text-gray-800'>{feature}</span>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
+          </div>
 
-            <div className='text-center mt-6 pt-4 border-top border-gray-200'>
-              <Link
-                href='/features/'
-                className='btn btn-primary btn-sm px-4 lift shadow-sm'
-              >
-                Discover all features →
-              </Link>
-            </div>
+          <div className='text-center mt-6'>
+            <Link
+              href='/features/'
+              className='btn btn-primary btn-sm px-4 lift shadow-sm'
+            >
+              Discover all features →
+            </Link>
           </div>
         </div>
       </section>

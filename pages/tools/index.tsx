@@ -1,6 +1,7 @@
-import { FunctionComponent } from 'react';
-import Card from '../../components/card';
+import Link from 'next/link';
+import { FunctionComponent, useState } from 'react';
 import Hero from '../../components/hero';
+import LandingCta from '../../components/landing-cta';
 import Meta from '../../components/meta';
 import Layout from '../../layout/layout';
 
@@ -200,7 +201,7 @@ const tools = [
     links: [
       {
         src: '/tools/json-schema-validator/',
-        text: 'Generate'
+        text: 'Validate'
       }
     ],
     imageSrc: '/images/illustrations/json-schema-validator.svg'
@@ -253,6 +254,16 @@ const tools = [
 ];
 
 const Tools: FunctionComponent = function () {
+  const [searchQuery, setSearchQuery] = useState('');
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const filteredTools = normalizedQuery
+    ? tools.filter(
+        (tool) =>
+          tool.title.toLowerCase().includes(normalizedQuery) ||
+          tool.description.toLowerCase().includes(normalizedQuery)
+      )
+    : tools;
+
   return (
     <Layout footerBanner='download'>
       <Meta
@@ -262,30 +273,88 @@ const Tools: FunctionComponent = function () {
 
       <Hero
         title='🛠️ Mockoon <span class="text-primary">useful tools</span>'
-        subtitle='Discover our set of useful online tools to help you with your API development and testing'
+        subtitle='Free, browser-based developer utilities to help you inspect, convert, and validate API payloads locally.'
       />
 
-      <section className='py-6 py-md-8'>
+      <section className='py-7 py-md-9 border-top border-bottom border-gray-300 bg-gradient-light-white'>
         <div className='container'>
-          <div className='row justify-content-center'>
-            {tools.map((tool, toolIndex) => (
-              <div
-                key={`tool${toolIndex}`}
-                className='col-12 col-lg-4 mb-4 d-flex'
-              >
-                <Card
-                  data={{
-                    ...tool
-                  }}
-                  vertical
-                  cover={false}
-                  border
+          <div className='row justify-content-center mb-6'>
+            <div className='col-12 col-md-8 col-lg-6'>
+              <div className='input-group shadow-sm'>
+                <span className='input-group-text bg-white border-gray-300 text-gray-600'>
+                  <i className='icon-search' aria-hidden='true'></i>
+                </span>
+                <input
+                  type='search'
+                  className='form-control form-control-sm bg-white border-gray-300'
+                  placeholder={`Filter ${tools.length} tools (e.g. JSON, JWT, Base64, DNS)...`}
+                  aria-label='Filter developer tools'
+                  value={searchQuery}
+                  onChange={(event) => setSearchQuery(event.target.value)}
                 />
               </div>
-            ))}
+            </div>
           </div>
+
+          {filteredTools.length > 0 ? (
+            <div className='row g-4'>
+              {filteredTools.map((tool) => {
+                const href = tool.links[0].src;
+                const actionLabel = tool.links[0].text;
+
+                return (
+                  <div key={href} className='col-12 col-md-6 col-lg-4'>
+                    <div className='card h-100 border border-gray-300 bg-white shadow-light-lg p-5 d-flex flex-column'>
+                      <div className='mb-4'>
+                        <Link href={href} className='d-inline-block'>
+                          <img
+                            src={tool.imageSrc}
+                            alt={`${tool.title} illustration`}
+                            loading='lazy'
+                            style={{ height: '56px', width: 'auto' }}
+                          />
+                        </Link>
+                      </div>
+                      <h2 className='h5 fw-bold mb-2'>
+                        <Link
+                          href={href}
+                          className='text-gray-900 text-decoration-none'
+                        >
+                          {tool.title}
+                        </Link>
+                      </h2>
+                      <p className='fs-sm text-gray-700 mb-4 flex-grow-1'>
+                        {tool.description}
+                      </p>
+                      <Link
+                        href={href}
+                        className='fs-xs fw-semibold text-primary text-decoration-none mt-auto'
+                      >
+                        {actionLabel} →
+                      </Link>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className='text-center py-6'>
+              <p className='text-gray-700 mb-3'>
+                No tools matched &ldquo;{searchQuery}&rdquo;.
+              </p>
+              <button
+                type='button'
+                onClick={() => setSearchQuery('')}
+                className='btn btn-outline-white bg-white btn-xs px-3 shadow-sm'
+              >
+                Clear search
+              </button>
+            </div>
+          )}
         </div>
       </section>
+
+      <LandingCta />
     </Layout>
   );
 };

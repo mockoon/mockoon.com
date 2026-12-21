@@ -1,3 +1,4 @@
+import { format } from 'date-fns';
 import Link from 'next/link';
 import { Fragment, FunctionComponent, useState } from 'react';
 import { authors } from '../constants/authors';
@@ -10,6 +11,14 @@ import {
   MockSamplesOpenButton
 } from './mock-samples/buttons';
 import Tags from './tags';
+
+const formatDate = (dateString?: string) => {
+  if (!dateString) return null;
+  const parsed = new Date(dateString);
+  return Number.isNaN(parsed.getTime())
+    ? dateString
+    : format(parsed, 'MMMM d, yyyy');
+};
 
 const Article: FunctionComponent<{
   slug: string;
@@ -32,45 +41,52 @@ const Article: FunctionComponent<{
   return (
     <Fragment>
       {articleData.header && (
-        <section className='article-header text-gray-300 pt-7 py-5'>
+        <section className='article-header text-gray-300 py-6 py-md-7'>
           <div className='container'>
-            <div className='row d-flex align-items-center'>
-              <div className='text-center col-12 col-lg-4'>
+            <div className='row align-items-center g-4'>
+              <div className='text-center text-lg-start col-12 col-lg-3'>
                 <img
                   src={`/images/external/${articleData.header.image}`}
                   alt={`${articleData.header.imageAlt}`}
+                  style={{ maxHeight: '48px', width: 'auto' }}
                 />
               </div>
-              <div className='col-12 col-lg-8 text-center'>
-                <div className='row pt-5 pt-lg-0'>
-                  <p className='col-12 mb-0 d-flex flex-column'>
-                    <span className='text-uppercase text-white'>About</span>
-                    <span className='mt-n1'>{articleData.header.overview}</span>
-                  </p>
+              <div className='col-12 col-lg-9'>
+                <div className='mb-4 text-center text-lg-start'>
+                  <span className='d-block text-uppercase fs-xs fw-bold text-white mb-1'>
+                    About
+                  </span>
+                  <span className='fs-sm'>{articleData.header.overview}</span>
                 </div>
-                <div className='d-flex flex-row my-6'>
-                  <p className='col-4 mb-0 d-flex flex-column'>
-                    <span className='text-uppercase text-white'>Industry</span>
-                    <span className='mt-n1'>{articleData.header.industry}</span>
-                  </p>
-                  <p className='col-4 mb-0 d-flex flex-column'>
-                    <span className='text-uppercase text-white'>Employees</span>
-                    <span className='mt-n1'>
+                <div className='row g-3 text-center text-lg-start'>
+                  <div className='col-4'>
+                    <span className='d-block text-uppercase fs-xs fw-bold text-white mb-1'>
+                      Industry
+                    </span>
+                    <span className='fs-sm'>{articleData.header.industry}</span>
+                  </div>
+                  <div className='col-4'>
+                    <span className='d-block text-uppercase fs-xs fw-bold text-white mb-1'>
+                      Employees
+                    </span>
+                    <span className='fs-sm'>
                       {articleData.header.employees}
                     </span>
-                  </p>
-                  <p className='col-4 mb-0 d-flex flex-column'>
-                    <span className='text-uppercase text-white'>Website</span>
-                    <span className='mt-n1'>
-                      <a
-                        href={articleData.header.link}
-                        rel='noopener'
-                        target='_blank'
-                      >
-                        {articleData.header.linkAnchor}
-                      </a>
+                  </div>
+                  <div className='col-4'>
+                    <span className='d-block text-uppercase fs-xs fw-bold text-white mb-1'>
+                      Website
                     </span>
-                  </p>
+                    <a
+                      href={articleData.header.link}
+                      rel='noopener'
+                      target='_blank'
+                      className='fs-sm'
+                    >
+                      {articleData.header.linkAnchor}{' '}
+                      <i className='icon-open ms-1' aria-hidden='true'></i>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -78,14 +94,50 @@ const Article: FunctionComponent<{
         </section>
       )}
       <div className='container'>
+        <section className='pt-6 pt-lg-8'>
+          <div className='row justify-content-center'>
+            <div className='col-12 col-lg-9 border-bottom border-gray-300 pb-5'>
+              {tags?.length > 0 && (
+                <div className='d-flex flex-wrap justify-content-center gap-1 mb-3'>
+                  <Tags tags={tags} />
+                </div>
+              )}
+
+              <h1 className='display-4 fw-bold text-center mb-3'>
+                {articleData.title}
+              </h1>
+
+              {articleData.excerpt && (
+                <p className='lead mb-4 text-center text-gray-700'>
+                  {articleData.excerpt}
+                </p>
+              )}
+
+              {(author || (articleData.date && displayDate)) && (
+                <div className='d-flex flex-wrap align-items-center justify-content-center gap-3 fs-sm text-gray-600'>
+                  {author && <Author author={author} />}
+                  {author && articleData.date && displayDate && (
+                    <span aria-hidden='true'>·</span>
+                  )}
+                  {articleData.date && displayDate && (
+                    <time dateTime={articleData.date}>
+                      Published on {formatDate(articleData.date)}
+                    </time>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+
         {articleData.image && !articleData.header && (
-          <div className='pt-5 pb-2 col-12 d-flex justify-content-center'>
-            <div className='mb-8 mb-lg-0'>
+          <div className='row justify-content-center pt-6'>
+            <div className='col-12 col-lg-10 text-center'>
               <img
                 src={`/images/${path}/${articleData.image}`}
                 alt={articleData.imageAlt}
                 loading='lazy'
-                className='screenshot img-fluid'
+                className='img-fluid rounded-4 border border-gray-300 shadow-sm'
                 width={articleData.imageWidth}
                 height={articleData.imageHeight}
               />
@@ -93,48 +145,10 @@ const Article: FunctionComponent<{
           </div>
         )}
 
-        <section className='pt-8'>
-          <div className='row justify-content-center'>
-            <div className='col-12 col-lg-10 col-lg-10 col-xl-10 border-bottom pb-4'>
-              <h1 className='display-4 text-center'>{articleData.title}</h1>
-
-              <p className='lead mb-4 text-center text-gray-700'>
-                {articleData.excerpt}
-              </p>
-
-              <div className='d-flex align-items-center justify-content-center'>
-                {author && <Author author={author} />}
-                {articleData.date && displayDate && (
-                  <div
-                    className={
-                      'd-flex justify-content-center align-items-center'
-                    }
-                  >
-                    <div className='mb-2 mb-lg-0'>
-                      <span className='px-4 fw-bold'>|</span>{' '}
-                      <time
-                        className='fs-sm text-gray-700'
-                        dateTime={articleData.date}
-                      >
-                        Published on {articleData.date}
-                      </time>
-                    </div>
-                  </div>
-                )}
-              </div>
-              {tags?.length > 0 && (
-                <div className='text-center mt-2'>
-                  <Tags tags={tags} />
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
-
-        <section className='pt-6 pt-lg-8 pb-8'>
+        <section className='pt-6 pt-lg-7 pb-8'>
           {articleData.mockApiFile && (
             <div className='row justify-content-center'>
-              <div className='col-12 col-lg-10 col-xl-10'>
+              <div className='col-12 col-lg-9'>
                 <div
                   className='quote bg-secondary-subtle border-start border-secondary border-4 p-4 my-4'
                   role='alert'
@@ -152,42 +166,37 @@ const Article: FunctionComponent<{
             </div>
           )}
           <div className='row justify-content-center'>
-            <div className='col-12 col-lg-10 col-xl-10'>
+            <div className='col-12 col-lg-9'>
               <Markdown body={articleBody} />
             </div>
           </div>
           {articleData.mockApiFile && (
             <div className='row justify-content-center' id='download-api-mock'>
-              <div className='col-12 col-lg-10 col-xl-10'>
-                <div className='mt-8 p-6 border-top border-bottom bg-gray-100'>
+              <div className='col-12 col-lg-9'>
+                <div className='card border border-gray-300 bg-light shadow-sm p-5 p-md-6 mt-7'>
                   <h2
                     id='download-the-example-environment'
-                    className='fw-medium position-relative'
+                    className='h4 fw-bold position-relative mb-2'
                   >
                     <i className='icon-file_download me-2'></i>Download the
                     example environment
                   </h2>
-                  <p>
+                  <p className='fs-sm text-gray-700 mb-4'>
                     You can download the example environment file created for
                     this tutorial or directly open it in Mockoon desktop or CLI:
                   </p>
-                  <div>
+                  <div className='d-flex flex-wrap gap-2'>
                     <MockSamplesOpenButton
-                      className='me-2'
                       href={`mockoon://load-environment?url=${articleData.mockApiFile}`}
                     />
                     <MockSamplesCLIButton
-                      className='me-2'
                       href={`clipboardcopy://mockoon-cli start --data ${articleData.mockApiFile}`}
                     />
-                    <MockSamplesDownloadButton
-                      className='me-2'
-                      href={articleData.mockApiFile}
-                    />
+                    <MockSamplesDownloadButton href={articleData.mockApiFile} />
                   </div>
                   <div className='mt-4'>
                     <button
-                      className='btn btn-link p-0'
+                      className='btn btn-link btn-xs p-0 text-decoration-none'
                       onClick={() => {
                         setShowHelp(!showHelp);
                       }}

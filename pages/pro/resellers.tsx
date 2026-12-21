@@ -127,7 +127,8 @@ const faq: AccordionData = [
           'Mockoon Pro is licensed annually by total slot capacity (starting at 5 licenses for the Team plan). Customers allocate slots freely between user seats and concurrently running mock API instances, and license validation is 100% offline using a single license key.'
       },
       {
-        title: 'Can partners bundle Mockoon Pro with QA or consulting services?',
+        title:
+          'Can partners bundle Mockoon Pro with QA or consulting services?',
         content:
           'Yes. QA consultancies, testing providers, and agencies can bundle Mockoon Pro licenses alongside their own test automation, API design, migration, or DevOps implementation services.'
       },
@@ -139,8 +140,8 @@ const faq: AccordionData = [
             <Link href='/pro/checkout/?mode=trial'>
               14-day self-hosted free trial
             </Link>
-            , and we can also arrange custom Enterprise evaluations or live demos
-            for partner-led opportunities.
+            , and we can also arrange custom Enterprise evaluations or live
+            demos for partner-led opportunities.
           </>
         )
       },
@@ -206,18 +207,15 @@ export default function ResellersPage() {
           </ul>
         </Hero>
 
-        <section className='py-6 py-md-8 border-top bg-gradient-light-white'>
+        <section className='py-6 py-md-7 border-top border-bottom border-gray-300 bg-gradient-light-white'>
           <CompanyLogos />
         </section>
 
-        <section className='py-6 py-md-8 border-top'>
+        <section className='py-8 py-md-10 border-bottom border-gray-300'>
           <div className='container'>
-            <div className='row justify-content-center mb-6'>
+            <div className='row justify-content-center mb-7'>
               <div className='col-12 col-lg-8 text-center'>
-                <p className='text-primary fw-bold small text-uppercase mb-2'>
-                  Who we partner with
-                </p>
-                <h2 className='h3 fw-medium mb-3'>
+                <h2 className='fw-bold mb-2'>
                   Built for QA, testing, delivery, and procurement partners
                 </h2>
                 <p className='text-gray-700 mb-0'>
@@ -230,17 +228,14 @@ export default function ResellersPage() {
             <div className='row g-4'>
               {partnerProfiles.map((profile) => (
                 <div key={profile.title} className='col-12 col-md-6 col-lg-3'>
-                  <div className='card card-bleed shadow-light-lg h-100'>
-                    <div className='card-body'>
-                      <i
-                        className={`${profile.icon} text-primary fs-2 mb-3 d-block`}
-                        aria-hidden='true'
-                      ></i>
-                      <h3 className='h5 fw-bold mb-2'>{profile.title}</h3>
-                      <p className='text-gray-700 small mb-0'>
-                        {profile.description}
-                      </p>
+                  <div className='card h-100 border border-gray-300 bg-white shadow-light-lg p-5'>
+                    <div className='badge badge-lg badge-rounded-circle text-bg-primary-subtle mb-4 align-self-start'>
+                      <i className={profile.icon} aria-hidden='true'></i>
                     </div>
+                    <h3 className='h5 fw-bold mb-2'>{profile.title}</h3>
+                    <p className='fs-sm text-gray-700 mb-0'>
+                      {profile.description}
+                    </p>
                   </div>
                 </div>
               ))}
@@ -248,14 +243,11 @@ export default function ResellersPage() {
           </div>
         </section>
 
-        <section className='py-6 py-md-8 border-top bg-gradient-light-white'>
+        <section className='py-8 py-md-10 border-bottom border-gray-300 bg-gradient-light-white'>
           <div className='container'>
             <div className='row align-items-start g-5'>
               <div className='col-12 col-lg-4'>
-                <p className='text-primary fw-bold small text-uppercase mb-2'>
-                  What you offer
-                </p>
-                <h2 className='h3 fw-medium mb-3'>
+                <h2 className='h3 fw-bold mb-3'>
                   Why engineering and QA teams choose Mockoon Pro
                 </h2>
                 <p className='text-gray-700 mb-4'>
@@ -263,27 +255,15 @@ export default function ResellersPage() {
                   hosting, an embedded web app, and enterprise access control
                   into one lightweight self-hosted container.
                 </p>
-                <div className='d-flex flex-column gap-2'>
-                  <Link href='/pro/' className='fw-bold'>
-                    Explore Mockoon Pro{' '}
-                    <i
-                      className='icon-arrow_forward ms-1'
-                      aria-hidden='true'
-                    ></i>
+                <div className='d-flex flex-column gap-2 fs-xs fw-semibold'>
+                  <Link href='/pro/' className='text-decoration-none'>
+                    Explore Mockoon Pro →
                   </Link>
-                  <Link href='/pricing/' className='fw-bold'>
-                    View standard pricing{' '}
-                    <i
-                      className='icon-arrow_forward ms-1'
-                      aria-hidden='true'
-                    ></i>
+                  <Link href='/pricing/' className='text-decoration-none'>
+                    View standard pricing →
                   </Link>
-                  <Link href='/trust/' className='fw-bold'>
-                    Visit the Trust Center{' '}
-                    <i
-                      className='icon-arrow_forward ms-1'
-                      aria-hidden='true'
-                    ></i>
+                  <Link href='/trust/' className='text-decoration-none'>
+                    Visit the Trust Center →
                   </Link>
                 </div>
               </div>
@@ -291,12 +271,13 @@ export default function ResellersPage() {
                 <div className='row g-5'>
                   {mockoonProHighlights.map((item) => (
                     <div key={item.title} className='col-12 col-md-6'>
-                      <i
-                        className={`${item.icon} text-primary fs-2 mb-3 d-block`}
-                        aria-hidden='true'
-                      ></i>
-                      <h3 className='h5 fw-bold'>{item.title}</h3>
-                      <p className='text-gray-700 mb-0'>{item.description}</p>
+                      <div className='badge badge-lg badge-rounded-circle text-bg-primary-subtle mb-3'>
+                        <i className={item.icon} aria-hidden='true'></i>
+                      </div>
+                      <h3 className='h5 fw-bold mb-2'>{item.title}</h3>
+                      <p className='fs-sm text-gray-700 mb-0'>
+                        {item.description}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -305,14 +286,11 @@ export default function ResellersPage() {
           </div>
         </section>
 
-        <section className='py-6 py-md-8 border-top'>
+        <section className='py-8 py-md-10 border-bottom border-gray-300'>
           <div className='container'>
             <div className='row g-5 align-items-start'>
               <div className='col-12 col-lg-5'>
-                <p className='text-primary fw-bold small text-uppercase mb-2'>
-                  Reseller benefits
-                </p>
-                <h2 className='h3 fw-medium mb-3'>
+                <h2 className='h3 fw-bold mb-3'>
                   Low friction to quote, deploy, and approve
                 </h2>
                 <p className='text-gray-700 mb-4'>
@@ -320,9 +298,11 @@ export default function ResellersPage() {
                   worldwide. Our reseller model keeps quoting, security review,
                   and license delivery simple for both you and your customers.
                 </p>
-                <Link href='/contact-form/' className='btn btn-primary-subtle'>
-                  Discuss partnership terms{' '}
-                  <i className='icon-arrow_forward ms-2' aria-hidden='true'></i>
+                <Link
+                  href='/contact-form/'
+                  className='btn btn-primary btn-sm px-4 lift shadow-sm'
+                >
+                  Discuss partnership terms →
                 </Link>
               </div>
               <div className='col-12 col-lg-6 offset-lg-1'>
@@ -331,19 +311,21 @@ export default function ResellersPage() {
                     key={benefit.title}
                     className={`d-flex align-items-start ${
                       index < resellerBenefits.length - 1
-                        ? 'border-bottom pb-4 mb-4'
+                        ? 'border-bottom border-gray-200 pb-4 mb-4'
                         : ''
                     }`}
                   >
                     <div
-                      className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-4 flex-shrink-0'
+                      className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3 flex-shrink-0'
                       aria-hidden='true'
                     >
                       <i className='icon-check'></i>
                     </div>
                     <div>
-                      <h3 className='h5 fw-bold mb-2'>{benefit.title}</h3>
-                      <p className='text-gray-700 mb-0'>{benefit.description}</p>
+                      <h3 className='h5 fw-bold mb-1'>{benefit.title}</h3>
+                      <p className='fs-sm text-gray-700 mb-0'>
+                        {benefit.description}
+                      </p>
                     </div>
                   </div>
                 ))}
@@ -352,16 +334,11 @@ export default function ResellersPage() {
           </div>
         </section>
 
-        <section className='py-6 py-md-8 border-top bg-gradient-light-white'>
+        <section className='py-8 py-md-10 border-bottom border-gray-300 bg-gradient-light-white'>
           <div className='container'>
-            <div className='row justify-content-center mb-5'>
+            <div className='row justify-content-center mb-6'>
               <div className='col-12 col-lg-8 text-center'>
-                <p className='text-primary fw-bold small text-uppercase mb-2'>
-                  Getting started
-                </p>
-                <h2 className='h3 fw-medium mb-3'>
-                  How becoming a reseller works
-                </h2>
+                <h2 className='fw-bold mb-2'>How becoming a reseller works</h2>
                 <p className='text-gray-700 mb-0'>
                   No complex portals or lengthy onboarding. Talk directly with
                   the Mockoon team.
@@ -371,22 +348,22 @@ export default function ResellersPage() {
             <ol className='row g-5 list-unstyled mb-0'>
               {steps.map((step, index) => (
                 <li key={step.title} className='col-12 col-md-4'>
-                  <p className='text-primary fw-bold mb-3'>
+                  <span className='badge rounded-pill text-bg-primary-subtle mb-3'>
                     {String(index + 1).padStart(2, '0')}
-                  </p>
-                  <h3 className='h5 fw-bold'>{step.title}</h3>
-                  <p className='text-gray-700 mb-0'>{step.description}</p>
+                  </span>
+                  <h3 className='h5 fw-bold mb-2'>{step.title}</h3>
+                  <p className='fs-sm text-gray-700 mb-0'>{step.description}</p>
                 </li>
               ))}
             </ol>
           </div>
         </section>
 
-        <section className='py-6 py-md-8 border-top'>
+        <section className='py-8 py-md-10 border-bottom border-gray-300'>
           <div className='container'>
             <div className='row justify-content-center'>
               <div className='col-12 col-lg-8'>
-                <h2 className='h3 fw-medium text-center mb-5'>
+                <h2 className='fw-bold text-center mb-6'>
                   Reseller &amp; partner questions
                 </h2>
                 <Accordion data={faq} />
@@ -395,26 +372,35 @@ export default function ResellersPage() {
           </div>
         </section>
 
-        <section className='py-6 py-md-8 border-top bg-gradient-light-white'>
+        <section className='py-8 py-md-10'>
           <div className='container'>
-            <div className='row align-items-center g-4'>
-              <div className='col-12 col-lg-7'>
-                <h2 className='h3 fw-medium mb-2'>
+            <div className='row justify-content-center'>
+              <div className='col-12 col-lg-8 text-center'>
+                <h2 className='fw-bold mb-2'>
                   Interested in becoming a Mockoon Pro reseller?
                 </h2>
-                <p className='text-gray-700 mb-0'>
+                <p className='text-gray-700 mb-5'>
                   Tell us about your company, your QA or enterprise clients, and
                   how you would like to partner.
                 </p>
-              </div>
-              <div className='col-12 col-lg-5 text-lg-end d-flex flex-wrap justify-content-lg-end gap-3'>
-                <Link href='/contact-form/' className='btn btn-primary lift'>
-                  Contact us{' '}
-                  <i className='icon-arrow_forward ms-2' aria-hidden='true'></i>
-                </Link>
-                <Link href='/request-demo/' className='btn btn-outline-primary'>
-                  Request a demo
-                </Link>
+                <div className='d-flex flex-wrap justify-content-center gap-3'>
+                  <Link
+                    href='/contact-form/'
+                    className='btn btn-primary px-5 lift shadow-sm'
+                  >
+                    Contact us{' '}
+                    <i
+                      className='icon-arrow_forward ms-2'
+                      aria-hidden='true'
+                    ></i>
+                  </Link>
+                  <Link
+                    href='/request-demo/'
+                    className='btn btn-outline-white bg-white px-5 lift shadow-sm'
+                  >
+                    Request a demo
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

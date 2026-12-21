@@ -123,52 +123,52 @@ export default function AwsMarketplaceLanding() {
           </ul>
         </Hero>
 
-        <section className='py-6 py-md-8 border-top'>
+        <section className='py-8 py-md-10 border-top border-bottom border-gray-300'>
           <div className='container'>
             <div className='row align-items-start g-5'>
               <div className='col-12 col-lg-4'>
-                <p className='text-primary fw-bold small mb-2'>
-                  Built for development teams
-                </p>
-                <h2 className='h3 fw-medium mb-3'>
+                <h2 className='h3 fw-bold mb-3'>
                   Keep API dependencies from blocking your team
                 </h2>
-                <Link href='/pro/' className='fw-bold'>
-                  Explore Mockoon Pro{' '}
-                  <i className='icon-arrow_forward ms-1' aria-hidden='true'></i>
+                <p className='fs-sm text-gray-700 mb-3'>
+                  Built for engineering, QA, and platform teams operating on
+                  their own infrastructure.
+                </p>
+                <Link
+                  href='/pro/'
+                  className='fs-xs fw-semibold text-primary text-decoration-none'
+                >
+                  Explore Mockoon Pro →
                 </Link>
               </div>
               <div className='col-12 col-lg-8'>
                 <div className='row g-5'>
                   <div className='col-12 col-md-4'>
-                    <i
-                      className='icon-code text-primary fs-2 mb-3 d-block'
-                      aria-hidden='true'
-                    ></i>
-                    <h3 className='h5 fw-bold'>Mock realistic APIs</h3>
-                    <p className='text-gray-700 mb-0'>
+                    <div className='badge badge-lg badge-rounded-circle text-bg-primary-subtle mb-3'>
+                      <i className='icon-code' aria-hidden='true'></i>
+                    </div>
+                    <h3 className='h5 fw-bold mb-2'>Mock realistic APIs</h3>
+                    <p className='fs-sm text-gray-700 mb-0'>
                       Build the responses and scenarios your applications need,
                       without waiting for production APIs.
                     </p>
                   </div>
                   <div className='col-12 col-md-4'>
-                    <i
-                      className='icon-groups text-primary fs-2 mb-3 d-block'
-                      aria-hidden='true'
-                    ></i>
-                    <h3 className='h5 fw-bold'>Work together</h3>
-                    <p className='text-gray-700 mb-0'>
+                    <div className='badge badge-lg badge-rounded-circle text-bg-primary-subtle mb-3'>
+                      <i className='icon-groups' aria-hidden='true'></i>
+                    </div>
+                    <h3 className='h5 fw-bold mb-2'>Work together</h3>
+                    <p className='fs-sm text-gray-700 mb-0'>
                       Share environments through browser access, real-time
                       synchronization, and workspace access controls.
                     </p>
                   </div>
                   <div className='col-12 col-md-4'>
-                    <i
-                      className='icon-cloud text-primary fs-2 mb-3 d-block'
-                      aria-hidden='true'
-                    ></i>
-                    <h3 className='h5 fw-bold'>Share mock endpoints</h3>
-                    <p className='text-gray-700 mb-0'>
+                    <div className='badge badge-lg badge-rounded-circle text-bg-primary-subtle mb-3'>
+                      <i className='icon-cloud' aria-hidden='true'></i>
+                    </div>
+                    <h3 className='h5 fw-bold mb-2'>Share mock endpoints</h3>
+                    <p className='fs-sm text-gray-700 mb-0'>
                       Deploy mocks for frontend development, integration
                       testing, and automated workflows on your network.
                     </p>
@@ -179,11 +179,11 @@ export default function AwsMarketplaceLanding() {
           </div>
         </section>
 
-        <section className='py-6 py-md-8 border-top bg-gradient-light-white'>
+        <section className='py-8 py-md-10 border-bottom border-gray-300 bg-gradient-light-white'>
           <div className='container'>
-            <div className='row justify-content-center mb-5'>
+            <div className='row justify-content-center mb-6'>
               <div className='col-12 col-lg-8 text-center'>
-                <h2 className='h3 fw-medium mb-3'>
+                <h2 className='fw-bold mb-2'>
                   From purchase to your team's first mock API
                 </h2>
                 <p className='text-gray-700 mb-0'>
@@ -195,25 +195,22 @@ export default function AwsMarketplaceLanding() {
             <ol className='row g-5 list-unstyled mb-0'>
               {steps.map((step, index) => (
                 <li key={step.title} className='col-12 col-md-4'>
-                  <p className='text-primary fw-bold mb-3'>
+                  <span className='badge rounded-pill text-bg-primary-subtle mb-3'>
                     {String(index + 1).padStart(2, '0')}
-                  </p>
-                  <h3 className='h5 fw-bold'>{step.title}</h3>
-                  <p className='text-gray-700 mb-0'>{step.description}</p>
+                  </span>
+                  <h3 className='h5 fw-bold mb-2'>{step.title}</h3>
+                  <p className='fs-sm text-gray-700 mb-0'>{step.description}</p>
                 </li>
               ))}
             </ol>
           </div>
         </section>
 
-        <section className='py-6 py-md-8 border-top'>
+        <section className='py-8 py-md-10 border-bottom border-gray-300'>
           <div className='container'>
-            <div className='row g-5'>
+            <div className='row g-5 align-items-start'>
               <div className='col-12 col-lg-5'>
-                <p className='text-primary fw-bold small mb-2'>
-                  For your procurement review
-                </p>
-                <h2 className='h3 fw-medium mb-3'>
+                <h2 className='h3 fw-bold mb-3'>
                   Clear boundaries. Useful documentation.
                 </h2>
                 <p className='text-gray-700 mb-0'>
@@ -224,67 +221,63 @@ export default function AwsMarketplaceLanding() {
                 </p>
               </div>
               <div className='col-12 col-lg-6 offset-lg-1'>
-                <div className='border-bottom pb-4 mb-4'>
-                  <h3 className='h5 fw-bold'>
+                <div className='border-bottom border-gray-200 pb-4 mb-4'>
+                  <h3 className='h5 fw-bold mb-2'>
                     <i
                       className='icon-security text-primary me-2'
                       aria-hidden='true'
                     ></i>
                     Security and privacy
                   </h3>
-                  <p className='text-gray-700 mb-2'>
+                  <p className='fs-sm text-gray-700 mb-2'>
                     Review our architecture, data boundaries, and security
                     practices.
                   </p>
-                  <Link href='/trust/' className='fw-bold'>
-                    Visit the Trust Center{' '}
-                    <i
-                      className='icon-arrow_forward ms-1'
-                      aria-hidden='true'
-                    ></i>
+                  <Link
+                    href='/trust/'
+                    className='fs-xs fw-semibold text-primary text-decoration-none'
+                  >
+                    Visit the Trust Center →
                   </Link>
                 </div>
-                <div className='border-bottom pb-4 mb-4'>
-                  <h3 className='h5 fw-bold'>
+
+                <div className='border-bottom border-gray-200 pb-4 mb-4'>
+                  <h3 className='h5 fw-bold mb-2'>
                     <i
                       className='icon-description text-primary me-2'
                       aria-hidden='true'
                     ></i>
                     Deployment and administration
                   </h3>
-                  <p className='text-gray-700 mb-2'>
+                  <p className='fs-sm text-gray-700 mb-2'>
                     Plan your installation, workspace access, and day-to-day
                     operations.
                   </p>
                   <Link
                     href='/pro/docs/latest/self-hosting/installation/'
-                    className='fw-bold'
+                    className='fs-xs fw-semibold text-primary text-decoration-none'
                   >
-                    Read the installation guide{' '}
-                    <i
-                      className='icon-arrow_forward ms-1'
-                      aria-hidden='true'
-                    ></i>
+                    Read the installation guide →
                   </Link>
                 </div>
+
                 <div>
-                  <h3 className='h5 fw-bold'>
+                  <h3 className='h5 fw-bold mb-2'>
                     <i
                       className='icon-help_outline text-primary me-2'
                       aria-hidden='true'
                     ></i>
                     Questions or a private offer?
                   </h3>
-                  <p className='text-gray-700 mb-2'>
+                  <p className='fs-sm text-gray-700 mb-2'>
                     Talk to us about your deployment and purchasing
                     requirements.
                   </p>
-                  <Link href='/contact-form/' className='fw-bold'>
-                    Contact the Mockoon team{' '}
-                    <i
-                      className='icon-arrow_forward ms-1'
-                      aria-hidden='true'
-                    ></i>
+                  <Link
+                    href='/contact-form/'
+                    className='fs-xs fw-semibold text-primary text-decoration-none'
+                  >
+                    Contact the Mockoon team →
                   </Link>
                 </div>
               </div>
@@ -292,11 +285,11 @@ export default function AwsMarketplaceLanding() {
           </div>
         </section>
 
-        <section className='py-6 py-md-8 border-top bg-gradient-light-white'>
+        <section className='py-8 py-md-10 border-bottom border-gray-300 bg-gradient-light-white'>
           <div className='container'>
             <div className='row justify-content-center'>
               <div className='col-12 col-lg-8'>
-                <h2 className='h3 fw-medium text-center mb-5'>
+                <h2 className='fw-bold text-center mb-6'>
                   AWS Marketplace purchasing questions
                 </h2>
                 <Accordion data={faq} />
@@ -305,28 +298,32 @@ export default function AwsMarketplaceLanding() {
           </div>
         </section>
 
-        <section className='py-6 py-md-8 border-top'>
+        <section className='py-8 py-md-10'>
           <div className='container'>
-            <div className='row align-items-center g-4'>
-              <div className='col-12 col-lg-7'>
-                <h2 className='h3 fw-medium mb-2'>
-                  Bring Mockoon Pro to your team
-                </h2>
-                <p className='text-gray-700 mb-0'>
+            <div className='row justify-content-center'>
+              <div className='col-12 col-lg-8 text-center'>
+                <h2 className='fw-bold mb-2'>Bring Mockoon Pro to your team</h2>
+                <p className='text-gray-700 mb-5'>
                   Review the offer and choose the subscription quantity that
                   fits your team.
                 </p>
-              </div>
-              <div className='col-12 col-lg-5 text-lg-end'>
-                <a
-                  href={marketplaceUrl}
-                  className='btn btn-primary'
-                  target='_blank'
-                  rel='noopener noreferrer'
-                >
-                  View on AWS Marketplace{' '}
-                  <i className='icon-north_east ms-2' aria-hidden='true'></i>
-                </a>
+                <div className='d-flex flex-wrap justify-content-center gap-3'>
+                  <a
+                    href={marketplaceUrl}
+                    className='btn btn-primary px-5 lift shadow-sm'
+                    target='_blank'
+                    rel='noopener noreferrer'
+                  >
+                    View on AWS Marketplace{' '}
+                    <i className='icon-north_east ms-2' aria-hidden='true'></i>
+                  </a>
+                  <Link
+                    href='/contact-form/'
+                    className='btn btn-outline-white bg-white px-5 lift shadow-sm'
+                  >
+                    Discuss a private offer
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

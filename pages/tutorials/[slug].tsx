@@ -1,33 +1,47 @@
 import matter from 'gray-matter';
 import Head from 'next/head';
 import Link from 'next/link';
-import { Fragment } from 'react';
 import Article from '../../components/article';
 import Breadcrumb from '../../components/breadcrumb';
-import Card from '../../components/card';
 import Meta from '../../components/meta';
 import Layout from '../../layout/layout';
-import { ArticleData, CardData } from '../../models/common.model';
+import { ArticleData } from '../../models/common.model';
 import {
   buildIndexStaticProps,
   buildSlugStaticPaths
 } from '../../utils/static-builders';
+
+type SuggestedTutorial = {
+  slug: string;
+  title: string;
+  description?: string;
+  imageSrc?: string;
+  imageAlt?: string;
+};
 
 export async function getStaticProps({ params }) {
   const tutorialsList = buildIndexStaticProps(
     require.context('../../content/tutorials/', false, /\.\/.+\.md$/)
   );
   // randomize
-  const suggestedArticles = tutorialsList.props.articles
-    .filter((article) => article.data.tags?.includes('mockoon'))
+  const suggestedArticles: SuggestedTutorial[] = tutorialsList.props.articles
+    .filter(
+      (article) =>
+        !article.data.hidden &&
+        article.slug !== params.slug &&
+        article.data.tags?.includes('mockoon')
+    )
+    .sort(() => Math.random() - 0.5)
+    .slice(0, 3)
     .map((article) => ({
+      slug: article.slug,
       title: article.data.title,
       description: article.data.excerpt,
-      imageSrc: `/images/tutorials/${article.data.image}`,
-      links: [{ src: `/tutorials/${article.slug}`, text: 'Read more' }]
-    }))
-    .sort(() => Math.random() - 0.5)
-    .slice(0, 3);
+      imageSrc: article.data.image
+        ? `/images/tutorials/${article.data.image}`
+        : null,
+      imageAlt: article.data.imageAlt || article.data.title
+    }));
   const fileContent = await require(
     `../../content/tutorials/${params.slug}.md`
   );
@@ -49,8 +63,12 @@ export default function Tutorial(props: {
   slug: string;
   articleData: ArticleData;
   articleBody: string;
-  suggestedArticles: CardData[];
+  suggestedArticles: SuggestedTutorial[];
 }) {
+  const hasPrevNext = Boolean(
+    props.articleData.previousLink || props.articleData.nextLink
+  );
+
   return (
     <Layout footerBanner='download'>
       {props.articleData.canonical && (
@@ -80,62 +98,83 @@ export default function Tutorial(props: {
         articleData={props.articleData}
         displayDate={false}
       />
-      <div className='container'>
-        <section className='row pt-3 pb-8'>
-          <div
-            className={`col d-flex ${
-              props.articleData.nextLink && props.articleData.previousLink
-                ? 'justify-content-between'
-                : 'justify-content-center'
-            }`}
-          >
-            {(props.articleData.previousLink || props.articleData.nextLink) && (
-              <Fragment>
+
+      {hasPrevNext && (
+        <div className='container pb-7'>
+          <div className='row justify-content-center'>
+            <div className='col-12 col-lg-9 d-flex flex-wrap gap-3 justify-content-between pt-4 border-top border-gray-300'>
+              <div>
                 {props.articleData.previousLink && (
                   <Link
-                    href={`/tutorials/${
-                      props.articleData.previousLink
-                        ? props.articleData.previousLink + '/'
-                        : ''
-                    }`}
-                    className='btn btn-sm btn-secondary-subtle'
+                    href={`/tutorials/${props.articleData.previousLink}/`}
+                    className='btn btn-outline-white bg-white btn-sm px-4 shadow-sm'
                   >
-                    ⬅{props.articleData.previousText}
+                    ← {props.articleData.previousText}
                   </Link>
                 )}
+              </div>
+              <div>
                 {props.articleData.nextLink && (
                   <Link
-                    href={`/tutorials/${
-                      props.articleData.nextLink
-                        ? props.articleData.nextLink + '/'
-                        : ''
-                    }`}
-                    className='btn btn-sm btn-secondary-subtle'
+                    href={`/tutorials/${props.articleData.nextLink}/`}
+                    className='btn btn-outline-white bg-white btn-sm px-4 shadow-sm'
                   >
-                    {props.articleData.nextText}➡
+                    {props.articleData.nextText} →
                   </Link>
                 )}
-              </Fragment>
-            )}
+              </div>
+            </div>
           </div>
-        </section>
-      </div>
-      <section>
-        <div className='container text-center pt-3 pb-8'>
-          <h3 className='fw-medium position-relative my-4'>
+        </div>
+      )}
+
+      <section className='py-8 border-top border-bottom border-gray-300 bg-gradient-light-white'>
+        <div className='container'>
+          <h2 className='h3 fw-bold text-center mb-6'>
             You might also be interested in these tutorials
-          </h3>
-          <div className='row'>
-            {props.suggestedArticles.map((article, articleIndex) => {
-              return (
-                <div
-                  key={`suggestedArticle${articleIndex}`}
-                  className='col-12 col-lg-4 mb-4 mb-lg-0'
-                >
-                  <Card data={article} cover border vertical />
-                </div>
-              );
-            })}
+          </h2>
+          <div className='row g-4'>
+            {props.suggestedArticles.map((article) => (
+              <div key={article.slug} className='col-12 col-md-6 col-lg-4'>
+                <article className='card h-100 border border-gray-300 bg-white shadow-light-lg overflow-hidden d-flex flex-column'>
+                  {article.imageSrc && (
+                    <Link
+                      href={`/tutorials/${article.slug}/`}
+                      className='d-block border-bottom border-gray-200'
+                    >
+                      <img
+                        src={article.imageSrc}
+                        alt={article.imageAlt}
+                        loading='lazy'
+                        className='w-100'
+                        style={{ aspectRatio: '3 / 1', objectFit: 'cover' }}
+                      />
+                    </Link>
+                  )}
+                  <div className='p-5 d-flex flex-column flex-grow-1'>
+                    <h3 className='h5 fw-bold mb-2'>
+                      <Link
+                        href={`/tutorials/${article.slug}/`}
+                        className='text-gray-900 text-decoration-none'
+                      >
+                        {article.title}
+                      </Link>
+                    </h3>
+                    {article.description && (
+                      <p className='fs-sm text-gray-700 mb-4 flex-grow-1'>
+                        {article.description}
+                      </p>
+                    )}
+                    <Link
+                      href={`/tutorials/${article.slug}/`}
+                      className='fs-xs fw-semibold text-primary text-decoration-none mt-auto'
+                    >
+                      Read tutorial →
+                    </Link>
+                  </div>
+                </article>
+              </div>
+            ))}
           </div>
         </div>
       </section>

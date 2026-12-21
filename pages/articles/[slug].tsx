@@ -57,11 +57,11 @@ export default function ArticlePage(props: {
         articleBody={props.articleBody}
         articleData={props.articleData}
       />
-      <div className='container'>
-        <section className='row pt-3 pb-8'>
+      <div className='container pb-8'>
+        <div className='row justify-content-center'>
           <div
-            className={`col d-flex ${
-              props.articleData.nextLink && props.articleData.previousLink
+            className={`col-12 col-lg-9 d-flex flex-wrap gap-3 pt-4 border-top border-gray-300 ${
+              props.articleData.nextLink || props.articleData.previousLink
                 ? 'justify-content-between'
                 : 'justify-content-center'
             }`}
@@ -69,41 +69,37 @@ export default function ArticlePage(props: {
             {!props.articleData.nextLink && !props.articleData.previousLink && (
               <Link
                 href='/articles/'
-                className='btn btn-sm btn-secondary-subtle'
+                className='btn btn-outline-white bg-white btn-sm px-4 shadow-sm'
               >
-                ⬅ Back to the list of articles
+                ← Back to the list of articles
               </Link>
             )}
             {(props.articleData.previousLink || props.articleData.nextLink) && (
               <Fragment>
-                {props.articleData.previousLink && (
-                  <Link
-                    href={`/articles/${
-                      props.articleData.previousLink
-                        ? props.articleData.previousLink + '/'
-                        : ''
-                    }`}
-                    className='btn btn-sm btn-secondary-subtle'
-                  >
-                    ⬅{props.articleData.previousText}
-                  </Link>
-                )}
-                {props.articleData.nextLink && (
-                  <Link
-                    href={`/articles/${
-                      props.articleData.nextLink
-                        ? props.articleData.nextLink + '/'
-                        : ''
-                    }`}
-                    className='btn btn-sm btn-secondary-subtle'
-                  >
-                    {props.articleData.nextText}➡
-                  </Link>
-                )}
+                <div>
+                  {props.articleData.previousLink && (
+                    <Link
+                      href={`/articles/${props.articleData.previousLink}/`}
+                      className='btn btn-outline-white bg-white btn-sm px-4 shadow-sm'
+                    >
+                      ← {props.articleData.previousText}
+                    </Link>
+                  )}
+                </div>
+                <div>
+                  {props.articleData.nextLink && (
+                    <Link
+                      href={`/articles/${props.articleData.nextLink}/`}
+                      className='btn btn-outline-white bg-white btn-sm px-4 shadow-sm'
+                    >
+                      {props.articleData.nextText} →
+                    </Link>
+                  )}
+                </div>
               </Fragment>
             )}
           </div>
-        </section>
+        </div>
       </div>
     </Layout>
   );

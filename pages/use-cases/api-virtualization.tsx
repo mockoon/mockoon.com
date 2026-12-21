@@ -70,6 +70,23 @@ const benefits = [
   }
 ];
 
+const comparison = {
+  without: [
+    'Complex environment setup with multiple live dependencies',
+    'Tests fail whenever external services are unavailable',
+    'Expensive infrastructure for realistic test environments',
+    'Unpredictable test results caused by external state',
+    'Difficult to reproduce error scenarios and latency spikes'
+  ],
+  with: [
+    'Simple setup with lightweight virtualized dependencies',
+    'Tests run reliably regardless of external service uptime',
+    'Minimal infrastructure cost with maximum test coverage',
+    'Consistent, deterministic test outcomes on every run',
+    'On-demand simulation of failures, delays, and edge cases'
+  ]
+};
+
 export default function ApiVirtualizationSolution() {
   return (
     <Layout footerBanner='download'>
@@ -89,27 +106,35 @@ export default function ApiVirtualizationSolution() {
         <SocialProof />
       </Hero>
 
-      <section className='py-6 py-md-8 border-top bg-gradient-light-white'>
+      <section className='py-6 py-md-7 border-top border-bottom border-gray-300 bg-gradient-light-white'>
         <CompanyLogos />
       </section>
 
-      <section className='py-6 py-md-8'>
+      <section className='py-8 py-md-10 border-bottom border-gray-300'>
         <div className='container'>
-          <h2 className='fw-bold position-relative my-8 text-center'>
-            Benefits of API virtualization with Mockoon
-          </h2>
-          <div className='row g-6 justify-content-center'>
-            {benefits.map((benefit, index) => (
-              <div key={index} className='col-lg-6 col-xl-3'>
-                <div className='text-center'>
-                  <div className='icon-wrapper mb-3'>
-                    <i
-                      className={`${benefit.icon} text-primary`}
-                      style={{ fontSize: '2.5rem' }}
-                    ></i>
+          <div className='row justify-content-center mb-7'>
+            <div className='col-12 col-lg-8 text-center'>
+              <h2 className='fw-bold mb-2'>
+                Benefits of API virtualization with Mockoon
+              </h2>
+              <p className='text-gray-700 mb-0'>
+                Decouple microservices and external providers so automated tests
+                stay fast and deterministic.
+              </p>
+            </div>
+          </div>
+
+          <div className='row g-4 justify-content-center'>
+            {benefits.map((benefit) => (
+              <div key={benefit.title} className='col-12 col-md-6 col-xl-3'>
+                <div className='card h-100 border border-gray-300 shadow-light-lg p-5'>
+                  <div className='badge badge-lg badge-rounded-circle text-bg-primary-subtle mb-4 align-self-start'>
+                    <i className={benefit.icon} aria-hidden='true'></i>
                   </div>
-                  <h4 className='fw-bold mb-2'>{benefit.title}</h4>
-                  <p className='text-muted mb-0'>{benefit.description}</p>
+                  <h3 className='h5 fw-bold mb-2'>{benefit.title}</h3>
+                  <p className='fs-sm text-gray-700 mb-0'>
+                    {benefit.description}
+                  </p>
                 </div>
               </div>
             ))}
@@ -117,111 +142,69 @@ export default function ApiVirtualizationSolution() {
         </div>
       </section>
 
-      <section className='py-6 py-md-8 border-top bg-gradient-light-white'>
-        <div className='container'>
-          <div className='row justify-content-around'>
-            <div className='col-lg-8 text-center'>
-              <h2 className='fw-bold mb-4'>
+      <section className='py-8 py-md-10 border-bottom border-gray-300 bg-gradient-light-white'>
+        <div className='container' style={{ maxWidth: '980px' }}>
+          <div className='row justify-content-center mb-7'>
+            <div className='col-12 col-lg-8 text-center'>
+              <h2 className='fw-bold mb-2'>
                 Traditional testing vs API virtualization
               </h2>
-              <p className='text-muted mb-6'>
-                See how API virtualization transforms your testing approach
+              <p className='text-gray-700 mb-0'>
+                See how API virtualization transforms integration and CI
+                testing.
               </p>
             </div>
           </div>
 
-          <div className='row g-6 justify-content-center'>
-            <div className='col-lg-4'>
-              <div className='h-100'>
-                <h5 className='text-danger mb-4'>
-                  <i className='icon-close me-2'></i>
+          <div className='row g-4 align-items-stretch'>
+            <div className='col-12 col-lg-6'>
+              <div className='card h-100 border border-gray-300 bg-white shadow-sm p-5 p-md-6'>
+                <span className='badge rounded-pill text-bg-danger-subtle px-3 py-2 mb-3 align-self-start'>
                   Traditional Testing
-                </h5>
-                <ul className='list-unstyled'>
-                  <li className='d-flex mb-3'>
-                    <div className='badge badge-rounded-circle text-bg-danger-subtle mt-1 me-3'>
-                      <i className='icon icon-remove'></i>
-                    </div>
-                    <span>
-                      Complex environment setup with multiple dependencies
-                    </span>
-                  </li>
-                  <li className='d-flex mb-3'>
-                    <div className='badge badge-rounded-circle text-bg-danger-subtle mt-1 me-3'>
-                      <i className='icon icon-remove'></i>
-                    </div>
-                    <span>
-                      Tests fail when external services are unavailable
-                    </span>
-                  </li>
-                  <li className='d-flex mb-3'>
-                    <div className='badge badge-rounded-circle text-bg-danger-subtle mt-1 me-3'>
-                      <i className='icon icon-remove'></i>
-                    </div>
-                    <span>
-                      Expensive infrastructure for realistic test environments
-                    </span>
-                  </li>
-                  <li className='d-flex mb-3'>
-                    <div className='badge badge-rounded-circle text-bg-danger-subtle mt-1 me-3'>
-                      <i className='icon icon-remove'></i>
-                    </div>
-                    <span>
-                      Unpredictable test results due to external factors
-                    </span>
-                  </li>
-                  <li className='d-flex mb-0'>
-                    <div className='badge badge-rounded-circle text-bg-danger-subtle mt-1 me-3'>
-                      <i className='icon icon-remove'></i>
-                    </div>
-                    <span>
-                      Difficult to test error scenarios and edge cases
-                    </span>
-                  </li>
+                </span>
+                <h3 className='h5 fw-bold text-gray-900 mb-4'>
+                  Coupled to fragile live services
+                </h3>
+                <ul className='list-unstyled mb-0'>
+                  {comparison.without.map((item, index) => (
+                    <li
+                      key={item}
+                      className={`d-flex align-items-start ${
+                        index < comparison.without.length - 1 ? 'mb-3' : 'mb-0'
+                      }`}
+                    >
+                      <div className='badge badge-rounded-circle text-bg-danger-subtle mt-1 me-3 flex-shrink-0'>
+                        <i className='icon icon-remove' aria-hidden='true'></i>
+                      </div>
+                      <span className='fs-sm text-gray-700'>{item}</span>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>
-            <div className='col-lg-4'>
-              <div className='h-100'>
-                <h5 className='text-success mb-4'>
-                  <i className='icon-check me-2'></i>
+
+            <div className='col-12 col-lg-6'>
+              <div className='card h-100 border border-primary bg-white shadow-light-lg p-5 p-md-6'>
+                <span className='badge rounded-pill text-bg-success-subtle px-3 py-2 mb-3 align-self-start'>
                   With API Virtualization
-                </h5>
-                <ul className='list-unstyled'>
-                  <li className='d-flex mb-3'>
-                    <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3'>
-                      <i className='icon icon-add'></i>
-                    </div>
-                    <span>Simple setup with virtualized dependencies</span>
-                  </li>
-                  <li className='d-flex mb-3'>
-                    <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3'>
-                      <i className='icon icon-add'></i>
-                    </div>
-                    <span>
-                      Tests run reliably regardless of external service status
-                    </span>
-                  </li>
-                  <li className='d-flex mb-3'>
-                    <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3'>
-                      <i className='icon icon-add'></i>
-                    </div>
-                    <span>
-                      Minimal infrastructure costs with maximum coverage
-                    </span>
-                  </li>
-                  <li className='d-flex mb-3'>
-                    <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3'>
-                      <i className='icon icon-add'></i>
-                    </div>
-                    <span>Consistent, predictable test outcomes</span>
-                  </li>
-                  <li className='d-flex mb-0'>
-                    <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3'>
-                      <i className='icon icon-add'></i>
-                    </div>
-                    <span>Easy simulation of failures and edge cases</span>
-                  </li>
+                </span>
+                <h3 className='h5 fw-bold text-gray-900 mb-4'>
+                  Isolated, deterministic test runs
+                </h3>
+                <ul className='list-unstyled mb-0'>
+                  {comparison.with.map((item, index) => (
+                    <li
+                      key={item}
+                      className={`d-flex align-items-start ${
+                        index < comparison.with.length - 1 ? 'mb-3' : 'mb-0'
+                      }`}
+                    >
+                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3 flex-shrink-0'>
+                        <i className='icon icon-check' aria-hidden='true'></i>
+                      </div>
+                      <span className='fs-sm text-gray-800'>{item}</span>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>
@@ -229,12 +212,25 @@ export default function ApiVirtualizationSolution() {
         </div>
       </section>
 
-      <section className='py-5 py-lg-10'>
-        <div className='container text-lg-start text-center'>
-          <AlternatedFeatures
-            features={apiVirtualizationFeatures}
-            imgSize={[800, 454]}
-          />
+      <section className='py-8 py-lg-10 border-bottom border-gray-300'>
+        <div className='container'>
+          <div className='row justify-content-center mb-4'>
+            <div className='col-12 col-lg-8 text-center'>
+              <h2 className='fw-bold mb-2'>
+                Virtualize downstream services with precision
+              </h2>
+              <p className='text-gray-700 mb-0'>
+                Stand in for payment gateways, auth providers, and internal
+                microservices locally or in headless CI.
+              </p>
+            </div>
+          </div>
+          <div className='text-lg-start text-center'>
+            <AlternatedFeatures
+              features={apiVirtualizationFeatures}
+              imgSize={[800, 454]}
+            />
+          </div>
         </div>
       </section>
 

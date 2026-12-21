@@ -71,6 +71,23 @@ const benefits = [
   }
 ];
 
+const comparison = {
+  without: [
+    'Risk of affecting production systems or live records',
+    'Expensive production-like staging and sandbox infrastructure',
+    'Teams blocking each other on shared test environments',
+    'Compliance and data privacy exposure in non-prod setups',
+    'Inability to safely experiment with breaking API changes'
+  ],
+  with: [
+    'Completely isolated from production systems and live data',
+    'Minimal infrastructure footprint locally or via Docker',
+    'Independent parallel testing and exploration per team',
+    'Full compliance and synthetic data privacy control',
+    'Safe experimentation, demos, and pre-release validation'
+  ]
+};
+
 export default function ApiSandboxingSolution() {
   return (
     <Layout footerBanner='download'>
@@ -90,27 +107,35 @@ export default function ApiSandboxingSolution() {
         <SocialProof />
       </Hero>
 
-      <section className='py-6 py-md-8 border-top bg-gradient-light-white'>
+      <section className='py-6 py-md-7 border-top border-bottom border-gray-300 bg-gradient-light-white'>
         <CompanyLogos />
       </section>
 
-      <section className='py-6 py-md-8'>
+      <section className='py-8 py-md-10 border-bottom border-gray-300'>
         <div className='container'>
-          <h2 className='fw-bold position-relative my-8 text-center'>
-            Why developers choose Mockoon for API sandboxing
-          </h2>
-          <div className='row g-6 justify-content-center'>
-            {benefits.map((benefit, index) => (
-              <div key={index} className='col-lg-6 col-xl-3'>
-                <div className='text-center'>
-                  <div className='icon-wrapper mb-3'>
-                    <i
-                      className={`${benefit.icon} text-primary`}
-                      style={{ fontSize: '2.5rem' }}
-                    ></i>
+          <div className='row justify-content-center mb-7'>
+            <div className='col-12 col-lg-8 text-center'>
+              <h2 className='fw-bold mb-2'>
+                Why developers choose Mockoon for API sandboxing
+              </h2>
+              <p className='text-gray-700 mb-0'>
+                Spin up disposable, isolated API sandboxes for development,
+                onboarding, and partner demos.
+              </p>
+            </div>
+          </div>
+
+          <div className='row g-4 justify-content-center'>
+            {benefits.map((benefit) => (
+              <div key={benefit.title} className='col-12 col-md-6 col-xl-3'>
+                <div className='card h-100 border border-gray-300 shadow-light-lg p-5'>
+                  <div className='badge badge-lg badge-rounded-circle text-bg-primary-subtle mb-4 align-self-start'>
+                    <i className={benefit.icon} aria-hidden='true'></i>
                   </div>
-                  <h4 className='fw-bold mb-2'>{benefit.title}</h4>
-                  <p className='text-muted mb-0'>{benefit.description}</p>
+                  <h3 className='h5 fw-bold mb-2'>{benefit.title}</h3>
+                  <p className='fs-sm text-gray-700 mb-0'>
+                    {benefit.description}
+                  </p>
                 </div>
               </div>
             ))}
@@ -118,99 +143,69 @@ export default function ApiSandboxingSolution() {
         </div>
       </section>
 
-      <section className='py-6 py-md-8 border-top bg-gradient-light-white'>
-        <div className='container'>
-          <div className='row justify-content-center'>
-            <div className='col-lg-8 text-center'>
-              <h2 className='fw-bold mb-4'>
+      <section className='py-8 py-md-10 border-bottom border-gray-300 bg-gradient-light-white'>
+        <div className='container' style={{ maxWidth: '980px' }}>
+          <div className='row justify-content-center mb-7'>
+            <div className='col-12 col-lg-8 text-center'>
+              <h2 className='fw-bold mb-2'>
                 Production testing vs API sandboxing
               </h2>
-              <p className='text-muted mb-6'>
-                See how API sandboxing transforms your testing approach
+              <p className='text-gray-700 mb-0'>
+                See how isolated API sandboxes protect live systems while
+                speeding up iteration.
               </p>
             </div>
           </div>
 
-          <div className='row g-6 justify-content-around'>
-            <div className='col-lg-4'>
-              <div className='h-100'>
-                <h5 className='text-danger mb-4'>
-                  <i className='icon-close me-2'></i>
+          <div className='row g-4 align-items-stretch'>
+            <div className='col-12 col-lg-6'>
+              <div className='card h-100 border border-gray-300 bg-white shadow-sm p-5 p-md-6'>
+                <span className='badge rounded-pill text-bg-danger-subtle px-3 py-2 mb-3 align-self-start'>
                   Without Sandboxing
-                </h5>
-                <ul className='list-unstyled'>
-                  <li className='d-flex mb-3'>
-                    <div className='badge badge-rounded-circle text-bg-danger-subtle mt-1 me-3'>
-                      <i className='icon icon-remove'></i>
-                    </div>
-                    <span>Risk of affecting production systems</span>
-                  </li>
-                  <li className='d-flex mb-3'>
-                    <div className='badge badge-rounded-circle text-bg-danger-subtle mt-1 me-3'>
-                      <i className='icon icon-remove'></i>
-                    </div>
-                    <span>Expensive production-like test infrastructure</span>
-                  </li>
-                  <li className='d-flex mb-3'>
-                    <div className='badge badge-rounded-circle text-bg-danger-subtle mt-1 me-3'>
-                      <i className='icon icon-remove'></i>
-                    </div>
-                    <span>Teams blocking each other during testing</span>
-                  </li>
-                  <li className='d-flex mb-3'>
-                    <div className='badge badge-rounded-circle text-bg-danger-subtle mt-1 me-3'>
-                      <i className='icon icon-remove'></i>
-                    </div>
-                    <span>Compliance and data privacy concerns</span>
-                  </li>
-                  <li className='d-flex mb-0'>
-                    <div className='badge badge-rounded-circle text-bg-danger-subtle mt-1 me-3'>
-                      <i className='icon icon-remove'></i>
-                    </div>
-                    <span>
-                      Inability to safely experiment with new features
-                    </span>
-                  </li>
+                </span>
+                <h3 className='h5 fw-bold text-gray-900 mb-4'>
+                  Shared staging bottlenecks &amp; risk
+                </h3>
+                <ul className='list-unstyled mb-0'>
+                  {comparison.without.map((item, index) => (
+                    <li
+                      key={item}
+                      className={`d-flex align-items-start ${
+                        index < comparison.without.length - 1 ? 'mb-3' : 'mb-0'
+                      }`}
+                    >
+                      <div className='badge badge-rounded-circle text-bg-danger-subtle mt-1 me-3 flex-shrink-0'>
+                        <i className='icon icon-remove' aria-hidden='true'></i>
+                      </div>
+                      <span className='fs-sm text-gray-700'>{item}</span>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>
-            <div className='col-lg-4'>
-              <div className='h-100'>
-                <h5 className='text-success mb-4'>
-                  <i className='icon-check me-2'></i>
+
+            <div className='col-12 col-lg-6'>
+              <div className='card h-100 border border-primary bg-white shadow-light-lg p-5 p-md-6'>
+                <span className='badge rounded-pill text-bg-success-subtle px-3 py-2 mb-3 align-self-start'>
                   With API Sandboxing
-                </h5>
-                <ul className='list-unstyled'>
-                  <li className='d-flex mb-3'>
-                    <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3'>
-                      <i className='icon icon-add'></i>
-                    </div>
-                    <span>Completely isolated from production</span>
-                  </li>
-                  <li className='d-flex mb-3'>
-                    <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3'>
-                      <i className='icon icon-add'></i>
-                    </div>
-                    <span>Minimal infrastructure costs</span>
-                  </li>
-                  <li className='d-flex mb-3'>
-                    <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3'>
-                      <i className='icon icon-add'></i>
-                    </div>
-                    <span>Independent parallel testing and development</span>
-                  </li>
-                  <li className='d-flex mb-3'>
-                    <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3'>
-                      <i className='icon icon-add'></i>
-                    </div>
-                    <span>Full compliance and data privacy control</span>
-                  </li>
-                  <li className='d-flex mb-0'>
-                    <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3'>
-                      <i className='icon icon-add'></i>
-                    </div>
-                    <span>Safe experimentation and feature validation</span>
-                  </li>
+                </span>
+                <h3 className='h5 fw-bold text-gray-900 mb-4'>
+                  Safe, self-contained sandboxes
+                </h3>
+                <ul className='list-unstyled mb-0'>
+                  {comparison.with.map((item, index) => (
+                    <li
+                      key={item}
+                      className={`d-flex align-items-start ${
+                        index < comparison.with.length - 1 ? 'mb-3' : 'mb-0'
+                      }`}
+                    >
+                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3 flex-shrink-0'>
+                        <i className='icon icon-check' aria-hidden='true'></i>
+                      </div>
+                      <span className='fs-sm text-gray-800'>{item}</span>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>
@@ -218,9 +213,22 @@ export default function ApiSandboxingSolution() {
         </div>
       </section>
 
-      <section className='py-5 py-lg-10'>
-        <div className='container text-lg-start text-center'>
-          <AlternatedFeatures features={apiSandboxingFeatures} />
+      <section className='py-8 py-lg-10 border-bottom border-gray-300'>
+        <div className='container'>
+          <div className='row justify-content-center mb-4'>
+            <div className='col-12 col-lg-8 text-center'>
+              <h2 className='fw-bold mb-2'>
+                Experiment, validate, and demo with confidence
+              </h2>
+              <p className='text-gray-700 mb-0'>
+                Give developers, QA, and external partners realistic sandbox
+                endpoints without exposing production systems.
+              </p>
+            </div>
+          </div>
+          <div className='text-lg-start text-center'>
+            <AlternatedFeatures features={apiSandboxingFeatures} />
+          </div>
         </div>
       </section>
 

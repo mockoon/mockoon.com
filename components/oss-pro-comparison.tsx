@@ -81,74 +81,82 @@ const comparisonGroups = [
 ];
 
 const ComparisonCell = ({ value }: { value: ComparisonValue }) => (
-  <div className='d-flex align-items-start gap-2'>
-    <span
-      className={`fw-bold fs-3 lh-1 ${value.included ? 'text-success' : 'text-gray-500'}`}
+  <div className='d-flex align-items-start gap-3'>
+    <div
+      className={`badge badge-rounded-circle mt-1 flex-shrink-0 ${
+        value.included ? 'text-bg-success-subtle' : 'text-bg-gray-200'
+      }`}
       aria-hidden='true'
     >
-      <i className={value.included ? 'icon-check' : 'icon-clear'}></i>
-    </span>
-    <span>{value.label}</span>
+      <i className={`icon ${value.included ? 'icon-check' : 'icon-clear'}`}></i>
+    </div>
+    <span className='fs-sm text-gray-800'>{value.label}</span>
   </div>
 );
 
 const OssProComparison = function () {
   return (
     <>
-      <div className='text-center mx-auto mb-6' style={{ maxWidth: '700px' }}>
-        <h2 className='fw-bold mb-3'>Choose how your team works</h2>
-        <p className='lead text-gray-700 mb-0'>
+      <div className='text-center mx-auto mb-7' style={{ maxWidth: '720px' }}>
+        <h2 className='fw-bold mb-2'>Choose how your team works</h2>
+        <p className='text-gray-700 mb-0'>
           Build mocks locally for free, or add the shared workspace, deployment,
           and administration capabilities your organization needs.
         </p>
       </div>
 
-      <div className='table-responsive border rounded'>
-        <table className='table table-hover align-middle mb-0'>
-          <thead>
-            <tr>
-              <th className='py-4 px-4' scope='col'>
-                Capability
-              </th>
-              <th className='py-4 px-4' scope='col'>
-                <span className='d-block fw-bold'>Mockoon Open Source</span>
-                <small className='text-gray-600 fw-normal'>Free forever</small>
-              </th>
-              <th className='py-4 px-4 bg-primary-subtle' scope='col'>
-                <span className='d-block fw-bold text-primary'>
-                  Mockoon Pro
-                </span>
-                <small className='text-gray-700 fw-normal'>For teams</small>
-              </th>
-            </tr>
-          </thead>
-          {comparisonGroups.map((group) => (
-            <tbody key={group.title}>
+      <div className='card border border-gray-300 shadow-sm overflow-hidden'>
+        <div className='table-responsive'>
+          <table className='table table-hover align-middle mb-0'>
+            <thead>
               <tr>
-                <th
-                  className='bg-light text-uppercase text-gray-700 small py-3 px-4'
-                  colSpan={3}
-                  scope='rowgroup'
-                >
-                  {group.title}
+                <th className='py-4 px-4' scope='col'>
+                  Capability
+                </th>
+                <th className='py-4 px-4' scope='col'>
+                  <span className='d-block fw-bold text-gray-900'>
+                    Mockoon Open Source
+                  </span>
+                  <small className='text-gray-600 fw-normal'>
+                    Free forever
+                  </small>
+                </th>
+                <th className='py-4 px-4 bg-primary-subtle' scope='col'>
+                  <span className='d-block fw-bold text-primary'>
+                    Mockoon Pro
+                  </span>
+                  <small className='text-gray-700 fw-normal'>For teams</small>
                 </th>
               </tr>
-              {group.rows.map((row) => (
-                <tr key={row.feature}>
-                  <th className='fw-medium py-4 px-4' scope='row'>
-                    {row.feature}
+            </thead>
+            {comparisonGroups.map((group) => (
+              <tbody key={group.title}>
+                <tr>
+                  <th
+                    className='bg-light text-uppercase text-gray-700 fs-xs fw-bold py-3 px-4'
+                    colSpan={3}
+                    scope='rowgroup'
+                  >
+                    {group.title}
                   </th>
-                  <td className='py-4 px-4'>
-                    <ComparisonCell value={row.openSource} />
-                  </td>
-                  <td className='py-4 px-4 bg-primary-subtle'>
-                    <ComparisonCell value={row.pro} />
-                  </td>
                 </tr>
-              ))}
-            </tbody>
-          ))}
-        </table>
+                {group.rows.map((row) => (
+                  <tr key={row.feature}>
+                    <th className='fw-medium fs-sm py-4 px-4' scope='row'>
+                      {row.feature}
+                    </th>
+                    <td className='py-4 px-4'>
+                      <ComparisonCell value={row.openSource} />
+                    </td>
+                    <td className='py-4 px-4 bg-primary-subtle'>
+                      <ComparisonCell value={row.pro} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            ))}
+          </table>
+        </div>
       </div>
     </>
   );

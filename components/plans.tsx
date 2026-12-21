@@ -314,7 +314,7 @@ const PlansView: FunctionComponent<{
     <>
       <PaddleScript />
       <QueryClientProvider client={queryClient}>
-        <section className='py-6 py-md-8 border-top bg-gradient-light-white'>
+        <section className='py-8 py-md-10 border-top border-bottom border-gray-300 bg-gradient-light-white'>
           <div className='container'>
             {/* Trial onboarding confirmation modal */}
             <Modal
@@ -344,64 +344,68 @@ const PlansView: FunctionComponent<{
               </Modal.Footer>
             </Modal>
 
-            <div className='row gx-4 gy-4 justify-content-center'>
-              <div className='col-12 col-lg-5'>
-                <div className='card shadow-lg border-1 border-primary mb-md-0 h-100'>
-                  <div className='card-body h-100 d-flex flex-column'>
-                    <h2 className='d-flex justify-content-center mb-3 fw-medium'>
-                      <span className='text-primary'>Team</span>
-                      <span className='ms-1'>plan</span>
-                    </h2>
-                    <p className='text-center text-gray-700'>
+            <div
+              className='row g-4 justify-content-center mx-auto'
+              style={{ maxWidth: '980px' }}
+            >
+              <div className='col-12 col-lg-6'>
+                <div className='card border-2 border-primary shadow-light-lg h-100'>
+                  <div className='card-body p-5 p-md-6 h-100 d-flex flex-column'>
+                    <div className='d-flex align-items-center justify-content-between gap-2 mb-3'>
+                      <h2 className='h3 fw-bold mb-0'>
+                        <span className='text-primary'>Team</span> plan
+                      </h2>
+                      <span className='badge rounded-pill text-bg-primary-subtle'>
+                        Self-hosted
+                      </span>
+                    </div>
+                    <p className='fs-sm text-gray-700 mb-4'>
                       Self-host Mockoon Pro on your own infrastructure
                     </p>
-                    <div className='d-flex justify-content-center'>
-                      <span className='h2 mb-0 mt-2'>€</span>
-                      <span className='price display-2 mb-0'>
+
+                    <div className='d-flex align-items-baseline mb-2'>
+                      <span className='h2 fw-bold mb-0'>€</span>
+                      <span className='price display-3 fw-bold mb-0'>
                         {proYearlyMonthlyPrice}
                       </span>
                       <span
-                        className='h5 text-gray-700 align-self-end ms-2'
+                        className='fs-sm text-gray-700 ms-2'
                         dangerouslySetInnerHTML={{
                           __html: suffixes.TEAM
                         }}
                       ></span>
                     </div>
-                    <div className='mx-auto mb-6'>
+                    <div className='mb-5'>
                       <span className='badge text-bg-success-subtle rounded-pill'>
                         Annual billing, minimum 5 licenses
                       </span>
                     </div>
 
-                    <div className='d-flex'>
-                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-4'>
+                    <div className='d-flex align-items-start pb-4 mb-4 border-bottom border-gray-200'>
+                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3 flex-shrink-0'>
                         <i className='icon-check'></i>
                       </div>
-
-                      <p className='mb-0'>
+                      <p className='fs-sm mb-0'>
                         All of Mockoon's{' '}
                         <Link href={'/features/'}>open-source features</Link>
                       </p>
                     </div>
-                    <hr />
 
-                    <div className='d-flex'>
-                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-4'>
+                    <div className='d-flex align-items-start mb-3'>
+                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3 flex-shrink-0'>
                         <i className='icon-check'></i>
                       </div>
-
-                      <p>
+                      <p className='fs-sm mb-0'>
                         Flexible license slots assignable to users seats or mock
                         instances
                       </p>
                     </div>
 
-                    <div className='d-flex'>
-                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-4'>
+                    <div className='d-flex align-items-start mb-3'>
+                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3 flex-shrink-0'>
                         <i className='icon-check'></i>
                       </div>
-
-                      <p>
+                      <p className='fs-sm mb-0'>
                         <Link href='/pro/docs/latest/self-hosting/installation/'>
                           Self-hosted deployment
                         </Link>{' '}
@@ -409,52 +413,49 @@ const PlansView: FunctionComponent<{
                       </p>
                     </div>
 
-                    <div className='d-flex'>
-                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-4'>
+                    <div className='d-flex align-items-start mb-3'>
+                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3 flex-shrink-0'>
                         <i className='icon-check'></i>
                       </div>
-
-                      <p>
+                      <p className='fs-sm mb-0'>
                         <Link href='/pro/docs/latest/features/data-synchronization-team-collaboration/'>
                           Real-time team collaboration
                         </Link>
                       </p>
                     </div>
 
-                    <div className='d-flex'>
-                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-4'>
+                    <div className='d-flex align-items-start mb-3'>
+                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3 flex-shrink-0'>
                         <i className='icon-check'></i>
                       </div>
-
-                      <p>
+                      <p className='fs-sm mb-0'>
                         <Link href='/pro/docs/latest/features/api-mock-deployments/'>
                           Deploy and manage API mock instances
                         </Link>
                       </p>
                     </div>
 
-                    <div className='d-flex'>
-                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-4'>
+                    <div className='d-flex align-items-start mb-3'>
+                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3 flex-shrink-0'>
                         <i className='icon-check'></i>
                       </div>
-
-                      <p>Role-based access control</p>
+                      <p className='fs-sm mb-0'>Role-based access control</p>
                     </div>
 
-                    <div className='d-flex'>
-                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-4'>
+                    <div className='d-flex align-items-start mb-3'>
+                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3 flex-shrink-0'>
                         <i className='icon-check'></i>
                       </div>
-
-                      <p>Administrative and workspace audit trail</p>
+                      <p className='fs-sm mb-0'>
+                        Administrative and workspace audit trail
+                      </p>
                     </div>
 
-                    <div className='d-flex'>
-                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-4'>
+                    <div className='d-flex align-items-start mb-3'>
+                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3 flex-shrink-0'>
                         <i className='icon-check'></i>
                       </div>
-
-                      <p>
+                      <p className='fs-sm mb-0'>
                         Embedded{' '}
                         <Link href='/pro/docs/latest/clients/embedded-web-application/'>
                           web application
@@ -462,368 +463,414 @@ const PlansView: FunctionComponent<{
                       </p>
                     </div>
 
-                    <div className='d-flex'>
-                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-4'>
+                    <div className='d-flex align-items-start mb-5'>
+                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3 flex-shrink-0'>
                         <i className='icon-check'></i>
                       </div>
-
-                      <p>Next business day email support</p>
+                      <p className='fs-sm mb-0'>
+                        Next business day email support
+                      </p>
                     </div>
-                    <div className='mt-4'>
-                      <div className='text-center'>
-                        <Link
-                          href='/pro/checkout/?mode=trial'
-                          className='btn btn-primary btn-xs'
-                        >
-                          Start free trial
-                        </Link>
-                      </div>
+
+                    <div className='mt-auto'>
+                      <Link
+                        href='/pro/checkout/?mode=trial'
+                        className='btn btn-primary btn-sm w-100 lift shadow-sm'
+                      >
+                        Start free trial →
+                      </Link>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className='col-12 col-lg-5'>
-                <div className='card shadow-lg mb-md-0 h-100'>
-                  <div className='card-body h-100 d-flex flex-column'>
-                    <h2 className='d-flex justify-content-center mb-3 fw-medium'>
-                      <span className='text-primary'>Enterprise</span>
-                      <span className='ms-1'>plan</span>
-                    </h2>
-                    <p className='text-center text-gray-700'>
+              <div className='col-12 col-lg-6'>
+                <div className='card border border-gray-300 shadow-light-lg h-100'>
+                  <div className='card-body p-5 p-md-6 h-100 d-flex flex-column'>
+                    <div className='d-flex align-items-center justify-content-between gap-2 mb-3'>
+                      <h2 className='h3 fw-bold mb-0'>
+                        <span className='text-primary'>Enterprise</span> plan
+                      </h2>
+                      <span className='badge rounded-pill text-bg-gray-200'>
+                        Self-hosted or Managed
+                      </span>
+                    </div>
+                    <p className='fs-sm text-gray-700 mb-4'>
                       For large teams and organizations with advanced needs
                     </p>
 
-                    <div className='d-flex'>
-                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-4'>
+                    <div className='d-flex align-items-baseline mb-2'>
+                      <span className='display-5 fw-bold mb-0'>Custom</span>
+                      <span className='fs-sm text-gray-700 ms-2'>
+                        tailored to your deployment
+                      </span>
+                    </div>
+                    <div className='mb-5'>
+                      <span className='badge text-bg-primary-subtle rounded-pill'>
+                        PO, invoicing &amp; custom terms
+                      </span>
+                    </div>
+
+                    <div className='d-flex align-items-start pb-4 mb-4 border-bottom border-gray-200'>
+                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3 flex-shrink-0'>
                         <i className='icon-check'></i>
                       </div>
-
-                      <p className='mb-0'>
+                      <p className='fs-sm mb-0'>
                         All of <span className='text-primary'>Team</span> plan
                         features
                       </p>
                     </div>
-                    <hr />
-                    <div className='d-flex'>
-                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-4'>
+
+                    <div className='d-flex align-items-start mb-3'>
+                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3 flex-shrink-0'>
                         <i className='icon-check'></i>
                       </div>
-
-                      <p>
+                      <p className='fs-sm mb-0'>
                         Dedicated enterprise support with a 4-business-hour
                         response time
                       </p>
                     </div>
-                    <div className='d-flex'>
-                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-4'>
+
+                    <div className='d-flex align-items-start mb-3'>
+                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3 flex-shrink-0'>
                         <i className='icon-check'></i>
                       </div>
-
-                      <p>Migration and onboarding</p>
+                      <p className='fs-sm mb-0'>Migration and onboarding</p>
                     </div>
 
-                    <div className='d-flex'>
-                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-4'>
+                    <div className='d-flex align-items-start mb-3'>
+                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3 flex-shrink-0'>
                         <i className='icon-check'></i>
                       </div>
-
-                      <p>Custom feature development</p>
+                      <p className='fs-sm mb-0'>Custom feature development</p>
                     </div>
 
-                    <div className='d-flex'>
-                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-4'>
+                    <div className='d-flex align-items-start mb-3'>
+                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3 flex-shrink-0'>
                         <i className='icon-check'></i>
                       </div>
-
-                      <p>Training and consulting</p>
+                      <p className='fs-sm mb-0'>Training and consulting</p>
                     </div>
-                    <div className='d-flex'>
-                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-4'>
+
+                    <div className='d-flex align-items-start mb-5'>
+                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3 flex-shrink-0'>
                         <i className='icon-check'></i>
                       </div>
-
-                      <p>Optional managed cloud deployment</p>
+                      <p className='fs-sm mb-0'>
+                        Optional managed cloud deployment
+                      </p>
                     </div>
-                    <div className='text-center mt-auto'>
-                      <div className='btn-group mb-2'>
-                        <button
-                          type='button'
-                          className={`btn btn-primary-subtle btn-xs`}
-                          onClick={() => {
-                            router.push('/contact-form/');
-                          }}
-                        >
-                          Contact us
-                        </button>
-                        <button
-                          type='button'
-                          className={`btn btn-primary-subtle btn-xs`}
-                          onClick={() => {
-                            router.push('/request-demo/');
-                          }}
-                        >
-                          Request a demo
-                        </button>
-                      </div>
+
+                    <div className='d-flex flex-wrap gap-2 mt-auto'>
+                      <button
+                        type='button'
+                        className='btn btn-primary-subtle btn-sm flex-grow-1'
+                        onClick={() => {
+                          router.push('/contact-form/');
+                        }}
+                      >
+                        Contact us
+                      </button>
+                      <button
+                        type='button'
+                        className='btn btn-outline-white bg-white btn-sm flex-grow-1 shadow-sm'
+                        onClick={() => {
+                          router.push('/request-demo/');
+                        }}
+                      >
+                        Request a demo
+                      </button>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-            <p className='fs-sm text-gray-700 text-center mt-1'>
+
+            <p
+              className='fs-xs text-gray-600 text-center mx-auto mt-5 mb-0'
+              style={{ maxWidth: '720px' }}
+            >
               Prices are in EUR and exclude taxes (e.g. VAT, sales tax, etc.)
               where applicable. By creating a trial or purchasing a plan, you
               agree to our <Link href={'/privacy/'}>privacy policy</Link> and{' '}
-              <Link href={'/terms/'}>terms of service</Link>. <br />
-              Users with a valid work email are eligible for a 14-day free trial
-              without credit card requirement.
+              <Link href={'/terms/'}>terms of service</Link>. Users with a valid
+              work email are eligible for a 14-day free trial without credit
+              card requirement.
             </p>
 
-            <section className='py-6 py-md-8'>
-              <div className='container'>
-                <div className='row justify-content-center'>
-                  <div className='col-12 align-items-center'>
-                    <h2 className='fw-bold mb-6 text-center'>Compare plans</h2>
-                    <div className='table-responsive'>
-                      <table className='table'>
-                        <thead>
-                          <tr>
-                            <th></th>
-                            <th className='text-center'>
-                              <span className='text-primary'>Team</span> plan
-                            </th>
-                            <th className='text-center'>
-                              <span className='text-primary'>Enterprise</span>{' '}
-                              plan
-                            </th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <td
-                              colSpan={3}
-                              className='text-start fw-bold bg-gray-100'
-                            >
-                              Features
-                            </td>
-                          </tr>
-                          <tr>
-                            <td>
-                              License allocation{' '}
-                              <CustomTooltip text='Each license is a slot assignable to one user seat or one mock instance.'></CustomTooltip>
-                            </td>
-                            <td className='text-center'>Users or instances</td>
-                            <td className='text-center'>Users or instances</td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <Link href='/pro/docs/latest/clients/embedded-web-application/'>
-                                Embedded web application
-                              </Link>{' '}
-                              <CustomTooltip text='The embedded web application allows you to run Mockoon directly within your web browser. Mockoon Pro is also compatible with the desktop application.'></CustomTooltip>
-                            </td>
-                            <td className='text-center'>{tickBadge}</td>
-                            <td className='text-center'>{tickBadge}</td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <Link href='/pro/docs/latest/administration/dashboard-settings/'>
-                                Administration dashboard
-                              </Link>
-                            </td>
-                            <td className='text-center'>{tickBadge}</td>
-                            <td className='text-center'>{tickBadge}</td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <Link href='/pro/docs/latest/features/data-synchronization-team-collaboration/'>
-                                Real-time collaboration
-                              </Link>
-                            </td>
-                            <td className='text-center'>{tickBadge}</td>
-                            <td className='text-center'>{tickBadge}</td>
-                          </tr>
+            <div
+              className='pt-8 pt-md-10 mx-auto'
+              style={{ maxWidth: '980px' }}
+            >
+              <div className='text-center mb-6'>
+                <h2 className='fw-bold mb-0'>Compare plans</h2>
+              </div>
 
-                          <tr>
-                            <td>
-                              <Link href='/pro/docs/latest/features/api-mock-deployments/'>
-                                Deploy and manage mock instances
-                              </Link>
-                            </td>
-                            <td className='text-center'>{tickBadge}</td>
-                            <td className='text-center'>{tickBadge}</td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <Link href='/pro/docs/latest/administration/authentication/'>
-                                Local accounts and member invitations
-                              </Link>
-                            </td>
-                            <td className='text-center'>{tickBadge}</td>
-                            <td className='text-center'>{tickBadge}</td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <Link href='/pro/docs/latest/administration/authentication/#openid-connect-oidc-single-sign-on'>
-                                OpenID Connect (OIDC) Single Sign-On
-                              </Link>
-                            </td>
-                            <td className='text-center'>{tickBadge}</td>
-                            <td className='text-center'>{tickBadge}</td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <Link href='/pro/docs/latest/administration/roles-and-permissions/'>
-                                Roles and permissions
-                              </Link>
-                            </td>
-                            <td className='text-center'>{tickBadge}</td>
-                            <td className='text-center'>{tickBadge}</td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <Link href='/pro/docs/latest/administration/audit-trail/'>
-                                Audit trail
-                              </Link>
-                            </td>
-                            <td className='text-center'>{tickBadge}</td>
-                            <td className='text-center'>{tickBadge}</td>
-                          </tr>
-                          <tr>
-                            <td
-                              colSpan={3}
-                              className='text-start fw-bold bg-gray-100'
-                            >
-                              Support & services
-                            </td>
-                          </tr>
-                          <tr>
-                            <td>Support level</td>
-                            <td className='text-center'>Next business day</td>
-                            <td className='text-center'>4 business hours</td>
-                          </tr>
-                          <tr>
-                            <td>Migration and onboarding</td>
-                            <td className='text-center'>{crossBadge}</td>
-                            <td className='text-center'>{tickBadge}</td>
-                          </tr>
-                          <tr>
-                            <td>Custom feature development</td>
-                            <td className='text-center'>{crossBadge}</td>
-                            <td className='text-center'>{tickBadge}</td>
-                          </tr>
-                          <tr>
-                            <td>Training and consulting</td>
-                            <td className='text-center'>{crossBadge}</td>
-                            <td className='text-center'>{tickBadge}</td>
-                          </tr>
-                          <tr>
-                            <td
-                              colSpan={3}
-                              className='text-start fw-bold bg-gray-100'
-                            >
-                              Payment
-                            </td>
-                          </tr>
-                          <tr>
-                            <td>Payment options</td>
-                            <td className='text-center'>Credit card only</td>
-                            <td className='text-center'>PO and invoicing</td>
-                          </tr>
-                          <tr>
-                            <td
-                              colSpan={3}
-                              className='text-start fw-bold bg-gray-100'
-                            >
-                              Managed cloud (optional)
-                            </td>
-                          </tr>
-                          <tr>
-                            <td>Managed cloud availability</td>
-                            <td className='text-center'>{crossBadge}</td>
-                            <td className='text-center'>Optional</td>
-                          </tr>
-                          <tr>
-                            <td>Bandwidth included</td>
-                            <td className='text-center'>{crossBadge}</td>
-                            <td className='text-center'>Custom</td>
-                          </tr>
-                          <tr>
-                            <td>Hosting</td>
-                            <td className='text-center'>{crossBadge}</td>
-                            <td className='text-center'>Single-tenant</td>
-                          </tr>
-                          <tr>
-                            <td>
-                              Regions{' '}
-                              <CustomTooltip text='Choose a region close to your users.'></CustomTooltip>
-                            </td>
-                            <td className='text-center'>{crossBadge}</td>
-                            <td className='text-center'>
-                              Cloud provider of your choice
-                            </td>
-                          </tr>
-                          <tr>
-                            <td>
-                              Availability SLA{' '}
-                              <CustomTooltip text='Monthly uptime commitment for the optional managed cloud service.'></CustomTooltip>
-                            </td>
-                            <td className='text-center'>{crossBadge}</td>
-                            <td className='text-center'>Custom SLA</td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
+              <div className='card border border-gray-300 bg-white shadow-sm overflow-hidden'>
+                <div className='table-responsive'>
+                  <table className='table table-hover align-middle mb-0'>
+                    <thead>
+                      <tr>
+                        <th className='py-4 px-4'>Capability</th>
+                        <th className='py-4 px-4 text-center'>
+                          <span className='text-primary'>Team</span> plan
+                        </th>
+                        <th className='py-4 px-4 text-center'>
+                          <span className='text-primary'>Enterprise</span> plan
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className='fs-sm'>
+                      <tr>
+                        <td
+                          colSpan={3}
+                          className='bg-light text-uppercase text-gray-700 fs-xs fw-bold py-3 px-4'
+                        >
+                          Features
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className='py-3 px-4'>
+                          License allocation{' '}
+                          <CustomTooltip text='Each license is a slot assignable to one user seat or one mock instance.'></CustomTooltip>
+                        </td>
+                        <td className='py-3 px-4 text-center'>
+                          Users or instances
+                        </td>
+                        <td className='py-3 px-4 text-center'>
+                          Users or instances
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className='py-3 px-4'>
+                          <Link href='/pro/docs/latest/clients/embedded-web-application/'>
+                            Embedded web application
+                          </Link>{' '}
+                          <CustomTooltip text='The embedded web application allows you to run Mockoon directly within your web browser. Mockoon Pro is also compatible with the desktop application.'></CustomTooltip>
+                        </td>
+                        <td className='py-3 px-4 text-center'>{tickBadge}</td>
+                        <td className='py-3 px-4 text-center'>{tickBadge}</td>
+                      </tr>
+                      <tr>
+                        <td className='py-3 px-4'>
+                          <Link href='/pro/docs/latest/administration/dashboard-settings/'>
+                            Administration dashboard
+                          </Link>
+                        </td>
+                        <td className='py-3 px-4 text-center'>{tickBadge}</td>
+                        <td className='py-3 px-4 text-center'>{tickBadge}</td>
+                      </tr>
+                      <tr>
+                        <td className='py-3 px-4'>
+                          <Link href='/pro/docs/latest/features/data-synchronization-team-collaboration/'>
+                            Real-time collaboration
+                          </Link>
+                        </td>
+                        <td className='py-3 px-4 text-center'>{tickBadge}</td>
+                        <td className='py-3 px-4 text-center'>{tickBadge}</td>
+                      </tr>
+
+                      <tr>
+                        <td className='py-3 px-4'>
+                          <Link href='/pro/docs/latest/features/api-mock-deployments/'>
+                            Deploy and manage mock instances
+                          </Link>
+                        </td>
+                        <td className='py-3 px-4 text-center'>{tickBadge}</td>
+                        <td className='py-3 px-4 text-center'>{tickBadge}</td>
+                      </tr>
+                      <tr>
+                        <td className='py-3 px-4'>
+                          <Link href='/pro/docs/latest/administration/authentication/'>
+                            Local accounts and member invitations
+                          </Link>
+                        </td>
+                        <td className='py-3 px-4 text-center'>{tickBadge}</td>
+                        <td className='py-3 px-4 text-center'>{tickBadge}</td>
+                      </tr>
+                      <tr>
+                        <td className='py-3 px-4'>
+                          <Link href='/pro/docs/latest/administration/authentication/#openid-connect-oidc-single-sign-on'>
+                            OpenID Connect (OIDC) Single Sign-On
+                          </Link>
+                        </td>
+                        <td className='py-3 px-4 text-center'>{tickBadge}</td>
+                        <td className='py-3 px-4 text-center'>{tickBadge}</td>
+                      </tr>
+                      <tr>
+                        <td className='py-3 px-4'>
+                          <Link href='/pro/docs/latest/administration/roles-and-permissions/'>
+                            Roles and permissions
+                          </Link>
+                        </td>
+                        <td className='py-3 px-4 text-center'>{tickBadge}</td>
+                        <td className='py-3 px-4 text-center'>{tickBadge}</td>
+                      </tr>
+                      <tr>
+                        <td className='py-3 px-4'>
+                          <Link href='/pro/docs/latest/administration/audit-trail/'>
+                            Audit trail
+                          </Link>
+                        </td>
+                        <td className='py-3 px-4 text-center'>{tickBadge}</td>
+                        <td className='py-3 px-4 text-center'>{tickBadge}</td>
+                      </tr>
+                      <tr>
+                        <td
+                          colSpan={3}
+                          className='bg-light text-uppercase text-gray-700 fs-xs fw-bold py-3 px-4'
+                        >
+                          Support &amp; services
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className='py-3 px-4'>Support level</td>
+                        <td className='py-3 px-4 text-center'>
+                          Next business day
+                        </td>
+                        <td className='py-3 px-4 text-center'>
+                          4 business hours
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className='py-3 px-4'>Migration and onboarding</td>
+                        <td className='py-3 px-4 text-center'>{crossBadge}</td>
+                        <td className='py-3 px-4 text-center'>{tickBadge}</td>
+                      </tr>
+                      <tr>
+                        <td className='py-3 px-4'>
+                          Custom feature development
+                        </td>
+                        <td className='py-3 px-4 text-center'>{crossBadge}</td>
+                        <td className='py-3 px-4 text-center'>{tickBadge}</td>
+                      </tr>
+                      <tr>
+                        <td className='py-3 px-4'>Training and consulting</td>
+                        <td className='py-3 px-4 text-center'>{crossBadge}</td>
+                        <td className='py-3 px-4 text-center'>{tickBadge}</td>
+                      </tr>
+                      <tr>
+                        <td
+                          colSpan={3}
+                          className='bg-light text-uppercase text-gray-700 fs-xs fw-bold py-3 px-4'
+                        >
+                          Payment
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className='py-3 px-4'>Payment options</td>
+                        <td className='py-3 px-4 text-center'>
+                          Credit card only
+                        </td>
+                        <td className='py-3 px-4 text-center'>
+                          PO and invoicing
+                        </td>
+                      </tr>
+                      <tr>
+                        <td
+                          colSpan={3}
+                          className='bg-light text-uppercase text-gray-700 fs-xs fw-bold py-3 px-4'
+                        >
+                          Managed cloud (optional)
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className='py-3 px-4'>
+                          Managed cloud availability
+                        </td>
+                        <td className='py-3 px-4 text-center'>{crossBadge}</td>
+                        <td className='py-3 px-4 text-center'>Optional</td>
+                      </tr>
+                      <tr>
+                        <td className='py-3 px-4'>Bandwidth included</td>
+                        <td className='py-3 px-4 text-center'>{crossBadge}</td>
+                        <td className='py-3 px-4 text-center'>Custom</td>
+                      </tr>
+                      <tr>
+                        <td className='py-3 px-4'>Hosting</td>
+                        <td className='py-3 px-4 text-center'>{crossBadge}</td>
+                        <td className='py-3 px-4 text-center'>Single-tenant</td>
+                      </tr>
+                      <tr>
+                        <td className='py-3 px-4'>
+                          Regions{' '}
+                          <CustomTooltip text='Choose a region close to your users.'></CustomTooltip>
+                        </td>
+                        <td className='py-3 px-4 text-center'>{crossBadge}</td>
+                        <td className='py-3 px-4 text-center'>
+                          Cloud provider of your choice
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className='py-3 px-4'>
+                          Availability SLA{' '}
+                          <CustomTooltip text='Monthly uptime commitment for the optional managed cloud service.'></CustomTooltip>
+                        </td>
+                        <td className='py-3 px-4 text-center'>{crossBadge}</td>
+                        <td className='py-3 px-4 text-center'>Custom SLA</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
               </div>
-            </section>
+            </div>
 
             {showTagline && (
-              <>
-                <div className='text-center'>
-                  <Link href='/pro/' className='btn btn-primary-subtle'>
-                    Discover Mockoon Pro
-                  </Link>
-                </div>
-                <div className='py-8'>
-                  <p className='quotation p-5 lead text-gray-700 text-center mb-0'>
-                    Your subscription goes directly towards the development and
-                    maintenance of Mockoon and allows us to keep our tools
-                    independent and open-source.
-                  </p>
-                  <div className='d-flex align-items-center justify-content-center'>
-                    <div className='avatar avatar-xl'>
-                      <img
-                        className='avatar-img img-thumbnail rounded-circle mr-4'
-                        src='/images/about/guillaume.jpg'
-                        alt='Founder @ Mockoon'
-                        width={128}
-                        height={128}
-                      />
-                    </div>
-                    <div className='ps-5'>
-                      <p className='fs-sm fw-bold mb-0'>Guillaume</p>
-                      <p className='fs-sm text-gray-700 mb-0'>
+              <div
+                className='card border border-gray-300 bg-white shadow-sm p-5 p-md-6 mx-auto mt-8'
+                style={{ maxWidth: '780px' }}
+              >
+                <p className='text-gray-800 mb-4'>
+                  &ldquo;Your subscription goes directly towards the development
+                  and maintenance of Mockoon and allows us to keep our core
+                  tools independent and open-source.&rdquo;
+                </p>
+                <div className='d-flex align-items-center justify-content-between flex-wrap gap-3 pt-4 border-top border-gray-200'>
+                  <div className='d-flex align-items-center gap-3'>
+                    <img
+                      className='rounded-circle flex-shrink-0'
+                      src='/images/about/guillaume.jpg'
+                      alt='Founder @ Mockoon'
+                      width={48}
+                      height={48}
+                    />
+                    <div>
+                      <div className='fs-sm fw-bold text-gray-900'>
+                        Guillaume
+                      </div>
+                      <div className='fs-xs text-gray-600'>
                         Founder @ Mockoon
-                      </p>
+                      </div>
                     </div>
                   </div>
+                  <Link
+                    href='/pro/'
+                    className='btn btn-outline-white bg-white btn-sm px-4 shadow-sm'
+                  >
+                    Discover Mockoon Pro →
+                  </Link>
                 </div>
-              </>
+              </div>
             )}
           </div>
         </section>
 
         <section
-          className='py-6 py-md-8 border-top bg-gradient-light-white'
+          className='py-8 py-md-10 border-bottom border-gray-300 bg-gradient-light-white'
           id='faq'
         >
-          <div className='container' id='faq'>
+          <div className='container'>
+            <div className='row justify-content-center mb-6'>
+              <div className='col-12 col-lg-8 text-center'>
+                <h2 className='fw-bold mb-2'>Mockoon Pro FAQ</h2>
+                <p className='text-gray-700 mb-0'>
+                  Answers to common questions about self-hosting, licensing,
+                  security, and billing.
+                </p>
+              </div>
+            </div>
             <div className='row justify-content-center'>
-              <div className='col-12 col-lg-8 align-items-center'>
-                <h2 className='fw-bold mb-6 text-center'>Mockoon Pro FAQ</h2>
+              <div className='col-12 col-lg-8'>
                 <Accordion data={proFaq} />
               </div>
             </div>

@@ -1,12 +1,10 @@
 import Link from 'next/link';
 import { FunctionComponent, useEffect, useState } from 'react';
 import AlternatedFeatures from '../components/alternated-features';
-import Card from '../components/card';
 import CompanyLogos from '../components/company-logos';
 import Hero from '../components/hero';
 import LandingCta from '../components/landing-cta';
 import Meta from '../components/meta';
-import Quote from '../components/quote';
 import SocialProof from '../components/social-proof';
 import Sponsors from '../components/sponsors';
 import Testimonial from '../components/testimonial';
@@ -19,25 +17,54 @@ const benefits = [
     title: 'Instant & Local-First',
     description:
       'Start in seconds with zero account creation or cloud dependencies. Fast, zero-latency local execution.',
-    icon: 'icon-speed'
+    icon: 'icon-speed',
+    link: '/download/',
+    linkText: 'Download desktop app'
   },
   {
     title: 'Realistic Scenarios',
     description:
-      'Simulate real-world conditions with dynamic templating, Faker data, route rules, and custom delays.',
-    icon: 'icon-tune'
+      'Simulate real-world conditions with dynamic templating, Faker data, route rules, callbacks, and custom delays.',
+    icon: 'icon-tune',
+    link: '/features/',
+    linkText: 'View all features'
   },
   {
     title: 'Automate CI & Tests',
     description:
-      'Run headless mocks in CI/CD pipelines, Docker, or GitHub Actions using the lightweight CLI.',
-    icon: 'icon-code'
+      'Run headless mocks in CI/CD pipelines, Docker, or GitHub Actions using the lightweight open-source CLI.',
+    icon: 'icon-code',
+    link: '/cli/',
+    linkText: 'Discover the CLI'
   },
   {
     title: 'Team Collaboration',
     description:
-      'Synchronize mocks in real time, manage team access, and host remote deployments with Mockoon Pro.',
-    icon: 'icon-groups'
+      'Synchronize mocks in real time, manage workspaces, and host remote deployments with self-hosted Mockoon Pro.',
+    icon: 'icon-groups',
+    link: '/pro/',
+    linkText: 'Discover Mockoon Pro'
+  }
+];
+
+const featuredCaseStudies = [
+  {
+    company: 'Impala',
+    logoSrc: '/images/external/impala/logo-dark.svg',
+    logoAlt: 'Impala logo',
+    title: 'Conducting API UX research before writing backend code',
+    description:
+      'See how Impala prototypes hospitality APIs with Mockoon to run live developer user research and iterate on API ergonomics in hours instead of weeks.',
+    href: '/case-studies/impala-api-ux-user-research/'
+  },
+  {
+    company: 'Localazy',
+    logoSrc: '/images/external/localazy/logo-dark.svg',
+    logoAlt: 'Localazy logo',
+    title: 'Speeding up application development and QA testing',
+    description:
+      'Learn how Localazy replaced brittle test fixtures with shared Mockoon environments to unblock frontend delivery and test edge cases reliably.',
+    href: '/case-studies/localazy-speed-development-api-mocking/'
   }
 ];
 
@@ -181,7 +208,7 @@ const HomePage: FunctionComponent = function () {
 
   useEffect(() => {
     setSelectedCaseStudies(
-      caseStudies.sort(() => 0.5 - Math.random()).slice(0, 2)
+      [...caseStudies].sort(() => 0.5 - Math.random()).slice(0, 2)
     );
   }, []);
 
@@ -231,46 +258,71 @@ const HomePage: FunctionComponent = function () {
           the core.
         </p>
       </Hero>
-      <section>
+      <section className='pb-7 pb-md-8'>
         <div className='container'>
-          <Quote colorScheme='warning'>
-            <h4 className='my-4 d-flex align-items-center'>
-              <div>
-                📢 <strong>Mockoon Pro</strong> is now generally available.
-                Self-host team collaboration, data synchronization, and API mock
-                deployments on your own infrastructure.
+          <div className='card border border-gray-300 shadow-sm px-4 py-4 px-md-5'>
+            <div className='row align-items-center g-3'>
+              <div className='col-12 col-lg-9'>
+                <div className='d-flex flex-wrap align-items-center gap-2 mb-1'>
+                  <span className='badge rounded-pill text-bg-warning'>
+                    Mockoon Pro
+                  </span>
+                  <span className='fw-bold text-gray-900'>
+                    Self-hosted team collaboration &amp; mock deployments
+                  </span>
+                </div>
+                <p className='fs-sm text-gray-700 mb-0'>
+                  Mockoon Pro is generally available. Synchronize environments
+                  in real time, manage workspaces, and deploy mock APIs on your
+                  own infrastructure.
+                </p>
               </div>
-              <div className='ms-auto'>
-                <a href='/blog/mockoon-pro-self-hosted-general-availability/'>
-                  Read the announcement
-                </a>
+              <div className='col-12 col-lg-3 text-lg-end'>
+                <Link
+                  href='/blog/mockoon-pro-self-hosted-general-availability/'
+                  className='btn btn-outline-white bg-white btn-sm px-4 shadow-sm'
+                >
+                  Read announcement →
+                </Link>
               </div>
-            </h4>
-          </Quote>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className='py-6 py-md-8 border-top bg-gradient-light-white'>
+      <section className='py-6 py-md-7 border-top border-bottom border-gray-300 bg-gradient-light-white'>
         <CompanyLogos />
       </section>
 
-      <section className='py-6 py-md-8'>
+      <section className='py-8 py-md-10 border-bottom border-gray-300'>
         <div className='container'>
-          <h2 className='fw-bold position-relative my-8 text-center'>
-            Why developers choose Mockoon
-          </h2>
-          <div className='row g-6 justify-content-center'>
-            {benefits.map((benefit, index) => (
-              <div key={index} className='col-lg-6 col-xl-3'>
-                <div className='text-center'>
-                  <div className='icon-wrapper mb-3'>
-                    <i
-                      className={`${benefit.icon} text-primary`}
-                      style={{ fontSize: '2.5rem' }}
-                    ></i>
+          <div className='row justify-content-center mb-7'>
+            <div className='col-12 col-lg-8 text-center'>
+              <h2 className='fw-bold mb-2'>Why developers choose Mockoon</h2>
+              <p className='text-gray-700 mb-0'>
+                Fast local tooling that scales from solo prototyping to CI
+                pipelines and enterprise teams.
+              </p>
+            </div>
+          </div>
+
+          <div className='row g-4 justify-content-center'>
+            {benefits.map((benefit) => (
+              <div key={benefit.title} className='col-12 col-md-6 col-xl-3'>
+                <div className='card h-100 border border-gray-300 shadow-light-lg p-5 d-flex flex-column'>
+                  <div className='badge badge-lg badge-rounded-circle text-bg-primary-subtle mb-4 align-self-start'>
+                    <i className={benefit.icon} aria-hidden='true'></i>
                   </div>
-                  <h4 className='fw-bold mb-2'>{benefit.title}</h4>
-                  <p className='text-muted mb-0'>{benefit.description}</p>
+                  <h3 className='h5 fw-bold mb-2'>{benefit.title}</h3>
+                  <p className='fs-sm text-gray-700 mb-3 flex-grow-1'>
+                    {benefit.description}
+                  </p>
+                  <Link
+                    href={benefit.link}
+                    className='fs-xs fw-semibold text-primary text-decoration-none mt-auto'
+                  >
+                    {benefit.linkText} →
+                  </Link>
                 </div>
               </div>
             ))}
@@ -278,62 +330,67 @@ const HomePage: FunctionComponent = function () {
         </div>
       </section>
 
-      <section className='py-6 py-md-8 border-top bg-gradient-light-white'>
-        <div className='container'>
-          <div className='row justify-content-center'>
-            <div className='col-lg-8 text-center'>
-              <h2 className='fw-bold mb-4'>
+      <section className='py-8 py-md-10 border-bottom border-gray-300 bg-gradient-light-white'>
+        <div className='container' style={{ maxWidth: '980px' }}>
+          <div className='row justify-content-center mb-7'>
+            <div className='col-12 col-lg-8 text-center'>
+              <h2 className='fw-bold mb-2'>
                 Traditional development vs API mocking
               </h2>
-              <p className='text-muted mb-6'>
-                See how Mockoon removes dependencies and keeps your delivery
-                moving
+              <p className='text-gray-700 mb-0'>
+                See how Mockoon removes external bottlenecks and keeps your
+                delivery moving.
               </p>
             </div>
           </div>
 
-          <div className='row g-6 justify-content-around'>
-            <div className='col-lg-4'>
-              <div className='h-100'>
-                <h5 className='text-danger mb-4'>
-                  <i className='icon-close me-2'></i>
+          <div className='row g-4 align-items-stretch'>
+            <div className='col-12 col-lg-6'>
+              <div className='card h-100 border border-gray-300 bg-white shadow-sm p-5 p-md-6'>
+                <span className='badge rounded-pill text-bg-danger-subtle px-3 py-2 mb-3 align-self-start'>
                   Without Mockoon
-                </h5>
-                <ul className='list-unstyled'>
+                </span>
+                <h3 className='h5 fw-bold text-gray-900 mb-4'>
+                  Blocked by external dependencies
+                </h3>
+                <ul className='list-unstyled mb-0'>
                   {comparison.without.map((item, index) => (
                     <li
                       key={index}
-                      className={`d-flex ${
+                      className={`d-flex align-items-start ${
                         index < comparison.without.length - 1 ? 'mb-3' : 'mb-0'
                       }`}
                     >
-                      <div className='badge badge-rounded-circle text-bg-danger-subtle mt-1 me-3'>
-                        <i className='icon icon-remove'></i>
+                      <div className='badge badge-rounded-circle text-bg-danger-subtle mt-1 me-3 flex-shrink-0'>
+                        <i className='icon icon-remove' aria-hidden='true'></i>
                       </div>
-                      <span>{item}</span>
+                      <span className='fs-sm text-gray-700'>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
             </div>
-            <div className='col-lg-4'>
-              <div className='h-100'>
-                <h5 className='text-success mb-4'>
-                  <i className='icon-check me-2'></i>
+
+            <div className='col-12 col-lg-6'>
+              <div className='card h-100 border border-primary bg-white shadow-light-lg p-5 p-md-6'>
+                <span className='badge rounded-pill text-bg-success-subtle px-3 py-2 mb-3 align-self-start'>
                   With Mockoon
-                </h5>
-                <ul className='list-unstyled'>
+                </span>
+                <h3 className='h5 fw-bold text-gray-900 mb-4'>
+                  Fast, parallel API workflows
+                </h3>
+                <ul className='list-unstyled mb-0'>
                   {comparison.with.map((item, index) => (
                     <li
                       key={index}
-                      className={`d-flex ${
+                      className={`d-flex align-items-start ${
                         index < comparison.with.length - 1 ? 'mb-3' : 'mb-0'
                       }`}
                     >
-                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3'>
-                        <i className='icon icon-add'></i>
+                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3 flex-shrink-0'>
+                        <i className='icon icon-check' aria-hidden='true'></i>
                       </div>
-                      <span>{item}</span>
+                      <span className='fs-sm text-gray-800'>{item}</span>
                     </li>
                   ))}
                 </ul>
@@ -343,54 +400,75 @@ const HomePage: FunctionComponent = function () {
         </div>
       </section>
 
-      <section id='features' className='py-5 py-lg-10'>
-        <div className='container text-lg-start text-center'>
-          <AlternatedFeatures features={hpFeatures} imgSize={[800, 454]} />
+      <section
+        id='features'
+        className='py-8 py-lg-10 border-bottom border-gray-300'
+      >
+        <div className='container'>
+          <div className='row justify-content-center mb-4'>
+            <div className='col-12 col-lg-8 text-center'>
+              <h2 className='fw-bold mb-2'>
+                Everything you need to mock, debug, and ship
+              </h2>
+              <p className='text-gray-700 mb-0'>
+                Design rich mock endpoints locally, inspect live traffic, and
+                automate tests across every environment.
+              </p>
+            </div>
+          </div>
+          <div className='text-lg-start text-center'>
+            <AlternatedFeatures features={hpFeatures} imgSize={[800, 454]} />
+          </div>
         </div>
       </section>
 
-      <section className='py-5 py-lg-10 border-top bg-gradient-light-white'>
-        <div className='container'>
-          <div className='row justify-content-around'>
+      <section className='py-8 py-lg-10 border-bottom border-gray-300 bg-gradient-light-white'>
+        <div className='container' style={{ maxWidth: '980px' }}>
+          <div className='row g-4 justify-content-center'>
             {selectedCaseStudies.map((caseStudy, caseStudyIndex) => (
               <div
                 key={`caseStudy${caseStudyIndex}`}
-                className='col-12 col-lg-4 mb-8 mb-lg-0'
+                className='col-12 col-lg-6'
               >
-                <blockquote className='d-flex flex-column h-100'>
-                  <p className='quotation p-5 lead text-gray-700 mb-0'>
-                    {caseStudy.quotation}
-                    <br />
-                    <a href={caseStudy.link} className='fs-5'>
-                      Read more
-                    </a>
-                  </p>
-                  <div className='d-flex align-items-center mt-auto'>
-                    <div>
-                      <div className='avatar avatar-xl'>
-                        <img
-                          className='avatar-img img-thumbnail rounded-circle mr-4'
-                          src={caseStudy.authorImg}
-                          alt={caseStudy.authorImgAlt}
-                        />
-                      </div>
+                <blockquote className='card h-100 border border-gray-300 bg-white shadow-light-lg p-5 p-md-6 mb-0 d-flex flex-column justify-content-between'>
+                  <div>
+                    <div className='mb-4'>
+                      <img
+                        src={caseStudy.companyLogo}
+                        alt={caseStudy.companyLogoAlt}
+                        style={{ maxHeight: '1.6rem' }}
+                      />
                     </div>
-                    <div className='ps-5'>
-                      <p className='fs-sm mb-0'>
-                        <span className='fw-bold'>{caseStudy.authorName} </span>{' '}
-                        -{' '}
-                        <span className='text-gray-700'>
+                    <p className='text-gray-800 mb-4'>
+                      &ldquo;{caseStudy.quotation}&rdquo;
+                    </p>
+                  </div>
+
+                  <div className='d-flex align-items-center justify-content-between flex-wrap gap-3 pt-4 border-top border-gray-200 mt-auto'>
+                    <div className='d-flex align-items-center gap-3'>
+                      <img
+                        className='rounded-circle flex-shrink-0'
+                        src={caseStudy.authorImg}
+                        alt={caseStudy.authorImgAlt}
+                        width={44}
+                        height={44}
+                        style={{ objectFit: 'cover' }}
+                      />
+                      <div>
+                        <div className='fw-bold text-gray-900 fs-sm'>
+                          {caseStudy.authorName}
+                        </div>
+                        <div className='text-gray-600 fs-xs'>
                           {caseStudy.authorPosition}
-                        </span>
-                      </p>
-                      <div className='img-fluid mt-2'>
-                        <img
-                          src={caseStudy.companyLogo}
-                          alt={caseStudy.companyLogoAlt}
-                          style={{ maxHeight: '1.8rem' }}
-                        />
+                        </div>
                       </div>
                     </div>
+                    <Link
+                      href={caseStudy.link}
+                      className='fs-xs fw-semibold text-primary text-decoration-none'
+                    >
+                      Read story →
+                    </Link>
                   </div>
                 </blockquote>
               </div>
@@ -400,7 +478,7 @@ const HomePage: FunctionComponent = function () {
       </section>
 
       <section
-        className='py-5 py-lg-10 border-top bg-gradient-light-white'
+        className='py-8 py-lg-10 border-bottom border-gray-300'
         id='sponsors'
       >
         <Sponsors showLink={true} />
@@ -408,42 +486,38 @@ const HomePage: FunctionComponent = function () {
 
       <section
         id='testimonials'
-        className='border-top bg-gradient-light-white py-5 py-lg-10'
+        className='border-bottom border-gray-300 bg-gradient-light-white py-8 py-lg-10'
       >
         <div className='container'>
-          <div className='row'>
-            <div className='justify-content-center'>
-              <div className='col-12 text-center'>
-                <h2 className='fw-bold'>
-                  Trusted by thousands of
-                  <br />
-                  <span className='text-primary'>
-                    <Typed
-                      options={{
-                        strings: [
-                          'developers',
-                          'testers',
-                          'product managers',
-                          'UX researchers',
-                          'API designers',
-                          'technical writers'
-                        ],
-                        typeSpeed: 50,
-                        backSpeed: 50,
-                        backDelay: 700,
-                        loop: true
-                      }}
-                    />
-                  </span>
-                </h2>
-              </div>
+          <div className='row justify-content-center mb-6'>
+            <div className='col-12 col-lg-8 text-center'>
+              <h2 className='fw-bold mb-0'>
+                Trusted by thousands of
+                <br />
+                <span className='text-primary'>
+                  <Typed
+                    options={{
+                      strings: [
+                        'developers',
+                        'testers',
+                        'product managers',
+                        'UX researchers',
+                        'API designers',
+                        'technical writers'
+                      ],
+                      typeSpeed: 50,
+                      backSpeed: 50,
+                      backDelay: 700,
+                      loop: true
+                    }}
+                  />
+                </span>
+              </h2>
             </div>
           </div>
-          <div className='row mt-5 justify-content-center'>
-            <div
-              className='col-md-6 col-lg-4 col-xl-4 d-flex text-center'
-              key='testimonial0'
-            >
+
+          <div className='row g-4 justify-content-center mb-4'>
+            <div className='col-12 col-md-8 col-lg-6 d-flex' key='testimonial0'>
               <Testimonial
                 imgSrc={testimonials[0].imgSrc}
                 name={testimonials[0].name}
@@ -452,12 +526,13 @@ const HomePage: FunctionComponent = function () {
               </Testimonial>
             </div>
           </div>
-          <div className='row mt-5 justify-content-center'>
-            {testimonials.map((testimonial, testimonialIndex) => {
-              return (
+
+          <div className='row g-4 justify-content-center'>
+            {testimonials.map(
+              (testimonial, testimonialIndex) =>
                 testimonialIndex > 0 && (
                   <div
-                    className='col-md-6 col-lg-4 col-xl-3 d-flex text-center'
+                    className='col-12 col-md-6 col-lg-4 col-xl-3 d-flex'
                     key={`testimonial${testimonialIndex}`}
                   >
                     <Testimonial
@@ -469,71 +544,52 @@ const HomePage: FunctionComponent = function () {
                     </Testimonial>
                   </div>
                 )
-              );
-            })}
+            )}
           </div>
         </div>
       </section>
 
       <section
         id='case-studies'
-        className='border-top bg-gradient-light-white py-5 py-lg-10'
+        className='border-bottom border-gray-300 py-8 py-lg-10'
       >
-        <div className='container'>
-          <div className='row justify-content-center'>
-            <div className='col-12 text-center pb-4'>
-              <h2 className='mb-1 fw-bold'>Case studies</h2>
-              <p className='text-gray-700 fs-lg'>
-                Discover how Mockoon's users improve their API design and
-                development workflows with our fast and easy to use API tooling.
+        <div className='container' style={{ maxWidth: '980px' }}>
+          <div className='row justify-content-center mb-7'>
+            <div className='col-12 col-lg-8 text-center'>
+              <h2 className='mb-2 fw-bold'>Case studies</h2>
+              <p className='text-gray-700 mb-0'>
+                Discover how engineering and product teams streamline their API
+                design and testing workflows with Mockoon.
               </p>
             </div>
+          </div>
 
-            <div className='col-12 text-center'>
-              <div className='row'>
-                <div className='mx-auto my-lg-3 col-12 col-lg-4 '>
-                  <Card
-                    data={{
-                      title: 'Uses Mockoon to conduct API UX research',
-                      imageSrc: '/images/external/impala/logo-dark.svg',
-                      imageAlt: 'Impala logo',
-                      links: [
-                        {
-                          src: '/case-studies/impala-api-ux-user-research/',
-                          text: 'Read more'
-                        }
-                      ]
-                    }}
-                    vertical
-                    cover={false}
-                    border={true}
-                    borderColor={'#000'}
-                    synchronizedColors={true}
-                  />
-                </div>
-                <div className='mx-auto my-lg-3 col-12 col-lg-4 '>
-                  <Card
-                    data={{
-                      title:
-                        'Uses API mocking to speed up application development and testing',
-                      imageSrc: '/images/external/localazy/logo-dark.svg',
-                      imageAlt: 'Localazy logo',
-                      links: [
-                        {
-                          src: '/case-studies/localazy-speed-development-api-mocking/',
-                          text: 'Read more'
-                        }
-                      ]
-                    }}
-                    vertical
-                    cover={false}
-                    border={true}
-                    borderColor={'#066fef'}
-                    synchronizedColors={true}
-                  />
+          <div className='row g-4 justify-content-center'>
+            {featuredCaseStudies.map((study) => (
+              <div key={study.company} className='col-12 col-md-6'>
+                <div className='card h-100 border border-gray-300 shadow-light-lg p-5 p-md-6 d-flex flex-column'>
+                  <div className='mb-4'>
+                    <img
+                      src={study.logoSrc}
+                      alt={study.logoAlt}
+                      style={{ height: '28px', width: 'auto' }}
+                    />
+                  </div>
+                  <h3 className='h5 fw-bold text-gray-900 mb-2'>
+                    {study.title}
+                  </h3>
+                  <p className='fs-sm text-gray-700 mb-4 flex-grow-1'>
+                    {study.description}
+                  </p>
+                  <Link
+                    href={study.href}
+                    className='fs-xs fw-semibold text-primary text-decoration-none mt-auto'
+                  >
+                    Read case study →
+                  </Link>
                 </div>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>

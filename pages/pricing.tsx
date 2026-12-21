@@ -40,18 +40,18 @@ const Pricing: FunctionComponent = function () {
 
       <PlansView showTagline={true} />
 
-      <section className='py-6 py-md-8' id='product-updates-subscribe'>
-        <div className='container'>
-          <div className='row justify-content-center'>
-            <div className='col-12 col-lg-8 align-items-center'>
-              <h2 className='fw-bold text-center mb-6'>
-                Stay up-to-date with Mockoon Pro feature releases
-              </h2>
-              <div className='row align-items-center text-lg-start text-center'>
-                <div className='col-12 justify-content-end'>
-                  <EmailForm type='update' />
-                </div>
-              </div>
+      <section className='py-8 py-md-10' id='product-updates-subscribe'>
+        <div className='container' style={{ maxWidth: '860px' }}>
+          <div className='card border border-gray-300 bg-white shadow-sm p-6 p-md-8 text-center'>
+            <h2 className='fw-bold mb-2'>
+              Stay up-to-date with Mockoon Pro feature releases
+            </h2>
+            <p className='text-gray-700 mb-5'>
+              Receive occasional updates when new Mockoon Pro features and
+              self-hosting improvements ship.
+            </p>
+            <div className='mx-auto w-100' style={{ maxWidth: '520px' }}>
+              <EmailForm type='update' />
             </div>
           </div>
         </div>

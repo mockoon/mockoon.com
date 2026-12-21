@@ -1,5 +1,6 @@
 import AlternatedFeatures from '../../components/alternated-features';
 import Hero from '../../components/hero';
+import LandingCta from '../../components/landing-cta';
 import Meta from '../../components/meta';
 import Layout from '../../layout/layout';
 
@@ -78,24 +79,13 @@ export default function () {
         subtitle='Discover how API sandboxing, virtualization, and mocking can accelerate your application development, integration, testing, and demos'
       />
 
-      <section className='py-6 py-md-8 border-top bg-gradient-light-white'>
+      <section className='py-7 py-md-9 border-top border-bottom border-gray-300 bg-gradient-light-white'>
         <div className='container text-lg-start text-center'>
           <AlternatedFeatures features={useCases} imgClassName='w-lg-50' />
         </div>
       </section>
 
-      <section className='pb-6 pb-md-8'>
-        <div className='container'>
-          <div className='row justify-content-center'>
-            <div className='col-md-6 text-center'>
-              <a href='/download/' className='btn btn-primary mb-6 lift'>
-                Download Mockoon for free{' '}
-                <i className='icon-arrow_forward ms-2'></i>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <LandingCta />
     </Layout>
   );
 }

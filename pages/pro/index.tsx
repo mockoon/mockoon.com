@@ -16,7 +16,8 @@ const proFeatures = [
     imgSrc: '/images/pro/mockoon-pro-real-time-collaboration-presence.png',
     imgAlt: 'mockoon application screenshot showing users collaborating',
     cta: 'Read the documentation',
-    ctaLink: '/pro/docs/latest/features/data-synchronization-team-collaboration/'
+    ctaLink:
+      '/pro/docs/latest/features/data-synchronization-team-collaboration/'
   },
   {
     title: 'Instantly <span class="text-primary">deploy</span> your mock APIs',
@@ -58,25 +59,22 @@ const proFeatures = [
   }
 ];
 
-export default function () {
-  const ctaContent = (
-    <section className='pb-6 pb-md-8'>
-      <div className='container'>
-        <div className='row justify-content-center'>
-          <div className='col-md-6 text-center'>
-            <Link
-              href='/pro/checkout/?mode=trial'
-              className='btn btn-primary mb-6 lift'
-            >
-              Try Mockoon Pro for free{' '}
-              <i className='icon-arrow_forward ms-2'></i>
-            </Link>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+const proComparison = {
+  without: [
+    'Tedious third-party API setup, credentials, and provisioning',
+    'Unstable and costly shared testing environments',
+    'Untested failure scenarios and hard-to-reproduce edge cases',
+    'Team bottlenecks waiting on upstream API availability'
+  ],
+  with: [
+    'Accelerate delivery with parallel frontend and backend work',
+    'Thorough, deterministic API and integration testing',
+    'Predictable, surprise-free shared mock environments',
+    'Faster developer onboarding from browser or desktop'
+  ]
+};
 
+export default function () {
   return (
     <Layout footerBanner='download'>
       <Meta
@@ -103,142 +101,175 @@ export default function () {
         </p>
       </Hero>
 
-      <section className='py-6 py-md-8 border-top bg-gradient-light-white'>
+      <section className='py-6 py-md-7 border-top border-bottom border-gray-300 bg-gradient-light-white'>
         <CompanyLogos />
       </section>
 
-      <section className='py-6 py-md-8'>
-        <div className='container'>
-          <h2 className='fw-bold position-relative my-8 text-center'>
-            Benefits of using Mockoon Pro and API mocking
-          </h2>
-          <div className='row g-10 justify-content-center'>
-            <div className='col-lg-6'>
-              <div className='row'>
-                <div className='col-12 col-lg-6'>
-                  <div className='d-flex'>
-                    <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-4'>
-                      <i className='icon icon-add'></i>
-                    </div>
-
-                    <p>Accelerate API development with parallel work</p>
-                  </div>
-
-                  <div className='d-flex'>
-                    <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-4'>
-                      <i className='icon icon-add'></i>
-                    </div>
-
-                    <p className='mb-lg-0'>
-                      More thorough and reliable API testing
-                    </p>
-                  </div>
-                </div>
-                <div className='col-12 col-lg-6'>
-                  <div className='d-flex'>
-                    <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-4'>
-                      <i className='icon icon-add'></i>
-                    </div>
-
-                    <p>
-                      Cheaper, more reliable, and surprise-free test
-                      environments
-                    </p>
-                  </div>
-
-                  <div className='d-flex'>
-                    <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-4'>
-                      <i className='icon icon-add'></i>
-                    </div>
-
-                    <p className='mb-0'>Faster developers onboarding</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className='col-lg-6'>
-              <div className='row'>
-                <div className='col-12 col-lg-6'>
-                  <div className='d-flex'>
-                    <div className='badge badge-rounded-circle text-bg-danger-subtle mt-1 me-4'>
-                      <i className='icon icon-remove'></i>
-                    </div>
-
-                    <p>Tedious third-party API setup and provisioning</p>
-                  </div>
-
-                  <div className='d-flex'>
-                    <div className='badge badge-rounded-circle text-bg-danger-subtle mt-1 me-4'>
-                      <i className='icon icon-remove'></i>
-                    </div>
-
-                    <p className='mb-lg-0'>
-                      Unstable and costly API testing environments
-                    </p>
-                  </div>
-                </div>
-                <div className='col-12 col-lg-6'>
-                  <div className='d-flex'>
-                    <div className='badge badge-rounded-circle text-bg-danger-subtle mt-1 me-4'>
-                      <i className='icon icon-remove'></i>
-                    </div>
-
-                    <p>Untested scenarios and edge cases</p>
-                  </div>
-
-                  <div className='d-flex'>
-                    <div className='badge badge-rounded-circle text-bg-danger-subtle mt-1 me-4'>
-                      <i className='icon icon-remove'></i>
-                    </div>
-
-                    <p className='mb-0'>
-                      Team dependencies and bottlenecks on API availability
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className='py-5 py-lg-10'>
-        <div className='container text-lg-start text-center'>
-          <AlternatedFeatures features={proFeatures} imgSize={[800, 454]} />
-        </div>
-      </section>
-
-      <section className='py-6 py-md-8 border-top bg-gradient-light-white'>
-        <div className='container'>
-          <div className='row justify-content-center'>
-            <div className='col-12 col-lg-7 text-center'>
-              <img
-                src='/images/eu-flag.svg'
-                alt='European Union flag'
-                width={60}
-                height={40}
-                className='mb-4'
-              />
-              <h2 className='fw-bold'>Built in Europe, for everyone</h2>
-              <p className='lead text-gray-700'>
-                Mockoon Pro is operated by an independent European company.
-                Privacy-first, openly developed, and committed to a public
-                roadmap.
+      <section className='py-8 py-md-10 border-bottom border-gray-300'>
+        <div className='container' style={{ maxWidth: '980px' }}>
+          <div className='row justify-content-center mb-7'>
+            <div className='col-12 col-lg-8 text-center'>
+              <h2 className='fw-bold mb-2'>
+                Benefits of using Mockoon Pro and API mocking
+              </h2>
+              <p className='text-gray-700 mb-0'>
+                Replace fragile sandboxes and manual file sharing with a
+                centralized, self-hosted mocking platform.
               </p>
             </div>
           </div>
+
+          <div className='row g-4 align-items-stretch'>
+            <div className='col-12 col-lg-6'>
+              <div className='card h-100 border border-gray-300 bg-white shadow-sm p-5 p-md-6'>
+                <span className='badge rounded-pill text-bg-danger-subtle px-3 py-2 mb-3 align-self-start'>
+                  Without Mockoon Pro
+                </span>
+                <h3 className='h5 fw-bold text-gray-900 mb-4'>
+                  Siloed mocks &amp; fragile test setups
+                </h3>
+                <ul className='list-unstyled mb-0'>
+                  {proComparison.without.map((item, index) => (
+                    <li
+                      key={item}
+                      className={`d-flex align-items-start ${
+                        index < proComparison.without.length - 1
+                          ? 'mb-3'
+                          : 'mb-0'
+                      }`}
+                    >
+                      <div className='badge badge-rounded-circle text-bg-danger-subtle mt-1 me-3 flex-shrink-0'>
+                        <i className='icon icon-remove' aria-hidden='true'></i>
+                      </div>
+                      <span className='fs-sm text-gray-700'>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className='col-12 col-lg-6'>
+              <div className='card h-100 border border-primary bg-white shadow-light-lg p-5 p-md-6'>
+                <span className='badge rounded-pill text-bg-success-subtle px-3 py-2 mb-3 align-self-start'>
+                  With Mockoon Pro
+                </span>
+                <h3 className='h5 fw-bold text-gray-900 mb-4'>
+                  Shared, self-hosted API mocking
+                </h3>
+                <ul className='list-unstyled mb-0'>
+                  {proComparison.with.map((item, index) => (
+                    <li
+                      key={item}
+                      className={`d-flex align-items-start ${
+                        index < proComparison.with.length - 1 ? 'mb-3' : 'mb-0'
+                      }`}
+                    >
+                      <div className='badge badge-rounded-circle text-bg-success-subtle mt-1 me-3 flex-shrink-0'>
+                        <i className='icon icon-check' aria-hidden='true'></i>
+                      </div>
+                      <span className='fs-sm text-gray-800'>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {ctaContent}
+      <section className='py-8 py-lg-10 border-bottom border-gray-300'>
+        <div className='container'>
+          <div className='row justify-content-center mb-4'>
+            <div className='col-12 col-lg-8 text-center'>
+              <h2 className='fw-bold mb-2'>
+                Everything your team needs in one private workspace
+              </h2>
+              <p className='text-gray-700 mb-0'>
+                Run Mockoon Pro as a Docker container on your own infrastructure
+                with full control over your data and access policies.
+              </p>
+            </div>
+          </div>
 
-      <section className='py-5 py-lg-10'>
+          <div className='text-lg-start text-center'>
+            <AlternatedFeatures features={proFeatures} imgSize={[800, 454]} />
+          </div>
+        </div>
+      </section>
+
+      <section className='py-8 py-md-10 border-bottom border-gray-300 bg-gradient-light-white'>
+        <div className='container' style={{ maxWidth: '880px' }}>
+          <div className='card border border-gray-300 bg-white shadow-sm p-6 p-md-8 text-center'>
+            <div className='mb-4'>
+              <img
+                src='/images/eu-flag.svg'
+                alt='European Union flag'
+                width={54}
+                height={36}
+              />
+            </div>
+            <h2 className='fw-bold mb-2'>Built in Europe, for everyone</h2>
+            <p
+              className='text-gray-700 mx-auto mb-5'
+              style={{ maxWidth: '620px' }}
+            >
+              Mockoon Pro is built by an independent European company.
+              Privacy-first, openly developed, and committed to a public
+              roadmap—with zero telemetry on your self-hosted mock traffic.
+            </p>
+            <div className='d-flex flex-wrap justify-content-center gap-3'>
+              <Link
+                href='/pro/checkout/?mode=trial'
+                className='btn btn-primary px-5 lift shadow-sm'
+              >
+                Try Mockoon Pro for free{' '}
+                <i className='icon-arrow_forward ms-2' aria-hidden='true'></i>
+              </Link>
+              <Link
+                href='/pricing/'
+                className='btn btn-outline-white bg-white px-5 lift shadow-sm'
+              >
+                View pricing
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className='py-8 py-lg-10 border-bottom border-gray-300'>
         <div className='container text-lg-start text-center'>
           <OssProComparison />
         </div>
       </section>
 
-      {ctaContent}
+      <section className='py-8 py-md-10'>
+        <div className='container' style={{ maxWidth: '920px' }}>
+          <div className='card border border-gray-300 shadow-sm p-6 p-md-8 text-center bg-gradient-light-white'>
+            <h2 className='fw-bold mb-2'>
+              Ready to self-host Mockoon Pro for your team?
+            </h2>
+            <p className='text-gray-700 mb-5'>
+              Request a free 14-day self-hosted trial with 5 license slots—no
+              credit card or Mockoon account required.
+            </p>
+            <div className='d-flex flex-wrap justify-content-center gap-3'>
+              <Link
+                href='/pro/checkout/?mode=trial'
+                className='btn btn-primary px-5 lift shadow-sm'
+              >
+                Try Mockoon Pro for free{' '}
+                <i className='icon-arrow_forward ms-2' aria-hidden='true'></i>
+              </Link>
+              <Link
+                href='/pro/docs/latest/self-hosting/installation/'
+                className='btn btn-outline-white bg-white px-5 lift shadow-sm'
+              >
+                Self-hosting documentation
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </Layout>
   );
 }

@@ -1,4 +1,4 @@
-import React, { Fragment, FunctionComponent } from 'react';
+import React, { FunctionComponent } from 'react';
 
 /**
  * Image must be 64x64
@@ -13,44 +13,24 @@ const Testimonial: FunctionComponent<{
   children: React.ReactNode;
 }> = function (props) {
   return (
-    <Fragment>
-      <div
-        className='card card-border shadow-light-lg my-3'
-        style={{ borderTopColor: '#1DA1F2' }}
-      >
-        <div className={`card-body ${props.small ? 'p-3' : ''} my-auto`}>
-          <p
-            className={`mb-0 text-gray-700 text-left ${
-              props.small ? 'fs-5' : ''
-            }`}
-            dangerouslySetInnerHTML={{ __html: props.children.toString() }}
-          ></p>
-        </div>
+    <div className='card w-100 h-100 border border-gray-300 shadow-light-lg p-5 d-flex flex-column justify-content-between text-start'>
+      <p
+        className={`${props.small ? 'fs-sm ' : ''}text-gray-700 mb-4`}
+        dangerouslySetInnerHTML={{ __html: props.children.toString() }}
+      ></p>
 
-        <div
-          className={`card-meta justify-content-center ${
-            props.small ? 'pb-3 px-3' : ''
-          }`}
-        >
-          <hr
-            className={`card-meta-divider ${props.small ? 'mb-3 px-3' : ''}`}
-          />
-
-          <div className='avatar me-2'>
-            <img
-              className='avatar-img rounded-circle'
-              src={props.imgSrc}
-              alt={props.name + ' profile picture'}
-              loading='lazy'
-              width={64}
-              height={64}
-            />
-          </div>
-
-          <p className='h6 text-uppercase text-gray-700 mb-0'>{props.name}</p>
-        </div>
+      <div className='d-flex align-items-center gap-3 mt-auto pt-3 border-top border-gray-200'>
+        <img
+          className='rounded-circle flex-shrink-0'
+          src={props.imgSrc}
+          alt={props.name + ' profile picture'}
+          loading='lazy'
+          width={40}
+          height={40}
+        />
+        <span className='fw-semibold text-gray-900 fs-sm'>{props.name}</span>
       </div>
-    </Fragment>
+    </div>
   );
 };
 

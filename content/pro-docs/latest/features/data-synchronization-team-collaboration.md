@@ -18,7 +18,7 @@ The **Local** list contains environments [stored on your machine](docs:mockoon-d
 
 The **Remote** list contains environments stored on your Mockoon Pro server, with a local copy kept on each client machine. You can **duplicate a local environment to remote** or convert a remote environment back to local.
 
-![Remote and Local environment menus](pro-docs-img:remote-sync-menu.png)
+![Remote and Local environment menus{458x592}](pro-docs-img:remote-sync-menu.png)
 
 The embedded web application has no local environments and displays a single **Remote** list.
 
@@ -28,7 +28,7 @@ The embedded web application has no local environments and displays a single **R
 
 There are multiple ways to **create a remote environment**. In the desktop application, use **"Duplicate to remote"** in a local environment's context menu, or select **"New remote environment"** from the **Remote** menu.
 
-![Context menus to create remote environments](pro-docs-img:create-remote-environment.png)
+![Context menus to create remote environments{1088x1034}](pro-docs-img:create-remote-environment.png)
 
 The new remote environment is stored on your Mockoon Pro instance and synchronized to a local copy. It is assigned to the selected [workspace](pro-docs:features/workspaces) and becomes available to the members of that workspace.
 
@@ -36,7 +36,7 @@ The new remote environment is stored on your Mockoon Pro instance and synchroniz
 
 In the desktop application, open the environment's context menu in the **Remote** list and select **"Delete from remote and convert to local"** or **"Delete from remote and close"**. In the web application, select **"Delete"**.
 
-![Context menu to delete a remote environment or convert it to local](pro-docs-img:convert-remote-to-local.png)
+![Context menu to delete a remote environment or convert it to local{1060x616}](pro-docs-img:convert-remote-to-local.png)
 
 Converting an environment to local permanently removes it from the Mockoon Pro server and converts it to a local environment for the members of its workspace.
 
@@ -56,7 +56,7 @@ However, some parts of the environment definition cannot be edited simultaneousl
 
 **Presence indicators** are displayed in the application to show who is currently **connected** and **editing** an environment. They are visible in the **Remote** environment list, indicating if a user is editing an environment (left side of the image). Additionally, presence indicators are shown at the top of the application, displaying the users currently connected to the Mockoon Pro instance (right side of the image).
 
-![Presence indicators](pro-docs-img:presence-indicators.png)
+![Presence indicators{668x157}](pro-docs-img:presence-indicators.png)
 
 > 💡 You can customize your display name in the [application settings](/account/info/) to make it easier for your team members to identify you.
 
@@ -70,9 +70,9 @@ When coming back online after being offline, the application will automatically 
 
 If you are disconnected from the Mockoon Pro instance, the application displays a warning in the **Remote** environment list as an orange or red cloud icon. Hovering over the icon displays the reason for the disconnection, such as an incompatible version. You can also click the icon to reconnect:
 
-![#sub#Tooltip showing a regular disconnection](pro-docs-img:offline-reason-disconnected.png)
+![#sub#Tooltip showing a regular disconnection{287x219}](pro-docs-img:offline-reason-disconnected.png)
 
-![#sub#Tooltip showing a disconnection due to an incompatible version](pro-docs-img:offline-reason-incompatible-version.png)
+![#sub#Tooltip showing a disconnection due to an incompatible version{288x221}](pro-docs-img:offline-reason-incompatible-version.png)
 
 ## Major versions migrations
 

@@ -19,4 +19,4 @@ Team members can connect the **Mockoon Desktop application** (version 9.9.0 or l
 3. Set the self-hosted instance URL to your instance (e.g. `https://mockoon.company.com`, replacing it with your own domain).
 4. Close the settings, click **"Connect"** in the top right avatar menu, and complete the connection.
 
-![Mockoon Desktop Application](pro-docs-img:desktop-app-pro-configuration.png)
+![Mockoon Desktop Application{1172x369}](pro-docs-img:desktop-app-pro-configuration.png)

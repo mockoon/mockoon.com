@@ -41,7 +41,7 @@ Along with general availability, version 9.10.0 introduces several key features 
 
 Organizations often host multiple teams or projects on a single Mockoon Pro instance while needing strict separation between their resources. Mockoon Pro now includes **workspaces** to organize remote mock APIs and control which team members can access them.
 
-![Workspace management view](/images/blog/mockoon-pro-self-hosted-general-availability/pro-workspaces-list.png)
+![Workspace management view{1084x581}](/images/blog/mockoon-pro-self-hosted-general-availability/pro-workspaces-list.png)
 
 Instance Owners can create workspaces and assign users to one or more of them:
 
@@ -50,7 +50,7 @@ Instance Owners can create workspaces and assign users to one or more of them:
 - **Real-time updates, presence indicators, and mock deployments** are isolated per workspace.
 - Users with multiple workspaces can **filter their Remote environments list** and choose the target workspace when creating new remote environments.
 
-![Workspace selector in the application](/images/blog/mockoon-pro-self-hosted-general-availability/workspace-environment-selector.png)
+![Workspace selector in the application{453x375}](/images/blog/mockoon-pro-self-hosted-general-availability/workspace-environment-selector.png)
 
 Existing Mockoon Pro beta installations are migrated automatically on startup: a **Default** workspace is created once, and all existing remote environments and non-Owner users are assigned to it. Learn more in the [workspaces and team access documentation](/pro/docs/latest/features/workspaces/).
 

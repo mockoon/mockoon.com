@@ -26,13 +26,13 @@ Each record contains the request and response information (or error details with
 
 You can also filter the logs list by type (**All**, **Routes**, or **Callbacks**).
 
-![view of the logs filtering options](docs-img:logs-filtering.png)
+![view of the logs filtering options{1219x729}](docs-img:logs-filtering.png)
 
 ## Logs metadata
 
 You can also easily see if a request has been caught by Mockoon (record shows a green tick), has been passed to another URL if the [proxy mode](docs:server-configuration/proxy-mode) is activated (record shows a shield icon), or corresponds to an outgoing [callback](docs:callbacks/overview) call (record shows an outgoing arrow icon):
 
-![view of the logs metadata](docs-img:logs-metadata-view.png)
+![view of the logs metadata{1219x729}](docs-img:logs-metadata-view.png)
 
 ## File logging
 

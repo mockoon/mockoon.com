@@ -18,7 +18,7 @@ The web application lets your team create, inspect, and modify mock APIs directl
 
 You can open and connect the web application automatically by clicking **"Launch web client"** in the management dashboard navigation bar.
 
-![Mockoon Embedded Web Application](pro-docs-img:pro-web-app.png)
+![Mockoon Embedded Web Application{1706x670}](pro-docs-img:pro-web-app.png)
 
 The application will **automatically configure itself** to connect to your self-hosted instance, providing a seamless experience for your team to manage and collaborate on mock APIs.
 

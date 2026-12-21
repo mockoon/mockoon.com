@@ -41,7 +41,7 @@ Some of our favorite additions include:
 - A new **MCP server in the CLI**, allowing compatible AI assistants to list, start, and stop local mock APIs.
 - **WebSocket support in Mockoon Cloud**, alongside many improvements to synchronization and offline editing.
 
-![#sub#OpenAPI re-import summary{1200x675}](/images/releases/9.6.0/reimport-openapi-summary.png)
+![#sub#OpenAPI re-import summary{955x637}](/images/releases/9.6.0/reimport-openapi-summary.png)
 
 We also [moved to a monthly-to-bi-monthly release cycle](/blog/roadmap-update-faster-releases-self-hosting-focus-2026/). Smaller and more frequent releases help us deliver fixes sooner, especially security updates for the CLI and Docker image, while making each update easier to review and test.
 
@@ -68,7 +68,7 @@ Mockoon Pro brings these capabilities to **your own private cloud, on-premises i
 - roles, permissions, and an audit trail;
 - offline license validation, with no telemetry or phoning home.
 
-![#sub#Mockoon Pro architecture diagram](/images/blog/mockoon-pro-self-hosted-beta/mockoon-pro-architecture-diagram.png)
+![#sub#Mockoon Pro architecture diagram{1443x627}](/images/blog/mockoon-pro-self-hosted-beta/mockoon-pro-architecture-diagram.png)
 
 This new offer builds directly on our cloud work while staying true to Mockoon's local-first roots. The open-source desktop application, CLI, and Docker image remain free and actively maintained, while Mockoon Pro adds the features needed by teams and larger organizations.
 

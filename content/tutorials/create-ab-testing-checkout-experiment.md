@@ -78,7 +78,7 @@ Use this body for `GET /marketing/checkout/assign`:
 
 This route will store a random variant (`A` or `B`) for the current `visitorId`.
 
-![route body view](/images/tutorials/create-ab-testing-checkout-experiment/route-1-body-view.png)
+![route body view{1339x686}](/images/tutorials/create-ab-testing-checkout-experiment/route-1-body-view.png)
 
 ### Route 2: return the promo content
 
@@ -91,7 +91,7 @@ The first response's rule should check if the visitor is assigned to variant A:
 - **Operator**: `Equals`
 - **Value**: `A`
 
-![promo route first response rule view](/images/tutorials/create-ab-testing-checkout-experiment/route-2-response-a-rule-view.png)
+![promo route first response rule view{1695x216}](/images/tutorials/create-ab-testing-checkout-experiment/route-2-response-a-rule-view.png)
 
 The second response's rule should check if the visitor is assigned to variant B:
 
@@ -100,7 +100,7 @@ The second response's rule should check if the visitor is assigned to variant B:
 - **Operator**: `Equals`
 - **Value**: `B`
 
-![promo route second response rule view](/images/tutorials/create-ab-testing-checkout-experiment/route-2-response-b-rule-view.png)
+![promo route second response rule view{1692x214}](/images/tutorials/create-ab-testing-checkout-experiment/route-2-response-b-rule-view.png)
 
 Use this body for variant A:
 
@@ -158,7 +158,7 @@ Now open the live value of the `abTests` bucket and verify that `checkoutPromo.a
 
 You can check the data bucket live view to see the assigned variant, by clicking on the "curly braces" icon at the bottom right of the data bucket view.
 
-![live view of the data bucket](/images/tutorials/create-ab-testing-checkout-experiment/data-bucket-live-view.png)
+![live view of the data bucket{1112x950}](/images/tutorials/create-ab-testing-checkout-experiment/data-bucket-live-view.png)
 
 ### Step 2. Request the promo content
 
@@ -204,7 +204,7 @@ Or:
 
 Now verify the matching `conversions` counter increased for that variant.
 
-![bucket state after conversion](/images/tutorials/create-ab-testing-checkout-experiment/step-3-conversion-bucket-state.png)
+![bucket state after conversion{693x783}](/images/tutorials/create-ab-testing-checkout-experiment/step-3-conversion-bucket-state.png)
 
 You now have a complete, stateful marketing-content API flow: assign a variant, serve variant-specific content, and track performance signals.
 

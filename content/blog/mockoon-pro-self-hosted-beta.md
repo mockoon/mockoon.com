@@ -37,7 +37,7 @@ The first beta includes:
 
 You can explore all the capabilities in the [Mockoon Pro documentation](/pro/docs/latest/discover-mockoon-pro/) or follow the [installation guide](/pro/docs/latest/self-hosting/installation/) to deploy the beta.
 
-![#sub#Mockoon Pro architecture diagram](/images/blog/mockoon-pro-self-hosted-beta/mockoon-pro-architecture-diagram.png)
+![#sub#Mockoon Pro architecture diagram{1443x627}](/images/blog/mockoon-pro-self-hosted-beta/mockoon-pro-architecture-diagram.png)
 
 ## Privacy at its core
 

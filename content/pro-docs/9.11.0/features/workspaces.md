@@ -32,11 +32,11 @@ Only Owners can administer workspaces:
 3. Open the workspace to assign one or more enabled team members.
 4. Return to the workspace at any time to rename it or update its members.
 
-![Workspace administration](pro-docs-img:pro-workspaces-list.png)
+![Workspace administration{1084x581}](pro-docs-img:pro-workspaces-list.png)
 
 The workspace details page displays its assigned users and synchronized mock environments.
 
-![Workspace details and memberships](pro-docs-img:pro-workspace-details.png)
+![Workspace details and memberships{1087x1077}](pro-docs-img:pro-workspace-details.png)
 
 > 💡 Workspace changes are applied to connected clients immediately. Removing a membership removes the workspace's environments and presence information from that user's active client.
 
@@ -46,7 +46,7 @@ Select a workspace in the **Remote** list, then create or duplicate a remote env
 
 When **All workspaces** is selected, Mockoon uses the first accessible workspace. You can delete and recreate the environment if it was created in the wrong workspace.
 
-![Workspace selector in the environments menu](pro-docs-img:workspace-environment-selector.png)
+![Workspace selector in the environments menu{453x375}](pro-docs-img:workspace-environment-selector.png)
 
 ### Filter environments by workspace
 

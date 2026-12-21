@@ -18,7 +18,7 @@ Mockoon Pro supports three authentication modes:
 
 Public registration is closed; new users join through single-use invitation links or enterprise SSO.
 
-![Authentication Modes](pro-docs-img:pro-authentication-modes-mixed.png)
+![Authentication Modes{946x193}](pro-docs-img:pro-authentication-modes-mixed.png)
 
 ## Local database (Default)
 
@@ -38,7 +38,7 @@ The **Users** page allows the team Owner to oversee team access:
 - Change the role of a member (for example promote a `User` to `Owner`) using the role selector. You cannot change your own role, and the last remaining Owner can never be demoted. The roles of disabled users cannot be changed.
 - Permanently remove users from the team and database.
 
-![User Management in Settings](pro-docs-img:pro-settings-users.png)
+![User Management in Settings{1023x844}](pro-docs-img:pro-settings-users.png)
 
 #### Member invitations
 
@@ -93,7 +93,7 @@ Supported identity providers include **Microsoft Entra ID**, **Okta**, **Keycloa
    - **Client Secret**: Application client secret.
 6. Click **Save Changes**.
 
-![OIDC Single Sign-On Configuration in Settings](pro-docs-img:pro-settings-oidc-mixed.png)
+![OIDC Single Sign-On Configuration in Settings{949x583}](pro-docs-img:pro-settings-oidc-mixed.png)
 
 Settings are verified and applied immediately without restarting the server.
 
@@ -124,7 +124,7 @@ When set:
 
 Leave empty to allow all email domains.
 
-![Allowed Email Domains in Settings](pro-docs-img:pro-settings-allowed-email-domains.png)
+![Allowed Email Domains in Settings{936x160}](pro-docs-img:pro-settings-allowed-email-domains.png)
 
 ## Automation accounts
 

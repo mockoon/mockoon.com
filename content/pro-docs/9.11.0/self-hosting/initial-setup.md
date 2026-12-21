@@ -16,7 +16,7 @@ When launching Mockoon Pro for the first time, an interactive **Setup Wizard** g
 
 On its first start, Mockoon Pro automatically redirects browser traffic to `/setup`.
 
-![Mockoon Pro Setup Wizard](pro-docs-img:self-hosted-setup-wizard-page.png)
+![Mockoon Pro Setup Wizard{636x1259}](pro-docs-img:self-hosted-setup-wizard-page.png)
 
 ### Configuration fields
 

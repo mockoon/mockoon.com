@@ -16,7 +16,7 @@ Mockoon Pro includes an administration portal to manage team members, workspaces
 
 The **Dashboard** provides an operational overview of your instance. It displays key metrics (total synchronized environments, active mock instances, registered members, and currently connected users), a live list of deployed mock APIs with direct links to their subdomain URLs, and a single-click button to open the embedded web app.
 
-![Mockoon Pro Dashboard](pro-docs-img:pro-dashboard.png)
+![Mockoon Pro Dashboard{1467x383}](pro-docs-img:pro-dashboard.png)
 
 From the Dashboard, owners can quickly navigate to different sections of the administration portal, including [user management](pro-docs:administration/authentication), [workspaces](pro-docs:features/workspaces), [settings](pro-docs:administration/dashboard-settings#settings).
 

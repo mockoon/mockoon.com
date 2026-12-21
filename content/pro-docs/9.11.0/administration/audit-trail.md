@@ -36,7 +36,7 @@ The audit trail is accessible to the **Owner** role from the **Audit** section i
 
 The interface displays a paginated log of events with the action description, actor (user email or system), event timestamp, and associated metadata.
 
-![Audit trail interface](pro-docs-img:audit-trail-interface.png)
+![Audit trail interface{1193x375}](pro-docs-img:audit-trail-interface.png)
 
 ## Retention
 

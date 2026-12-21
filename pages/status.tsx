@@ -14,6 +14,13 @@ const incidents: {
   status: 'planned' | 'inprogress' | 'resolved';
 }[] = [
   {
+    title: 'All services - Scheduled downtime for v9.12.0 release',
+    desc: 'All services will be restarted for the deployment of v9.12.0. The downtime is expected to last less than 15 minutes for each service.',
+    dateStart: '2026-12-21T14:15:00Z',
+    dateEnd: '2026-12-21T15:00:00Z',
+    status: 'inprogress'
+  },
+  {
     title: 'All services - Scheduled downtime for v9.11.0 release',
     desc: 'All services will be restarted for the deployment of v9.11.0. The downtime is expected to last less than 15 minutes for each service.<br>Update (08:47 UTC): All services have been successfully updated to v9.11.0. We thank you for your patience during this deployment.',
     dateStart: '2026-12-04T08:00:00Z',

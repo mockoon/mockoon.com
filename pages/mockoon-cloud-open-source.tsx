@@ -7,7 +7,10 @@ import Layout from '../layout/layout';
 const OpenSourceContactFormPage: FunctionComponent = function () {
   return (
     <Layout footerBanner='newsletter'>
-      <Meta title="Contact Mockoon's team for Open Source" description='' />
+      <Meta
+        title='Mockoon Pro for open-source projects'
+        description='Apply for a free Mockoon Pro license for your eligible open-source project to collaborate on mock APIs with your maintainers.'
+      />
 
       <Hero
         title='Mockoon Pro for <span class="text-primary">Open Source</span>'

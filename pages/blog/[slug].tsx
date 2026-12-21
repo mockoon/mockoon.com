@@ -1,6 +1,5 @@
 import { format } from 'date-fns';
 import matter from 'gray-matter';
-import Head from 'next/head';
 import Link from 'next/link';
 import Article from '../../components/article';
 import Breadcrumb from '../../components/breadcrumb';
@@ -85,20 +84,43 @@ export default function BlogArticle(props: {
   articleBody: string;
   suggestedArticles: SuggestedArticle[];
 }) {
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: props.articleData.title,
+    description: props.articleData.meta.description,
+    image: props.articleData.image
+      ? `https://mockoon.com/images/blog/${props.articleData.image}`
+      : 'https://mockoon.com/images/og-image.png',
+    ...(props.articleData.date
+      ? { datePublished: props.articleData.date }
+      : {}),
+    author: {
+      '@type': 'Organization',
+      name: 'Mockoon',
+      url: 'https://mockoon.com/'
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Mockoon',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://mockoon.com/images/logo-square-website.png'
+      }
+    },
+    mainEntityOfPage: `https://mockoon.com/${props.slug}/`
+  };
+
   return (
     <Layout footerBanner='newsletter'>
-      {props.articleData.canonical && (
-        <Head>
-          <link rel='canonical' href={`${props.articleData.canonical}/`} />
-        </Head>
-      )}
-
       <Meta
         title={props.articleData.meta.title}
         description={props.articleData.meta.description}
         ogType='article'
         url={`/${props.slug}/`}
+        canonicalUrl={props.articleData.canonical}
         image={`blog/${props.articleData.image}`}
+        structuredData={articleSchema}
       />
       <Breadcrumb
         currentTitle={props.articleData.title}

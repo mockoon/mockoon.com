@@ -149,7 +149,7 @@ const Login: FunctionComponent = function () {
 
   return (
     <Layout footerBanner='contact'>
-      <Meta title={meta.title} description={meta.description} />
+      <Meta title={meta.title} description={meta.description} noindex />
 
       {isAuthLoading && <LoadingPage />}
 

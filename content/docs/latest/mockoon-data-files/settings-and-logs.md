@@ -1,7 +1,7 @@
 ---
 title: Settings and logs
 meta:
-  title: Settings and logs
+  title: Application settings and log files
   description: Learn where Mockoon's desktop application settings and log files are located for each operating system
 order: 1130
 ---

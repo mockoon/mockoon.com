@@ -16,6 +16,9 @@ Disallow: /recover-email
 Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /unsubscribe
+Disallow: /pro/trial
+Disallow: /pro/checkout
+Disallow: /marketplace/aws
 
 # Host
 Host: https://mockoon.com

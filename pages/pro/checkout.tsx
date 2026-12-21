@@ -102,7 +102,12 @@ export default function ProCheckout() {
 
   return (
     <Layout footerBanner='download'>
-      <Meta title={meta.title} description={meta.description} />
+      <Meta
+        title={meta.title}
+        description={meta.description}
+        url='/pro/checkout/'
+        noindex
+      />
       <PaddleScript checkoutCompletedUrl='/pro/checkout/thank-you/' />
       <main className='py-8 py-md-11 border-top bg-gradient-light-white'>
         <div className='container'>

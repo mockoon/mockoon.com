@@ -201,7 +201,9 @@ Promise.all([
       'recover-email',
       'forgot-password',
       'reset-password',
-      'unsubscribe'
+      'unsubscribe',
+      'serverless',
+      'cloud'
     ]
   ),
   generateSitemap('pages/integrations/*.tsx', 'integrations', '^pages'),
@@ -252,7 +254,8 @@ Promise.all([
     'content/cloud-docs/**/*.md',
     'cloud-docs',
     '^(content|pages)',
-    ['/cloud']
+    [],
+    ['api-mock-cloud-deployments']
   ),
   generateSitemap('content/releases/*.md', 'releases', '^(content|pages)'),
   generateMockSamplesCategoriesSitemap(),

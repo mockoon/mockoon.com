@@ -586,7 +586,7 @@ Accept-Language: en-US`;
     <Layout footerBanner='download'>
       <Meta
         title={'Online HTTP headers analyzer'}
-        description='Analyze and extract information from HTTP headers of a request or response using this online tool. Useful for debugging and troubleshooting HTTP requests and responses.'
+        description='Analyze and inspect HTTP request and response headers online to debug caching, CORS, security policies, and authentication.'
       />
       <Hero
         title='Online <span class="text-primary">HTTP headers</span> analyzer'

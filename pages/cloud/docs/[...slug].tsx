@@ -156,7 +156,7 @@ export default function CloudDocs(props: {
         title={props.topicData.meta.title}
         description={props.topicData.meta.description}
         ogType='article'
-        url={`/${props.slug}/`}
+        url={`/cloud/${props.slug}/`}
       />
       <div className='container-fluid'>
         <div className='row justify-content-center gx-0 mx-lg-0 mb-5'>

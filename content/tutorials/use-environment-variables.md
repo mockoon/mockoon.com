@@ -19,7 +19,7 @@ In this tutorial, we will learn how to access **environment variables** in your 
 
 Environment variables are available [everywhere templating helpers are supported](docs:templating/overview): response body, rules, etc.
 
-They are available in all your environments, in the desktop application, or when using the [CLI](/cli/) or the [serverless library](/serverless/).
+They are available in all your environments, in the desktop application, or when using the [CLI](/cli/) or the [serverless library](https://github.com/mockoon/mockoon/tree/main/packages/serverless).
 
 ## 1. Access environment variables
 

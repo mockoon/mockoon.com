@@ -65,6 +65,7 @@ const CancellationSurvey: FunctionComponent = function () {
       <Meta
         title="We'd Love Your Feedback"
         description="Help us improve Mockoon Cloud by sharing why you're leaving. It only takes a minute!"
+        noindex
       />
 
       <Hero

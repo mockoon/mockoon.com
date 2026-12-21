@@ -1,7 +1,7 @@
 ---
 title: Web application
 meta:
-  title: Web application
+  title: Mockoon Cloud web application
   description: Mockoon Cloud web application allows you to collaborate on your mock APIs without installing the desktop application.
 order: 101
 badges:

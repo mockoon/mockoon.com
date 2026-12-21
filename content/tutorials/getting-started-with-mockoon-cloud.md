@@ -74,7 +74,7 @@ You can view and manage your deployments at any time by clicking on the **"x ins
 
 From the management dialog, you can **re-deploy** or **delete** the instance.
 
-To learn more about cloud deployments, the supported features and limitations please [read the documentation](/cloud/docs/api-mock-cloud-deployments/).
+To learn more about self-hosted mock deployments, the supported features, and limitations, please [read the Mockoon Pro documentation](/pro/docs/latest/features/api-mock-deployments/).
 
 ## 4. Synchronize your mocks or collaborate in real-time with your team
 

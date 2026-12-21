@@ -3,7 +3,7 @@ title: Speed up development lifecycle with API mocking
 excerpt: API mocking can help speed up the development lifecycle by enabling developers to work more efficiently, reduce dependencies, and get immediate feedback on their work.
 meta:
   title: Speed up development lifecycle with API mocking
-  description: API mocking can help speed up the development lifecycle by enabling developers to work more efficiently, reduce dependencies, and get immediate feedback on their work.
+  description: Speed up your software development lifecycle with API mocking by working in parallel, removing external bottlenecks, and getting fast feedback.
 image: api-mocking-speeds-up-development-lifecycle.png
 imageAlt: Four people working together on a project
 imageWidth: 1200

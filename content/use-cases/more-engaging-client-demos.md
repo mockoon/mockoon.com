@@ -3,7 +3,7 @@ title: More engaging client demos with API mocking
 excerpt: Create engaging client demos with API mocking by simulating realistic scenarios, customized responses, and interactive experiences without relying on live systems
 meta:
   title: More engaging client demos with API mocking
-  description: Create engaging client demos with API mocking by simulating realistic scenarios, customized responses, and interactive experiences without relying on live systems
+  description: Create engaging client demos with API mocking by simulating realistic scenarios and customized responses without relying on live systems.
 image: api-mocking-creates-more-engaging-client-demo.png
 imageAlt: Person demoing an application
 imageWidth: 1200

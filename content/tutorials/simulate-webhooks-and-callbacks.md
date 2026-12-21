@@ -3,7 +3,7 @@ title: Simulate webhooks and callbacks in your mock API server
 excerpt: Learn how to simulate webhooks or callbacks in your mock API server to test your application's behavior when receiving asynchronous events from third-party services or APIs.
 meta:
   title: Simulate webhooks and callbacks in your mock API server
-  description: Learn how to simulate webhooks or callbacks in your mock API server to test your application's behavior when receiving asynchronous events from third-party services or APIs.
+  description: Learn how to simulate webhooks and HTTP callbacks in Mockoon to test how your application handles asynchronous events from external APIs.
 image: tutorial-webhooks-and-callbacks.png
 imageAlt: mockoon logo next to the webhook logo
 imageWidth: 1200

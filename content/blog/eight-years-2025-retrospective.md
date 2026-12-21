@@ -13,7 +13,7 @@ tags:
 author: guillaume
 meta:
   title: 2025 retrospective and Mockoon 8th birthday
-  description: Let's take a look back at 2025 and celebrate 8 years of Mockoon!
+  description: Celebrate 8 years of Mockoon with a look back at our 2025 releases, community milestones, and upcoming API mocking features.
 ---
 
 It feels like only yesterday we were celebrating our [7th anniversary](/blog/seven-years-2024-retrospective/), and here we are again. Let's take a moment to look back at 2025, a year where we focused on **scaling our infrastructure** and bringing even more power to our users, both in the open-source application and the cloud.

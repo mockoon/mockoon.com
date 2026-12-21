@@ -12,7 +12,7 @@ tags:
 author: guillaume
 meta:
   title: Mockoon wins the French "Acteurs du libre" European Award
-  description: Mockoon is honored to receive the CNLL/APELL European Award at Open Source Experience 2025 in Paris, recognizing our commitment to sustainable open source development.
+  description: Mockoon received the CNLL/APELL European Award at Open Source Experience 2025 in Paris, recognizing our commitment to sustainable open source.
 ---
 
 _French version below_

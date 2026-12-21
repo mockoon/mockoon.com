@@ -8,6 +8,7 @@ export default function ProCheckoutThankYou() {
       <Meta
         title='Thank you for purchasing Mockoon Pro'
         description='Your Mockoon Pro purchase is being processed'
+        noindex
       />
       <main className='py-8 py-md-11 border-top bg-gradient-light-white'>
         <div className='container'>

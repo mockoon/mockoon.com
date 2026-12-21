@@ -1,8 +1,8 @@
 ---
 title: Roles and permissions
 meta:
-  title: Mockoon Pro roles documentation
-  description: Understand the roles and permissions system in Mockoon Pro.
+  title: Mockoon Pro roles and permissions
+  description: Understand user roles, Owner permissions, workspace access control, and automation accounts in Mockoon Pro.
 order: 902
 ---
 

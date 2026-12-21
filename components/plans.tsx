@@ -1,5 +1,6 @@
 import { Frequency, Plans } from '@mockoon/cloud';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FunctionComponent, useState } from 'react';
@@ -159,6 +160,29 @@ const suffixes = {
 
 const proYearlyMonthlyPrice = '10';
 
+const stripHtml = (value: string) =>
+  value
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const proFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: proFaq.flatMap((group) =>
+    group.items
+      .filter((item) => typeof item.content === 'string')
+      .map((item) => ({
+        '@type': 'Question',
+        name: item.title,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: stripHtml(item.content as string)
+        }
+      }))
+  )
+};
+
 const PlansView: FunctionComponent<{
   showTagline: boolean;
 }> = function ({ showTagline }) {
@@ -312,6 +336,14 @@ const PlansView: FunctionComponent<{
 
   return (
     <>
+      {showTagline && (
+        <Head>
+          <script
+            type='application/ld+json'
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(proFaqSchema) }}
+          />
+        </Head>
+      )}
       <PaddleScript />
       <QueryClientProvider client={queryClient}>
         <section className='py-8 py-md-10 border-top border-bottom border-gray-300 bg-gradient-light-white'>

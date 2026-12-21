@@ -92,7 +92,7 @@ const AccountInfo: FunctionComponent = function () {
 
   return (
     <Layout footerBanner='download'>
-      <Meta title={meta.title} description={meta.description} />
+      <Meta title={meta.title} description={meta.description} noindex />
 
       {isAuthLoading && <LoadingPage />}
 

@@ -13,7 +13,7 @@ tags:
 author: guillaume
 meta:
   title: 2026 retrospective and Mockoon 9th birthday
-  description: Let's look back at 2026 and celebrate 9 years of Mockoon!
+  description: Celebrate 9 years of Mockoon and 1M+ downloads with a look back at 2026, privacy improvements, and self-hosted Mockoon Pro.
 ---
 
 It feels like only yesterday we were celebrating our [8th anniversary](/blog/eight-years-2025-retrospective/), yet another busy year has already passed. In 2026, we reached an important community milestone, made Mockoon more **private** and responsive to **security updates**, and took a major step toward bringing our collaboration platform to **your own infrastructure**.

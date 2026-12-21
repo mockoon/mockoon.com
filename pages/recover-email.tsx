@@ -44,7 +44,7 @@ const RecoverEmail: FunctionComponent = function () {
 
   return (
     <Layout footerBanner='download'>
-      <Meta title={meta.title} description={meta.description} />
+      <Meta title={meta.title} description={meta.description} noindex />
 
       {isVerifying && <LoadingPage />}
 

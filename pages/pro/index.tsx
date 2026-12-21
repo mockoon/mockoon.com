@@ -74,12 +74,29 @@ const proComparison = {
   ]
 };
 
+const proSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Mockoon Pro',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Linux (Docker)',
+  url: 'https://mockoon.com/pro/',
+  description:
+    'Run a private API mocking platform on your infrastructure. Collaborate in real time, work from any browser, and deploy mock APIs in one click.',
+  offers: {
+    '@type': 'Offer',
+    price: '120',
+    priceCurrency: 'EUR'
+  }
+};
+
 export default function () {
   return (
     <Layout footerBanner='download'>
       <Meta
-        title={'Mockoon Pro'}
+        title='Mockoon Pro: Self-hosted API mocking & team collaboration'
         description='Run a private API mocking platform on your infrastructure. Collaborate in real time, work from any browser, and deploy mock APIs in one click.'
+        structuredData={proSchema}
       />
 
       <Hero

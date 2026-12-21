@@ -263,6 +263,53 @@ const faq: AccordionData = [
   }
 ];
 
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'How does Mockoon mock API creation work?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Mockoon is a desktop application using a local Node.js server to avoid latency and the hassle of deploying through a remote service.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Do you need an account to create mock APIs?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: "No, you don't need to sign up or create an account to use Mockoon's open-source desktop application or CLI."
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Is Mockoon compatible with OpenAPI?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes, Mockoon supports OpenAPI v2 and v3 specifications for both import and export.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Is Mockoon free and open source?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Mockoon Desktop and CLI are free and open source under the MIT license. Mockoon Pro adds self-hosted team collaboration, remote mock deployments, and an embedded web application.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Does Mockoon collect usage data or telemetry?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'No, Mockoon Desktop, web application, CLI, Docker image, and Mockoon Pro do not collect any usage data or telemetry.'
+      }
+    }
+  ]
+};
+
 const Faq: FunctionComponent = function () {
   return (
     <Layout footerBanner='download'>
@@ -270,6 +317,7 @@ const Faq: FunctionComponent = function () {
         title='Frequently asked questions (FAQ)'
         description='Find the most frequently asked questions about Mockoon, the free cross-platform desktop mock REST API servers creation tool.'
         ogType='article'
+        structuredData={faqSchema}
       />
 
       <Hero

@@ -40,7 +40,7 @@ Mockoon also supports passphrase-protected keys and custom-trusted CA certificat
 
 ## Disable TLS at runtime with the CLI or serverless library
 
-You can disable TLS when running your mock with the [CLI](/cli/) or the [serverless library](/serverless/).
+You can disable TLS when running your mock with the [CLI](/cli/) or the [serverless library](https://github.com/mockoon/mockoon/tree/main/packages/serverless).
 
 ### Disable TLS with the CLI
 

@@ -91,9 +91,7 @@ export default function ApiVirtualizationSolution() {
   return (
     <Layout footerBanner='download'>
       <Meta
-        title={
-          'Keep delivery moving when dependencies fail with API virtualization'
-        }
+        title='API virtualization: Keep delivery moving when services fail'
         description='Virtualize third-party and internal services to remove bottlenecks, stabilize tests, and validate failure scenarios without complex environment setup'
       />
 

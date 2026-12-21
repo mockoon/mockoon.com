@@ -3,7 +3,7 @@ title: Create an A/B testing mock API scenario with Mockoon
 excerpt: Learn how to simulate an A/B testing workflow by assigning visitors to variants, serving different checkout messages, and tracking conversion events with data buckets.
 meta:
   title: Create an A/B testing mock API scenario with Mockoon
-  description: Learn how to simulate an A/B testing workflow by assigning visitors to variants, serving different checkout messages, and tracking conversion events with data buckets.
+  description: Simulate an A/B testing workflow in Mockoon by assigning visitors to variants, serving custom checkout responses, and tracking conversions.
 image: tutorial-ab-testing-scenario.png
 imageAlt: mockoon logo next to a split testing icon
 imageWidth: 1200

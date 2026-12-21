@@ -52,7 +52,7 @@ export default function () {
 
   return (
     <Layout footerBanner='download'>
-      <Meta title={meta.title} description={meta.description} />
+      <Meta title={meta.title} description={meta.description} noindex />
 
       <section className='py-6 py-md-8 border-top bg-gradient-light-white'>
         <div className='container'>

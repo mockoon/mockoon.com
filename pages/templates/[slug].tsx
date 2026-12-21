@@ -42,9 +42,21 @@ const SingleTemplate: FunctionComponent<{
   templates: TemplateLight[];
   template: Template;
 }> = function ({ templates, template }) {
+  const templateDetails = templatesDesc.find((desc) => desc.id === template.id);
+  const templateTitle = templateDetails?.title || template.name;
+  const rawDescription = templateDetails?.desc?.trim() || meta.description;
+  const templateDescription =
+    rawDescription.length > 155
+      ? `${rawDescription.slice(0, 152).replace(/\s+\S*$/, '')}...`
+      : rawDescription;
+
   return (
     <Layout footerBanner='download'>
-      <Meta title={meta.title} description={meta.description} />
+      <Meta
+        title={`${templateTitle} — Mockoon JSON template`}
+        description={templateDescription}
+        url={`/templates/${template.slug}/`}
+      />
 
       <Hero
         title="📃 Mockoon <span class='text-primary'>pre-generated templates</span>"

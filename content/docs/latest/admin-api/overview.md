@@ -56,7 +56,7 @@ Admin APIs from local mocks running in the desktop application cannot be configu
 
 The admin API is **enabled by default**.
 
-In the desktop application, the admin API cannot be disabled. However, you can disable it when running your mock with the [CLI](/cli/) or the [serverless library](/serverless/).
+In the desktop application, the admin API cannot be disabled. However, you can disable it when running your mock with the [CLI](/cli/) or the [serverless library](https://github.com/mockoon/mockoon/tree/main/packages/serverless).
 
 ### Disable the admin API with the CLI
 

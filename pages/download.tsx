@@ -38,11 +38,27 @@ const benefits = [
 const Download: FunctionComponent<{ version: string }> = function ({
   version
 }) {
+  const downloadSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Mockoon',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Windows, macOS, Linux',
+    softwareVersion: version,
+    url: 'https://mockoon.com/download/',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'EUR'
+    }
+  };
+
   return (
     <Layout footerBanner='newsletter'>
       <Meta
         title='Download Mockoon, the best API mocking tool'
         description='Download Mockoon for Windows, macOS, and Linux. Free, open-source, offline-first API mocking desktop application and CLI.'
+        structuredData={downloadSchema}
       />
 
       <DownloadSection version={version} />

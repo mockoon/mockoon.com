@@ -27,7 +27,7 @@ const EmailLinkAction: FunctionComponent = function () {
 
   return (
     <Layout footerBanner='download'>
-      <Meta title='' description='' />
+      <Meta title='Account action' description='' noindex />
 
       <LoadingPage />
     </Layout>

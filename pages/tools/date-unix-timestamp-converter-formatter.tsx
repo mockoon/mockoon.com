@@ -87,7 +87,7 @@ const DateConverter: FunctionComponent = function () {
     <Layout footerBanner='download'>
       <Meta
         title={'Date and unix timestamp converter and formatter'}
-        description='Convert a date to and from a unix timestamp and view the date in different formats (ISO 8601, RFC 3339, RFC 822/2822). You can also format the date in a custom format using the date-fns library patterns.'
+        description='Convert dates to and from Unix timestamps online, inspect ISO 8601 and RFC 3339 formats, or format dates with custom date-fns patterns.'
       />
       <Hero
         title='<span class="text-primary">Date and unix timestamp</span> converter and formatter'

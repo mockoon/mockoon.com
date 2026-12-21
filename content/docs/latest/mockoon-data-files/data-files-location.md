@@ -1,7 +1,7 @@
 ---
 title: Data files
 meta:
-  title: Data files
+  title: Mockoon data files and storage location
   description: Learn where Mockoon's data storage files and application settings are located and how to move them to other folders
 order: 1100
 ---

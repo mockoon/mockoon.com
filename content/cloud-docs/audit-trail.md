@@ -2,7 +2,7 @@
 title: Audit trail
 meta:
   title: Mockoon audit trail documentation
-  description: All you need to know about Mockoon Cloud's audit trail system.
+  description: Track and export user, environment, and deployment activity logs in Mockoon Cloud's audit trail system.
 order: 107
 ---
 

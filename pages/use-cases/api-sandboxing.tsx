@@ -92,9 +92,7 @@ export default function ApiSandboxingSolution() {
   return (
     <Layout footerBanner='download'>
       <Meta
-        title={
-          'Test risky API changes without production risk with API sandboxing'
-        }
+        title='API sandboxing: Test API changes without production risk'
         description='Create isolated sandbox environments to experiment safely, validate edge cases early, and give teams confidence before every release.'
       />
 

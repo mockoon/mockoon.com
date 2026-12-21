@@ -139,11 +139,28 @@ const hpFeatures = [
   }
 ];
 
-const meta = {
-  title: 'Create mock APIs in seconds with Mockoon',
-  description:
-    'Design and run mock APIs locally with our free open-source tools, or self-host Mockoon Pro for team collaboration and managed mock deployments.'
-};
+const homeStructuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Mockoon',
+    legalName: '1kB SARL-S',
+    url: 'https://mockoon.com/',
+    logo: 'https://mockoon.com/images/logo-square-website.png',
+    foundingDate: '2017',
+    sameAs: [
+      'https://github.com/mockoon/mockoon',
+      'https://www.linkedin.com/company/mockoon',
+      'https://www.youtube.com/channel/UCzkVOmqzbh2CdSU4yHa54wg'
+    ]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Mockoon',
+    url: 'https://mockoon.com/'
+  }
+];
 
 const caseStudies = [
   {
@@ -226,7 +243,11 @@ const HomePage: FunctionComponent = function () {
         )
       }}
     >
-      <Meta title={meta.title} description={meta.description} />
+      <Meta
+        title='Create mock APIs in seconds with Mockoon'
+        description='Design and run mock APIs locally with our free open-source tools, or self-host Mockoon Pro for team collaboration and managed mock deployments.'
+        structuredData={homeStructuredData}
+      />
 
       <Hero
         title="Create <span class='text-primary'>mock APIs</span> in seconds"

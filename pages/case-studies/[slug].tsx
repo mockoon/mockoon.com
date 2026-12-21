@@ -1,5 +1,4 @@
 import matter from 'gray-matter';
-import Head from 'next/head';
 import Link from 'next/link';
 import Article from '../../components/article';
 import Breadcrumb from '../../components/breadcrumb';
@@ -31,19 +30,36 @@ export default function CaseStudy(props: {
   articleData: ArticleData;
   articleBody: string;
 }) {
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: props.articleData.title,
+    description: props.articleData.meta.description,
+    author: {
+      '@type': 'Organization',
+      name: 'Mockoon',
+      url: 'https://mockoon.com/'
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Mockoon',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://mockoon.com/images/logo-square-website.png'
+      }
+    },
+    mainEntityOfPage: `https://mockoon.com/${props.slug}/`
+  };
+
   return (
     <Layout footerBanner='download'>
-      {props.articleData.canonical && (
-        <Head>
-          <link rel='canonical' href={`${props.articleData.canonical}/`} />
-        </Head>
-      )}
-
       <Meta
         title={props.articleData.meta.title}
         description={props.articleData.meta.description}
         ogType='article'
         url={`/${props.slug}/`}
+        canonicalUrl={props.articleData.canonical}
+        structuredData={articleSchema}
       />
 
       <Breadcrumb

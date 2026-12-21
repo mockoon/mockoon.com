@@ -5,7 +5,11 @@ import Layout from '../layout/layout';
 export default function () {
   return (
     <Layout footerBanner='download'>
-      <Meta title={'Page not found'} description='' />
+      <Meta
+        title='Page not found (404)'
+        description='The requested page could not be found on mockoon.com.'
+        noindex
+      />
 
       <section className='py-6 py-md-8 border-top bg-gradient-light-white'>
         <div className='container'>

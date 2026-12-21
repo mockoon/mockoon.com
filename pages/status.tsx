@@ -307,8 +307,8 @@ const Status: FunctionComponent = function () {
   return (
     <Layout footerBanner='newsletter'>
       <Meta
-        title='Mockoon Cloud status'
-        description='Mockoon Cloud services status'
+        title='Mockoon services status and uptime'
+        description='Live operational status, uptime monitoring, and scheduled maintenance history for Mockoon hosted services and APIs.'
         ogType='article'
       />
 

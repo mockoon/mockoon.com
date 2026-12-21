@@ -63,6 +63,30 @@ export default function Release(props: {
   release: string;
   releaseData: ArticleData;
 }) {
+  const releaseSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: props.releaseData.meta.title,
+    description: props.releaseData.meta.description,
+    ...(props.releaseData.date
+      ? { datePublished: props.releaseData.date }
+      : {}),
+    author: {
+      '@type': 'Organization',
+      name: 'Mockoon',
+      url: 'https://mockoon.com/'
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Mockoon',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://mockoon.com/images/logo-square-website.png'
+      }
+    },
+    mainEntityOfPage: `https://mockoon.com/releases/${props.version}/`
+  };
+
   return (
     <Layout footerBanner='newsletter'>
       <Meta
@@ -70,11 +94,12 @@ export default function Release(props: {
         description={props.releaseData.meta.description}
         ogType='article'
         url={`/releases/${props.version}/`}
+        structuredData={releaseSchema}
       />
 
       <Hero
         title={props.releaseData.meta.title}
-        subtitle={`Released on ${props.releaseData.date}`}
+        subtitle={`Released on <time datetime="${props.releaseData.date}">${props.releaseData.date}</time>`}
       />
 
       <section className='py-7 py-lg-9 border-top border-gray-300'>

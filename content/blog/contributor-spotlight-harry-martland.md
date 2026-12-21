@@ -12,7 +12,7 @@ tags:
 author: guillaume
 meta:
   title: Contributor spotlight with Harry Martland
-  description: This is the first in a series of interviews with Mockoon's open-source contributors. Today, we are talking with Harry Martland, Principal Engineer at Booking.com.
+  description: Read our contributor spotlight interview with Harry Martland, Principal Engineer at Booking.com, on testing edge cases with Mockoon.
 ---
 
 In the realm of open-source, the **community** plays a major role in building innovative products. No matter the form the contribution takes, feedback, code contribution, bug reports, or word of mouth, Mockoon wouldn't be what it has become without all of you.

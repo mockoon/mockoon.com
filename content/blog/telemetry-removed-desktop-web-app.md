@@ -48,4 +48,4 @@ Starting today, here is what you can expect regarding privacy and data collectio
 - **Mockoon apps are not making any API calls** to our systems unless you are logged in with a Mockoon Cloud account and using the cloud features.
 - The **CLI and Docker images** remain **telemetry-free**, as before.
 
-We are committed to maintaining Mockoon as a privacy-first product, and we will continue to prioritize our users' privacy in all our future developments. If you have any questions or concerns about this change, please feel free to reach out to us through our [support channels](/contact).
+We are committed to maintaining Mockoon as a privacy-first product, and we will continue to prioritize our users' privacy in all our future developments. If you have any questions or concerns about this change, please feel free to reach out to us through our [support channels](/contact/).

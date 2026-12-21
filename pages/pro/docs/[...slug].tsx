@@ -64,21 +64,29 @@ export async function getStaticProps({ params }) {
       categoryName: string;
     }[] = [];
 
+    const latestTopics = new Set<string>();
+
     filePaths.forEach((filePath, index) => {
       const pathParts = filePath.split('/');
       const version = pathParts[1];
 
       versions.add(version);
 
+      const normalizedTopicPath = pathParts
+        .slice(2)
+        .map((part, partIndex, parts) =>
+          partIndex === parts.length - 1 ? part.split('.')[0] : part
+        )
+        .join('/');
+
+      if (version === 'latest') {
+        latestTopics.add(normalizedTopicPath);
+      }
+
       // only push topic from the current slug version in the list
       if (version === slugVersion) {
         // we remove both /pro-docs and version from the current slug
-        const topicPath = pathParts.slice(2).map((part, partIndex, parts) => {
-          if (partIndex === parts.length - 1) {
-            return part.split('.')[0];
-          }
-          return part;
-        });
+        const topicPath = normalizedTopicPath.split('/');
 
         const fileContent = fileContents[index];
         const parsedContent = matter(fileContent.default);
@@ -92,6 +100,7 @@ export async function getStaticProps({ params }) {
 
     return {
       versions: Array.from(versions),
+      latestTopics: Array.from(latestTopics),
       list: topicList
     };
   })(require.context('../../../content/pro-docs', true, /\.\/.+\.md$/));
@@ -141,10 +150,17 @@ export async function getStaticProps({ params }) {
     }, [])
     .sort(sortByOrder);
 
+  const currentTopicPath = params.slug.slice(1).join('/');
+  const canonicalSlug = docsData.latestTopics.includes(currentTopicPath)
+    ? `/pro/docs/latest/${currentTopicPath}/`
+    : `/pro/docs/${params.slug.join('/')}/`;
+
   return {
     props: {
       latestVersion: await getDesktopLatestVersion(),
       slug: `pro/docs/${params.slug.join('/')}`,
+      isLatest: slugVersion === 'latest',
+      canonicalSlug,
       navItems,
       versions: docsData.versions,
       topicData: parsedContent.data,
@@ -156,6 +172,8 @@ export async function getStaticProps({ params }) {
 export default function ProDocs(props: {
   latestVersion: string;
   slug: string;
+  isLatest: boolean;
+  canonicalSlug: string;
   navItems: DocsNavData;
   topicData: DocsTopicData;
   topicBody: string;
@@ -194,6 +212,8 @@ export default function ProDocs(props: {
         description={props.topicData.meta.description}
         ogType='article'
         url={`/${props.slug}/`}
+        canonicalUrl={props.canonicalSlug}
+        noindex={!props.isLatest}
       />
       <div className='container-fluid'>
         <div className='row justify-content-center gx-0 mx-lg-0 mb-5'>

@@ -11,8 +11,8 @@ tags:
   - security
 author: guillaume
 meta:
-  title: 'Security Update: prototype pollution vulnerability patched in v9.9.0'
-  description: A prototype pollution vulnerability in multipart form-data parsing affecting Mockoon runtimes has been disclosed and patched in v9.9.0. We advise all users to update to version >= 9.9.0
+  title: 'Security Update: prototype pollution patched in v9.9.0'
+  description: A prototype pollution vulnerability in multipart form-data parsing has been patched in Mockoon v9.9.0. We advise all users to update to v9.9.0 or newer.
 ---
 
 We are issuing a security advisory to inform our community about a vulnerability disclosed through GitHub Security Advisories and patched in Mockoon release [**`9.9.0`**](/releases/9.9.0/):

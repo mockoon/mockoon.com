@@ -37,6 +37,9 @@ export type MetaData = {
   image?: string;
   ogType?: string;
   url?: string;
+  canonicalUrl?: string;
+  noindex?: boolean;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
 };
 
 export type CardData = {

@@ -13,7 +13,7 @@ tags:
 author: guillaume
 meta:
   title: 'Roadmap update: faster releases and a self-hosting focus'
-  description: We are moving to a monthly-to-bi-monthly release cycle for faster security response, and focusing the rest of 2026 on delivering a full self-hosted Mockoon offer.
+  description: We are moving to a faster release cycle for security updates and focusing 2026 on delivering self-hosted collaboration with Mockoon Pro.
 ---
 
 Over the past months, we've had many conversations with users and teams running Mockoon in increasingly demanding environments. Two themes kept coming back: the need for **faster updates**, especially for security, and stronger support for **private and sovereign deployments**.

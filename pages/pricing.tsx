@@ -7,15 +7,33 @@ import SocialProof from '../components/social-proof';
 import Layout from '../layout/layout';
 
 const meta = {
-  title: 'Mockoon Pro pricing',
+  title: 'Mockoon Pro pricing and plans',
   description:
-    'Mockoon Pro pricing for self-hosted deployments, with managed cloud available for Enterprise customers'
+    'Explore Mockoon Pro pricing for self-hosted team deployments, flexible user and mock license pools, and Enterprise managed cloud options.'
+};
+
+const pricingSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Mockoon Pro',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Linux (Docker)',
+  url: 'https://mockoon.com/pricing/',
+  offers: {
+    '@type': 'Offer',
+    price: '120',
+    priceCurrency: 'EUR'
+  }
 };
 
 const Pricing: FunctionComponent = function () {
   return (
     <Layout footerBanner='contact'>
-      <Meta title={meta.title} description={meta.description} />
+      <Meta
+        title={meta.title}
+        description={meta.description}
+        structuredData={pricingSchema}
+      />
 
       <Hero
         title='Mockoon Pro <span class="text-primary">pricing</span>'

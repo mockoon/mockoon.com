@@ -12,7 +12,7 @@ tags:
   - roadmap
 author: guillaume
 meta:
-  title: Our commitment to the open-source community... and the future of Mockoon
+  title: Our commitment to open source and the future of Mockoon
   description: In this blog post, we reiterate our commitment to the open-source community and talk a bit more about the future plans for Mockoon
 ---
 

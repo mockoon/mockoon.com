@@ -60,7 +60,7 @@ Each slot covers one user or one saved remote mock, with the same allocation mod
 
 In **Settings**, you can adjust how your total licenses are distributed between:
 
-- **Users (seats)**: Number of team members (active users and pending invitations).
+- **Users (seats)**: Number of team members (active users, pending invitations, and [automation accounts](pro-docs:administration/authentication#automation-accounts)).
 - **Mocks**: Number of saved remote environments, each of which can also have a deployed instance. Stopping an instance does not free its mock's license; the mock must be deleted before reducing this allocation.
 
 For example, with a 30-license key, you can allocate 10 seats for your team and 20 mocks, which can each be deployed. You can adjust this ratio while keeping enough licenses for existing users, invitations, and mocks.

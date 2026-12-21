@@ -22,7 +22,8 @@ It packages everything required to run a full-featured, team-wide mock API platf
 - **[Mock deployments](pro-docs:features/api-mock-deployments)**: Deploy running mock servers directly on your internal network with subdomain or path-based routing.
 - **[Web app](pro-docs:clients/embedded-web-application)**: Access and edit your mock APIs directly in your browser without installing the desktop application.
 - **[Workspaces and access control](pro-docs:features/workspaces)**: Organize synchronized mock APIs and control which team members can access and deploy them.
-- **[Authentication and users management](pro-docs:administration/authentication)**: Support for local accounts, member invitations, and OpenID Connect (OIDC) Single Sign-On.
+- **[Automation API](pro-docs:features/automation-api)**: List synchronized environments, inspect running deployment URLs, and pull saved definitions into CI/CD pipelines using workspace-scoped tokens.
+- **[Authentication and users management](pro-docs:administration/authentication)**: Support for local accounts (with optional TOTP 2FA), member invitations, automation accounts, and OpenID Connect (OIDC) Single Sign-On.
 - **[Audit trail](pro-docs:administration/audit-trail)**: Track administrative, security, and workspace events.
 
 ## Self-hosting or managed cloud
@@ -96,3 +97,6 @@ Below is a table listing the first Desktop application version supporting each M
 | [Data synchronization and real-time collaboration](pro-docs:features/data-synchronization-team-collaboration) | [>= v9.9.0](/releases/9.9.0/)   |
 | [Self-hosted mock deployments](pro-docs:features/api-mock-deployments)                                        | [>= v9.9.0](/releases/9.9.0/)   |
 | [Workspaces and access control](pro-docs:features/workspaces)                                                 | [>= v9.10.0](/releases/9.10.0/) |
+| [Path-based routing for deployed mocks](pro-docs:features/api-mock-deployments)                               | [>= v9.11.0](/releases/9.11.0/) |
+| [Automation API and direct CLI pulls](pro-docs:features/automation-api)                                       | [>= v9.12.0](/releases/9.12.0/) |
+| [Local two-factor authentication (2FA)](pro-docs:administration/authentication#two-factor-authentication-2fa) | [>= v9.12.0](/releases/9.12.0/) |

@@ -36,8 +36,9 @@ export async function getStaticProps({
     version: string;
   };
 }) {
-  const fileContent =
-    await require(`../../../content/old-releases/${params.appname}/${params.version}.md`);
+  const fileContent = await require(
+    `../../../content/old-releases/${params.appname}/${params.version}.md`
+  );
   const release = matter(fileContent.default);
 
   return {
@@ -83,7 +84,7 @@ export default function OldRelease(props: {
         <section className='row pt-3 pb-8'>
           <div className='col d-flex justify-content-center'>
             <Link
-              href={`/old-releases/${props.app.appname}`}
+              href={`/old-releases/${props.app.appname}/`}
               className='btn btn-sm btn-secondary-subtle'
             >
               ⬅ Back to the list of {props.app.name} releases

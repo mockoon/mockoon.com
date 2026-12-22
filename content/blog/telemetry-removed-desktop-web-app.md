@@ -12,8 +12,8 @@ tags:
   - open-source
 author: guillaume
 meta:
-  title: Today we removed telemetry from Mockoon's desktop and web apps
-  description: Starting today, Mockoon's desktop application and cloud web app do not collect telemetry anymore.
+  title: Telemetry removed from Mockoon desktop and web apps
+  description: Mockoon's desktop application and web app no longer collect any usage telemetry, reinforcing our privacy-first commitment to developers.
 ---
 
 Starting today, **May 6, 2026**, Mockoon's desktop application and cloud web app **do not collect telemetry anymore**. This change is effective immediately, and the telemetry setting will be removed from the desktop application in the next release (v9.7.0).

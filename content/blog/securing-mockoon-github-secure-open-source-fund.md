@@ -13,7 +13,7 @@ tags:
 author: guillaume
 meta:
   title: Securing Mockoon with GitHub's Secure Open Source Fund
-  description: We are thrilled to announce that Mockoon has participated in the GitHub Secure Open Source Fund!
+  description: Learn how Mockoon strengthened supply-chain security, SBOM publishing, and vulnerability response through the GitHub Secure Open Source Fund.
 ---
 
 We are thrilled to announce that Mockoon has participated in the third edition of the **GitHub Secure Open Source Fund**, a program designed to help open-source maintainers improve the security of their projects and secure the global software supply chain!

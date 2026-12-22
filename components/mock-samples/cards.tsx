@@ -64,13 +64,13 @@ const MockSampleCards: FunctionComponent<{
                 ></div>
                 <div className='text-center'>
                   <hr />
-                  <Link
+                  <a
                     href={`/mock-samples/${mockAPI.slug}/`}
                     className='btn-xs btn btn-primary-subtle '
                   >
                     Use API
                     <i className='icon-arrow_forward ms-2'></i>
-                  </Link>
+                  </a>
                 </div>
               </div>
             </div>

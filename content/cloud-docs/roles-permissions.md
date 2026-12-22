@@ -2,7 +2,7 @@
 title: Roles and permissions
 meta:
   title: Mockoon roles and permissions documentation
-  description: All you need to know about Mockoon Cloud's roles and permissions system.
+  description: Understand user roles, team administrator and billing permissions, and environment access controls in legacy Mockoon Cloud workspaces.
 order: 106
 ---
 

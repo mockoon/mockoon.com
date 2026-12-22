@@ -2,7 +2,7 @@
 title: Port and prefix
 meta:
   title: Change port and API prefix
-  description: Learn how you can customize the localhost port and API prefix of your running mock server.
+  description: Learn how to configure custom listening ports and global API endpoint prefixes for your local and CLI Mockoon mock API servers.
 order: 100
 ---
 

@@ -3,7 +3,7 @@ title: List of HTTP status codes
 excerpt: This article provides a comprehensive list of HTTP status codes, their definitions, and use cases.
 meta:
   title: List of HTTP status codes
-  description: This article provides a comprehensive list of HTTP status codes, their definitions, and use cases.
+  description: Reference guide to HTTP response status codes (1xx, 2xx, 3xx, 4xx, and 5xx), with clear definitions, meanings, and common REST API use cases.
 image: list-http-response-status-codes.png
 imageAlt: cloud of words, including 200, 404, 500, 201, 400, 401, 403, 301
 imageWidth: 1200

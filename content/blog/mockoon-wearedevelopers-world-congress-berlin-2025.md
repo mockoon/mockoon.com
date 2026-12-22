@@ -12,7 +12,7 @@ tags:
 author: guillaume
 meta:
   title: Meet Mockoon at WeAreDevelopers World Congress 2025
-  description: We are excited to announce our participation in the WeAreDevelopers World Congress 2025 in Berlin!
+  description: Join the Mockoon team at WeAreDevelopers World Congress 2025 in Berlin to talk about open-source API mocking, live demos, and upcoming features.
 ---
 
 We're excited to announce that [Mockoon will be at **WeAreDevelopers World Congress** in Berlin](https://www.linkedin.com/events/7346085387313856512/comments/) this year! With over 15,000 developers expected, this is one of the world's largest gatherings of software professionals and we're thrilled to be part of it.

@@ -23,7 +23,7 @@ const QRCodeGenerator: FunctionComponent = function () {
     <Layout footerBanner='download'>
       <Meta
         title={'Online QR Code generator'}
-        description='Generate QR codes online for your text or URL with this free online tool'
+        description='Generate customizable QR codes online for any URL or text, with custom colors, sizes, error correction levels, and embedded logos.'
       />
       <Hero
         title='Online <span class="text-primary">QR Code generator</span>'

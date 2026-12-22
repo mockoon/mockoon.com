@@ -13,7 +13,7 @@ tags:
 author: guillaume
 meta:
   title: 2024 retrospective and Mockoon 7th birthday
-  description: Let's take a look back at 2024 (and 2023?) and celebrate 7 years of Mockoon!
+  description: Celebrate 7 years of Mockoon with a look back at our 2023 and 2024 milestones, new API mocking features, and open-source community growth.
 ---
 
 Too busy building a **fantastic open-source project and cloud**, we didn't even notice that the [last retrospective article](/blog/five-years-2022-retrospective/) was in 2022! Let's take the occasion of Mockoon's 7th birthday to look back at 2024 and maybe even a bit of 2023 and at the things to come.

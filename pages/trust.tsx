@@ -674,12 +674,12 @@ const TrustPage: FunctionComponent = function () {
                     </h4>
                     <p className='text-gray-700 mb-3'>{item.description}</p>
                     {item.link && (
-                      <Link
+                      <a
                         href={item.link.url}
                         className='fw-bold text-decoration-none'
                       >
                         {item.link.text} <i className='icon-arrow_forward'></i>
-                      </Link>
+                      </a>
                     )}
                   </div>
                 </div>

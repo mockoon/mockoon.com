@@ -26,7 +26,7 @@ const RecoverEmail: FunctionComponent = function () {
       setIsConfirmed(true);
 
       setTimeout(() => {
-        router.push('/login');
+        router.push('/login/');
       }, 3000);
     } catch (e) {
     } finally {

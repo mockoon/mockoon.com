@@ -2,7 +2,7 @@
 title: Audit trail
 meta:
   title: Mockoon Pro audit trail documentation
-  description: Track and review administrative and workspace actions with the Mockoon Pro audit trail.
+  description: Track and review user sign-ins, 2FA changes, automation API tokens, workspace updates, and mock deployments in the Mockoon Pro audit trail.
 order: 903
 ---
 

@@ -2,7 +2,7 @@
 title: Migrations
 meta:
   title: Mockoon Pro migrations
-  description: Review automatic data migrations and required actions when upgrading Mockoon Pro.
+  description: Review automatic SQLite and synchronized environment migrations, client version compatibility, and upgrade steps for self-hosted Mockoon Pro.
 order: 205
 ---
 

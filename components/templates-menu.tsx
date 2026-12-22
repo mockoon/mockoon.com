@@ -20,7 +20,7 @@ const TemplatesMenu: FunctionComponent<{
                 router.query.slug?.includes(template.slug) ? 'active' : ''
               }`}
             >
-              <Link href={`/templates/${template.slug}`} className='list-link'>
+              <Link href={`/templates/${template.slug}/`} className='list-link'>
                 {template.name}
               </Link>
             </li>

@@ -125,12 +125,12 @@ export default function Release(props: {
                             isActive ? 'active fw-bold' : ''
                           }`}
                         >
-                          <Link
+                          <a
                             href={`/releases/${release}/`}
                             className='list-link'
                           >
                             v{release}
-                          </Link>
+                          </a>
                           {releaseIndex === 0 && (
                             <span className='badge rounded-pill text-bg-primary-subtle'>
                               Latest

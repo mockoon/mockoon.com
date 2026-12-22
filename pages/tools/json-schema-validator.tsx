@@ -34,7 +34,7 @@ const JsonSchemaValidator: FunctionComponent = function () {
     <Layout footerBanner='download'>
       <Meta
         title={'Online JSON Schema validator'}
-        description='Validate your JSON schema and JSON data against a JSON schema with this free online tool.'
+        description='Validate JSON payloads against a JSON Schema draft online in your browser with real-time syntax highlighting and detailed validation errors.'
       />
       <Hero
         title='Online <span class="text-primary">JSON Schema validator</span>'

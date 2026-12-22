@@ -2,7 +2,7 @@
 title: Logs
 meta:
   title: 'Admin API: fetch and purge transaction logs'
-  description: 'Learn how to fetch and purge your mock API transaction logs using the Mockoon admin API endpoints'
+  description: 'Learn how to retrieve, paginate, and purge incoming request and outgoing callback transaction logs using the Mockoon Admin API endpoints.'
 order: 803
 ---
 

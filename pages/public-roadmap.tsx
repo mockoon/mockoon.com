@@ -45,24 +45,24 @@ const tasks: {
   released: [
     {
       title: 'Two-factor authentication',
-      link: '/releases/9.12.0#mockoon-pro-updates',
+      link: '/releases/9.12.0/#mockoon-pro-updates',
       pro: true,
       target: null
     },
     {
       title: 'CLI pulls from Pro instance',
-      link: '/releases/9.12.0#mockoon-pro-updates',
+      link: '/releases/9.12.0/#mockoon-pro-updates',
       pro: true,
       target: null
     },
     {
       title: 'Pro API: read mocks',
-      link: '/releases/9.12.0#mockoon-pro-updates',
+      link: '/releases/9.12.0/#mockoon-pro-updates',
       pro: true,
       target: null
     },
     {
-      link: '/releases/9.12.0#export-logs-as-har',
+      link: '/releases/9.12.0/#export-logs-as-har',
       title: 'Export logs as HAR',
       pro: false,
       target: null
@@ -115,18 +115,18 @@ const tasks: {
       pro: false
     },
     {
-      link: '/releases/9.9.0#websocket-support-in-mockoon-cloud',
+      link: '/releases/9.9.0/#websocket-support-in-mockoon-cloud',
       title: 'Websocket support in cloud deployments',
       pro: true,
       target: null
     },
     {
-      link: '/releases/9.8.0#new-cli-mcp-server',
+      link: '/releases/9.8.0/#new-cli-mcp-server',
       title: 'CLI MCP server',
       pro: false
     },
     {
-      link: '/releases/9.7.0#goodbye-telemetry',
+      link: '/releases/9.7.0/#goodbye-telemetry',
       title: 'Telemetry removal from desktop and web applications',
       pro: false
     }
@@ -230,12 +230,15 @@ const Roadmap: FunctionComponent = function () {
                           </span>
                         )}
                         {task.link ? (
-                          <Link
+                          <a
                             href={task.link}
                             target={task.target ? task.target : undefined}
+                            rel={
+                              task.target === '_blank' ? 'noopener' : undefined
+                            }
                           >
                             {task.title}
-                          </Link>
+                          </a>
                         ) : (
                           task.title
                         )}
@@ -274,12 +277,15 @@ const Roadmap: FunctionComponent = function () {
                           </span>
                         )}
                         {task.link ? (
-                          <Link
+                          <a
                             href={task.link}
                             target={task.target ? task.target : undefined}
+                            rel={
+                              task.target === '_blank' ? 'noopener' : undefined
+                            }
                           >
                             {task.title}
-                          </Link>
+                          </a>
                         ) : (
                           task.title
                         )}
@@ -319,12 +325,15 @@ const Roadmap: FunctionComponent = function () {
                           </span>
                         )}
                         {task.link ? (
-                          <Link
+                          <a
                             href={task.link}
                             target={task.target ? task.target : undefined}
+                            rel={
+                              task.target === '_blank' ? 'noopener' : undefined
+                            }
                           >
                             {task.title}
-                          </Link>
+                          </a>
                         ) : (
                           task.title
                         )}

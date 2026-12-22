@@ -97,6 +97,17 @@ Supported identity providers include **Microsoft Entra ID**, **Okta**, **Keycloa
 
 Settings are verified and applied immediately without restarting the server.
 
+### Restricting who can sign in with SSO
+
+OIDC users do not need an invitation. Mockoon Pro creates their account on the first successful SSO sign-in, subject to seat availability. New users join an existing team as regular users. [Workspace access](pro-docs:features/workspaces) is managed separately in Mockoon Pro.
+
+To limit sign-in to specific people, enforce access to the Mockoon Pro application in your identity provider. [Allowed Email Domains](#email-domain-restrictions) is an additional filter, not a substitute for user or group assignment.
+
+- **Microsoft Entra ID:** Open the Mockoon Pro **Enterprise application**, set **Assignment required?** to **Yes** under **Properties**, and assign only the intended users or groups under **Users and groups**. See [Microsoft's assignment guide](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/assign-user-or-group-access-portal).
+- **Keycloak:** Create a client role such as `mockoon-pro.access` (client ID `mockoon-pro`, role name `access`) and assign it to the intended users or group. Use a custom browser authentication flow that checks the role after the user's identity is established: add a conditional sub-flow with **Condition - User Role**, enable **Negate output**, and set **Deny Access** to **Required**. Select the flow under the Mockoon Pro client's **Advanced → Authentication flow overrides → Browser Flow**. Follow the [Keycloak conditional flow guide](https://www.keycloak.org/docs/latest/server_admin/#_conditions-in-conditional-flows), and ensure the check applies to every sign-in path you enable, including existing SSO sessions and brokered sign-ins. Adding the role to a token alone does not restrict sign-in.
+
+Test with one allowed and one unassigned user before rolling out. To revoke existing Mockoon Pro sessions and tokens, also disable the user on the **Users** page in Mockoon Pro after removing their IdP access.
+
 ## Mixed authentication
 
 Mixed mode enables **Local database** and **OIDC Single Sign-On** together. It is useful when progressively adopting SSO or when selected users and administrators still require local password access.

@@ -92,7 +92,7 @@
     "cross-env": "10.1.0",
     "cross-var": "1.1.0",
     "firebase-tools": "16.0.0",
-    "image-size": "2.3.0",
+    "image-size": "2.4.0",
     "prettier": "3.10.3",
     "typescript": "5.9.3"
   },

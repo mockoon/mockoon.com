@@ -54,7 +54,7 @@
     "fast-xml-parser": "5.12.1",
     "firebase": "13.5.1",
     "github-slugger": "2.0.0",
-    "glob": "14.0.6",
+    "glob": "15.0.14",
     "gray-matter": "4.0.3",
     "isbot": "5.2.4",
     "js-yaml": "4.3.2",
